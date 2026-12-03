@@ -7,7 +7,7 @@ categories:
 tags:
   - ai
   - developer-tools
-image: /images/how-im-using-ai-at-the-end-of-2026.png
+image: /images/how-im-using-ai-at-the-end-of-2026-preview-v2.png
 ---
 
 It's been a wild year in AI.
