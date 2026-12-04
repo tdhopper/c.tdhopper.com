@@ -6,6 +6,8 @@ image: preso.png
 aliases: [/blog/2017/Feb/14/how-i-quit-my-ph.d.-and-learned-to-love-data-science/, /blog/how-i-quit-my-ph.d.-and-learned-to-love-data-science/]
 ---
 
+*Slides and excerpts are available below. This page has no linked recording from which to create a transcript.*
+
 I recently gave to the [Duke Big Data Initiative](http://bigdata.duke.edu/) entitled _<s>Dr.</s> Hopper, or How I Quit My Ph.D. and Learned to Love Data Science_. The talk was well received, and [my slides](https://twitter.com/tdhopper/status/827239362404433922/photo/1) seemed to resonate in the Twitter data science community.
 
 

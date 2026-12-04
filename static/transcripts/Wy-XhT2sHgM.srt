@@ -1,0 +1,6103 @@
+1
+00:00:00,100 --> 00:00:02,177
+talk about understanding probabilistic
+
+2
+00:00:02,677 --> 00:00:05,331
+topic models by simulation, which is very
+
+3
+00:00:05,831 --> 00:00:08,491
+useful in text analysis. Without further
+
+4
+00:00:08,991 --> 00:00:12,468
+ado, turn it over to Tim. I am relieved to
+
+5
+00:00:12,968 --> 00:00:15,563
+find out my skepticism is still healthy,
+
+6
+00:00:16,063 --> 00:00:18,541
+so I'll continue to check in with Melinda
+
+7
+00:00:19,041 --> 00:00:24,639
+on that. Um, I think it- every
+
+8
+00:00:25,139 --> 00:00:26,656
+time I've given a talk, I've apologized
+
+9
+00:00:27,156 --> 00:00:29,235
+for my absence at RTA meetings. And I'm
+
+10
+00:00:29,540 --> 00:00:31,440
+pretty sure the last time I was at one was
+
+11
+00:00:31,520 --> 00:00:32,881
+the last time I talked, which was a year
+
+12
+00:00:33,381 --> 00:00:35,893
+and a half ago, which I'm uh very
+
+13
+00:00:36,393 --> 00:00:37,356
+embarrassed of, but I'm not gonna
+
+14
+00:00:37,380 --> 00:00:39,566
+apologize anymore 'cause it's obviously
+
+15
+00:00:40,066 --> 00:00:44,017
+meaningless. Um, I really appreciate this
+
+16
+00:00:44,517 --> 00:00:47,690
+group and uh I'm glad it's around,
+
+17
+00:00:48,190 --> 00:00:51,150
+so I appreciate Melinda and the honorable
+
+18
+00:00:51,530 --> 00:00:55,053
+board for uh making it happen and and John
+
+19
+00:00:55,553 --> 00:00:58,288
+and Chris, everyone who helps make this
+
+20
+00:00:58,788 --> 00:01:00,961
+happen, I really do appreciate it. Um,
+
+21
+00:01:01,461 --> 00:01:03,373
+and I just need to say to Brian Shepard,
+
+22
+00:01:03,873 --> 00:01:04,650
+who's not here and asked if there was
+
+23
+00:01:04,660 --> 00:01:06,503
+gonna be a video, that that's shameful
+
+24
+00:01:07,003 --> 00:01:09,530
+that you're not here, Brian. Um,
+
+25
+00:01:11,120 --> 00:01:14,570
+he's at his daughter's second grade uh
+
+26
+00:01:14,940 --> 00:01:18,624
+reading club or something, which- that's
+
+27
+00:01:19,124 --> 00:01:21,450
+embarrassing. Um.
+
+28
+00:01:22,720 --> 00:01:25,956
+Uh, so uh, I work at Distil Networks,
+
+29
+00:01:26,456 --> 00:01:29,110
+which is a— uh, we block malicious web
+
+30
+00:01:29,280 --> 00:01:32,930
+bots from for large websites. Uh, so we
+
+31
+00:01:33,430 --> 00:01:36,610
+filter out automated malicious um traffic
+
+32
+00:01:36,740 --> 00:01:39,379
+from incoming web requests. Uh, we have an
+
+33
+00:01:39,879 --> 00:01:41,350
+office in Raleigh and in 4 other cities.
+
+34
+00:01:41,910 --> 00:01:44,286
+Um, we are actually currently hiring, not
+
+35
+00:01:44,786 --> 00:01:45,621
+on our data science team, which is what
+
+36
+00:01:46,121 --> 00:01:48,550
+I'm on, um, but on our data engineering
+
+37
+00:01:48,740 --> 00:01:52,275
+team. If anyone has experience with Java
+
+38
+00:01:52,775 --> 00:01:55,350
+development and HDFS,
+
+39
+00:01:55,780 --> 00:01:59,070
+Impala, streaming data.
+
+40
+00:02:01,260 --> 00:02:03,570
+If you're interested in talking to me, I
+
+41
+00:02:04,070 --> 00:02:05,330
+can get you in touch with those people.
+
+42
+00:02:05,980 --> 00:02:09,190
+We have an HDFS
+
+43
+00:02:11,280 --> 00:02:13,770
+cluster that grows by something like
+
+44
+00:02:13,790 --> 00:02:18,766
+10,000 records a second. So It's uh
+
+45
+00:02:19,266 --> 00:02:22,167
+big data, which is um actually not sexy.
+
+46
+00:02:22,667 --> 00:02:26,198
+It's terrible. Um but I I'm looking
+
+47
+00:02:26,698 --> 00:02:28,110
+for people to come. It's not my team, but
+
+48
+00:02:28,370 --> 00:02:31,138
+uh my job every day relies on that system
+
+49
+00:02:31,638 --> 00:02:33,097
+working well. So if anyone's interested in
+
+50
+00:02:33,597 --> 00:02:34,803
+that, talk to me. We're in downtown
+
+51
+00:02:35,303 --> 00:02:37,383
+Raleigh. Um we're also remote friendly,
+
+52
+00:02:37,883 --> 00:02:38,630
+but I think they're looking for someone
+
+53
+00:02:39,140 --> 00:02:40,761
+who will be in downtown Raleigh for that
+
+54
+00:02:40,900 --> 00:02:43,230
+position. And we have a beautiful new
+
+55
+00:02:43,730 --> 00:02:48,415
+office. Um I have Somehow
+
+56
+00:02:48,915 --> 00:02:51,587
+there's a delay between things that I work
+
+57
+00:02:52,087 --> 00:02:53,360
+on and how I ended up presenting them
+
+58
+00:02:53,860 --> 00:02:57,478
+here. Um, my previous job, um,
+
+59
+00:02:57,978 --> 00:02:59,247
+I was actually looking at, or I was
+
+60
+00:02:59,747 --> 00:03:03,074
+developing uh a Python library for topic
+
+61
+00:03:03,574 --> 00:03:04,848
+modeling. And I'm I'm not actually doing
+
+62
+00:03:05,348 --> 00:03:08,400
+this now, um, and I left that job
+
+63
+00:03:08,510 --> 00:03:11,752
+uh um a year ago now.
+
+64
+00:03:12,252 --> 00:03:15,170
+So I have been reminding myself about
+
+65
+00:03:15,350 --> 00:03:16,838
+probabilistic topic models the past few
+
+66
+00:03:17,338 --> 00:03:19,362
+days. And it's a really fun subject, um
+
+67
+00:03:19,862 --> 00:03:21,623
+and I I hope it's interesting to you. The
+
+68
+00:03:22,123 --> 00:03:24,130
+slides are in IPython Notebook, and you
+
+69
+00:03:24,180 --> 00:03:27,970
+can get them, bit.ly/LDA-talk if you want.
+
+70
+00:03:28,000 --> 00:03:30,730
+It's not the slides, but the notebook. Um
+
+71
+00:03:30,950 --> 00:03:34,197
+does anyone uh have no idea what
+
+72
+00:03:34,697 --> 00:03:37,250
+probabilistic topic model means? It's
+
+73
+00:03:37,430 --> 00:03:39,324
+totally fine if you do, but— or if you
+
+74
+00:03:39,824 --> 00:03:41,880
+don't. OK. Um,
+
+75
+00:03:43,580 --> 00:03:46,930
+so, um, what is a topic
+
+76
+00:03:47,430 --> 00:03:51,120
+model? Um, uh, a topic model-
+
+77
+00:03:51,620 --> 00:03:53,055
+the concept of a topic model is trying to
+
+78
+00:03:53,555 --> 00:03:57,297
+extract topics from textual
+
+79
+00:03:57,797 --> 00:03:59,410
+data. And so it's not topic in any
+
+80
+00:04:00,030 --> 00:04:01,970
+technical sense necessarily, but just
+
+81
+00:04:02,090 --> 00:04:03,823
+given a bunch of documents, how do you
+
+82
+00:04:04,323 --> 00:04:06,840
+know uh kind of what topics they're about?
+
+83
+00:04:07,240 --> 00:04:09,095
+So you often see this if there's some sort
+
+84
+00:04:09,595 --> 00:04:11,577
+of data dump, like with Hillary Clinton's
+
+85
+00:04:12,077 --> 00:04:15,526
+emails or the WikiLeaks or various
+
+86
+00:04:16,026 --> 00:04:17,288
+things like that. People want to run that
+
+87
+00:04:17,788 --> 00:04:18,920
+through some sort of automated system and
+
+88
+00:04:19,420 --> 00:04:20,870
+say, kind of in summary, what are the
+
+89
+00:04:20,940 --> 00:04:23,549
+topics discussed here? Probabilistic topic
+
+90
+00:04:24,049 --> 00:04:25,320
+models are an approach for doing that.
+
+91
+00:04:25,950 --> 00:04:27,413
+And that's what we're gonna we're gonna
+
+92
+00:04:27,913 --> 00:04:28,683
+talk about, a particular type of
+
+93
+00:04:29,183 --> 00:04:31,584
+probabilistic topic model called Latent
+
+94
+00:04:32,084 --> 00:04:33,139
+Dirichlet Allocation, which is an
+
+95
+00:04:33,639 --> 00:04:37,300
+intimidating name, but Don't let it
+
+96
+00:04:37,450 --> 00:04:40,420
+don't let it scare you away. Um.
+
+97
+00:04:43,100 --> 00:04:45,500
+Does that that general idea of a topic
+
+98
+00:04:46,000 --> 00:04:48,430
+model then- anybody have a question about
+
+99
+00:04:48,480 --> 00:04:51,363
+that? That's a very vague thing. And now
+
+100
+00:04:51,863 --> 00:04:53,700
+we're going to shift to talk about LDA,
+
+101
+00:04:54,200 --> 00:04:56,504
+which is um takes a very specific
+
+102
+00:04:56,510 --> 00:04:58,950
+interpretation of that. Um.
+
+103
+00:05:00,100 --> 00:05:01,686
+So I just said not to be scared away by
+
+104
+00:05:02,186 --> 00:05:03,100
+the name Latent Dirichlet Allocation, but
+
+105
+00:05:03,150 --> 00:05:04,990
+the whole premise of this talk is that A
+
+106
+00:05:05,490 --> 00:05:06,536
+lot of the resources out there are
+
+107
+00:05:07,036 --> 00:05:09,150
+actually quite scary, um and they scared
+
+108
+00:05:09,650 --> 00:05:12,656
+me for a long time, and uh I'm here
+
+109
+00:05:13,156 --> 00:05:14,436
+to tell you they don't necessarily need to
+
+110
+00:05:14,500 --> 00:05:15,970
+scare you. So if you look on Wikipedia,
+
+111
+00:05:16,470 --> 00:05:17,937
+at least last year, it said LDA is a
+
+112
+00:05:17,950 --> 00:05:19,647
+3-level hierarchical Bayesian model in
+
+113
+00:05:20,147 --> 00:05:21,510
+which each of the each item of a
+
+114
+00:05:21,570 --> 00:05:23,285
+collection is modeled as a finite mixture
+
+115
+00:05:23,785 --> 00:05:25,492
+over an underlying set of topics. Each
+
+116
+00:05:25,520 --> 00:05:28,415
+topic topic is in turn modeled as a finite
+
+117
+00:05:28,915 --> 00:05:30,840
+mixture— an infinite mixture over an
+
+118
+00:05:31,340 --> 00:05:33,050
+underlying set of topic probabilities.
+
+119
+00:05:34,910 --> 00:05:39,769
+Okay, so if that was uh helpful
+
+120
+00:05:40,269 --> 00:05:42,823
+to you, um you you can actually excuse
+
+121
+00:05:43,323 --> 00:05:44,920
+yourself because you already understand.
+
+122
+00:05:45,550 --> 00:05:49,040
+Um you know,
+
+123
+00:05:49,540 --> 00:05:51,400
+if you've done some Bayesian modeling,
+
+124
+00:05:51,470 --> 00:05:52,976
+you know, maybe 3-level hierarchical
+
+125
+00:05:53,476 --> 00:05:54,455
+Bayesian model actually might make a
+
+126
+00:05:54,955 --> 00:05:58,570
+little bit of sense. Um, but it's really
+
+127
+00:05:59,070 --> 00:06:00,590
+not- that's not very clear, and I I doubt
+
+128
+00:06:01,090 --> 00:06:01,950
+reading the Wikipedia article is gonna
+
+129
+00:06:02,010 --> 00:06:04,447
+clarify it a whole lot. Um, an an
+
+130
+00:06:04,947 --> 00:06:07,263
+alternative definition is this. You know,
+
+131
+00:06:07,763 --> 00:06:12,490
+uh, w sub i given z sub i, phi super
+
+132
+00:06:12,990 --> 00:06:16,109
+z sub i is um distributed according
+
+133
+00:06:16,609 --> 00:06:18,430
+to a discrete distribution with parameter
+
+134
+00:06:18,500 --> 00:06:22,318
+phi z super sub i. And so
+
+135
+00:06:22,818 --> 00:06:24,690
+again, like if you're a statistician, um,
+
+136
+00:06:25,170 --> 00:06:26,510
+And you're used to reading statistical
+
+137
+00:06:27,010 --> 00:06:28,610
+literature, maybe this is a helpful thing
+
+138
+00:06:29,110 --> 00:06:30,180
+and you could start to kind of think about
+
+139
+00:06:30,550 --> 00:06:32,420
+what's going on here. I mean, what what
+
+140
+00:06:32,760 --> 00:06:34,048
+what we're describing here is this
+
+141
+00:06:34,548 --> 00:06:37,480
+hierarchical um statistical model. Um,
+
+142
+00:06:39,000 --> 00:06:41,554
+but what's definitely not clear here is
+
+143
+00:06:42,054 --> 00:06:43,248
+what this has to do with text documents,
+
+144
+00:06:43,748 --> 00:06:45,518
+right, and how this even relates to text
+
+145
+00:06:45,530 --> 00:06:46,970
+documents. So I don't think that's
+
+146
+00:06:47,200 --> 00:06:49,380
+particularly helpful. It's not for me.
+
+147
+00:06:50,010 --> 00:06:53,179
+Um. Uh,
+
+148
+00:06:53,679 --> 00:06:56,362
+even worse, I think, are plate models for
+
+149
+00:06:56,862 --> 00:06:59,330
+um Bayesian networks. Um,
+
+150
+00:07:02,010 --> 00:07:05,069
+a plate model is a means of sort of
+
+151
+00:07:05,569 --> 00:07:07,860
+summarizing a complex probability model.
+
+152
+00:07:08,530 --> 00:07:10,490
+Um, uh,
+
+153
+00:07:12,590 --> 00:07:15,481
+yeah. I I I I took a graduate-level class
+
+154
+00:07:15,981 --> 00:07:19,370
+at NC State in Bayesian networks, which is
+
+155
+00:07:20,030 --> 00:07:23,016
+what this is. And and um for better or
+
+156
+00:07:23,516 --> 00:07:24,673
+worse, I look at plate models and still
+
+157
+00:07:25,173 --> 00:07:27,833
+they they mean nothing to me. Um and if
+
+158
+00:07:28,333 --> 00:07:29,070
+they mean something to you, that's great.
+
+159
+00:07:29,240 --> 00:07:31,225
+Uh it's this is really not helpful to me
+
+160
+00:07:31,725 --> 00:07:34,498
+either. Um so you could look at the
+
+161
+00:07:34,998 --> 00:07:37,684
+likelihood function um for Latent
+
+162
+00:07:38,184 --> 00:07:41,652
+Dirichlet Allocation. Um I'm
+
+163
+00:07:42,152 --> 00:07:43,491
+not gonna read that uh for everyone's
+
+164
+00:07:43,991 --> 00:07:45,955
+sake. But uh again, maybe you know if you
+
+165
+00:07:46,455 --> 00:07:48,003
+know something about statistical modeling,
+
+166
+00:07:48,503 --> 00:07:51,763
+it's it's you could start to pick apart
+
+167
+00:07:52,263 --> 00:07:53,630
+what that means. But in any case, you have
+
+168
+00:07:54,130 --> 00:07:56,320
+to sit and think really hard about what
+
+169
+00:07:56,370 --> 00:07:59,376
+that means. Um, it's a pretty complex
+
+170
+00:07:59,876 --> 00:08:01,820
+thing going on there. We've got products
+
+171
+00:08:01,920 --> 00:08:04,450
+and sums and integrals. Um,
+
+172
+00:08:06,250 --> 00:08:09,509
+so uh here are 4 different ways
+
+173
+00:08:10,009 --> 00:08:10,973
+that you could define what Latent
+
+174
+00:08:11,473 --> 00:08:12,992
+Dirichlet Allocation is. And I think for
+
+175
+00:08:13,492 --> 00:08:15,407
+most people, even, you know, I probably
+
+176
+00:08:15,907 --> 00:08:18,180
+most people in this room have um technical
+
+177
+00:08:18,800 --> 00:08:22,870
+um backgrounds, uh I
+
+178
+00:08:23,370 --> 00:08:24,658
+suspect none of those are really gonna be
+
+179
+00:08:25,158 --> 00:08:27,712
+all that enlightening. Um so the the
+
+180
+00:08:27,750 --> 00:08:31,731
+premise of this talk um is going
+
+181
+00:08:32,231 --> 00:08:35,823
+to be to um try to illustrate
+
+182
+00:08:36,323 --> 00:08:37,395
+what is going on with Latent Dirichlet
+
+183
+00:08:37,895 --> 00:08:39,852
+Allocation through Python code. And
+
+184
+00:08:40,352 --> 00:08:42,780
+through working through an example. Um,
+
+185
+00:08:43,870 --> 00:08:45,637
+and and something that I'm not I don't
+
+186
+00:08:46,137 --> 00:08:49,410
+have uh emphasized
+
+187
+00:08:49,540 --> 00:08:52,610
+well enough in these slides, um,
+
+188
+00:08:53,330 --> 00:08:57,327
+is um often
+
+189
+00:08:57,827 --> 00:09:00,600
+when you— or or arguably maybe always—
+
+190
+00:09:01,070 --> 00:09:02,527
+when you think about statistics from a
+
+191
+00:09:03,027 --> 00:09:06,207
+Bayesian perspective, um, when you define
+
+192
+00:09:06,707 --> 00:09:09,613
+the mathematical model um that you're
+
+193
+00:09:10,113 --> 00:09:10,802
+trying to fit to your data, you're
+
+194
+00:09:11,302 --> 00:09:14,579
+actually defining sort of uh the
+
+195
+00:09:15,079 --> 00:09:16,940
+way your data itself is generated. So you
+
+196
+00:09:17,440 --> 00:09:18,970
+you've heard the term generative model.
+
+197
+00:09:19,335 --> 00:09:24,553
+Um instead of just simply finding um kind
+
+198
+00:09:25,053 --> 00:09:25,940
+of a means to an end of solving your
+
+199
+00:09:25,950 --> 00:09:28,337
+problem, you're actually uh describing
+
+200
+00:09:28,837 --> 00:09:30,009
+what your data looks like. And so when we
+
+201
+00:09:30,509 --> 00:09:33,750
+think of Latent Dirichlet Allocation,
+
+202
+00:09:34,060 --> 00:09:35,483
+which again, you you still don't really
+
+203
+00:09:35,983 --> 00:09:37,998
+know what that means. Um, instead of
+
+204
+00:09:38,498 --> 00:09:39,674
+thinking of a way to take a bunch of
+
+205
+00:09:39,710 --> 00:09:42,338
+documents and extract some topics from the
+
+206
+00:09:42,838 --> 00:09:45,018
+documents, instead what we're gonna look
+
+207
+00:09:45,518 --> 00:09:47,974
+at here is uh how do you generate
+
+208
+00:09:48,474 --> 00:09:50,316
+documents according to a mathematical
+
+209
+00:09:50,816 --> 00:09:55,110
+framework? Um, so ignoring any real-world
+
+210
+00:09:55,120 --> 00:09:58,167
+data for a moment, Say we sat down and
+
+211
+00:09:58,667 --> 00:10:01,720
+said, hey, I want to use random number
+
+212
+00:10:01,740 --> 00:10:04,690
+generators to construct documents.
+
+213
+00:10:05,270 --> 00:10:07,644
+Um, how would we do that? And it turns out
+
+214
+00:10:08,144 --> 00:10:09,650
+that's what Latent Dirichlet Allocation is
+
+215
+00:10:09,710 --> 00:10:13,102
+is completely premised on. Uh, and really,
+
+216
+00:10:13,602 --> 00:10:15,782
+when you solve the statistical problem,
+
+217
+00:10:16,282 --> 00:10:18,919
+what you're doing is saying, um, given
+
+218
+00:10:19,419 --> 00:10:21,479
+that I'm generating documents and given
+
+219
+00:10:21,979 --> 00:10:23,700
+that I have some documents, What
+
+220
+00:10:23,730 --> 00:10:25,636
+parameters are the most likely parameters
+
+221
+00:10:25,710 --> 00:10:28,860
+that generated those documents? And so
+
+222
+00:10:29,280 --> 00:10:32,497
+um you're solving your model to find those
+
+223
+00:10:32,610 --> 00:10:34,810
+parameters, and then what you're saying
+
+224
+00:10:35,310 --> 00:10:37,517
+is, I think these documents were generated
+
+225
+00:10:38,017 --> 00:10:40,930
+by this mathematical model using um
+
+226
+00:10:42,740 --> 00:10:45,917
+statistical sampling. Um and if that
+
+227
+00:10:46,417 --> 00:10:50,352
+already makes you say, well, uh I
+
+228
+00:10:50,852 --> 00:10:52,140
+know a lot about math and I know a lot
+
+229
+00:10:52,640 --> 00:10:54,259
+about the English language or maybe
+
+230
+00:10:54,759 --> 00:10:56,720
+another language, and it seems unlikely to
+
+231
+00:10:57,220 --> 00:10:59,858
+me um that you could actually generate
+
+232
+00:10:59,880 --> 00:11:02,169
+meaningful English sentences using uh
+
+233
+00:11:02,669 --> 00:11:06,506
+math. Um you're already uh on
+
+234
+00:11:07,006 --> 00:11:10,500
+your way towards realizing that um there
+
+235
+00:11:11,000 --> 00:11:12,613
+are serious limitations to doing this, to
+
+236
+00:11:12,620 --> 00:11:14,950
+looking at at data or looking at documents
+
+237
+00:11:14,970 --> 00:11:17,033
+in this kind of way. Away, 'cause that's
+
+238
+00:11:17,533 --> 00:11:18,600
+really what we're trying to do and that's
+
+239
+00:11:18,750 --> 00:11:20,440
+a simplifying assumption we're making.
+
+240
+00:11:21,130 --> 00:11:24,230
+Um, so keep that in mind as we go forward.
+
+241
+00:11:24,300 --> 00:11:26,471
+Any questions? This is now where we're
+
+242
+00:11:26,971 --> 00:11:27,703
+gonna kind of get into the meat of this.
+
+243
+00:11:28,203 --> 00:11:29,280
+Any questions at this point?
+
+244
+00:11:31,550 --> 00:11:34,400
+All right, so um, I'm sorry about the the
+
+245
+00:11:34,900 --> 00:11:36,480
+labels on these graphs. They're probably
+
+246
+00:11:36,980 --> 00:11:39,627
+hard to read for anyone very far away from
+
+247
+00:11:40,127 --> 00:11:42,706
+these, but um, this is just a histogram of
+
+248
+00:11:43,206 --> 00:11:45,659
+the sepal length of two of the irises from
+
+249
+00:11:46,159 --> 00:11:48,063
+the Fisher Iris data. Probably most people
+
+250
+00:11:48,563 --> 00:11:50,559
+are familiar with Fisher Iris data. We're
+
+251
+00:11:51,059 --> 00:11:54,825
+just just plotting a histogram on
+
+252
+00:11:55,325 --> 00:11:57,270
+a graph. So a question we could ask is,
+
+253
+00:11:57,660 --> 00:12:00,139
+given that we know this is data that comes
+
+254
+00:12:00,639 --> 00:12:01,930
+from two different types of flowers,
+
+255
+00:12:03,830 --> 00:12:08,040
+could we try to discriminate the data to
+
+256
+00:12:08,540 --> 00:12:09,940
+divide it between the two classes or
+
+257
+00:12:10,540 --> 00:12:11,894
+between the two sources, the different
+
+258
+00:12:12,394 --> 00:12:15,004
+kinds of flowers. And so that's- we're
+
+259
+00:12:15,504 --> 00:12:17,300
+making the assumption that we know that
+
+260
+00:12:17,800 --> 00:12:19,984
+this comes from two different um types of
+
+261
+00:12:20,020 --> 00:12:21,949
+flowers, which is an interesting
+
+262
+00:12:22,449 --> 00:12:23,580
+assumption on its own, but just just
+
+263
+00:12:24,080 --> 00:12:27,480
+starting from that point. Um, and so if we
+
+264
+00:12:27,980 --> 00:12:29,438
+wanted to do this in an unsupervised way,
+
+265
+00:12:29,938 --> 00:12:31,700
+if we didn't actually have the labels,
+
+266
+00:12:31,960 --> 00:12:35,441
+um, The most obvious thing we would
+
+267
+00:12:35,941 --> 00:12:37,630
+do is just jump in here and say, well,
+
+268
+00:12:38,240 --> 00:12:40,860
+I'm gonna divide this between what appear
+
+269
+00:12:41,360 --> 00:12:42,690
+to be two modes of this graph. And maybe
+
+270
+00:12:43,190 --> 00:12:44,741
+it has has three modes, but two really
+
+271
+00:12:45,241 --> 00:12:46,979
+obvious modes. Um and so I'm just gonna
+
+272
+00:12:47,479 --> 00:12:48,670
+divide the histogram by those modes.
+
+273
+00:12:50,000 --> 00:12:53,003
+Right, so we could just slice it uh right
+
+274
+00:12:53,503 --> 00:12:56,390
+like that. Um and if you've taken,
+
+275
+00:12:56,580 --> 00:12:59,550
+I mean, even uh a data mining class or a
+
+276
+00:13:00,880 --> 00:13:02,030
+probably even a lot of introductory
+
+277
+00:13:02,530 --> 00:13:04,464
+statistical classes, you know that this is
+
+278
+00:13:04,964 --> 00:13:07,252
+something like um linear discriminant
+
+279
+00:13:07,752 --> 00:13:08,971
+analysis, which has the same abbreviation
+
+280
+00:13:09,471 --> 00:13:10,453
+as Latent Dirichlet Allocation, even
+
+281
+00:13:10,953 --> 00:13:12,320
+though uh they're completely unrelated.
+
+282
+00:13:12,460 --> 00:13:14,010
+But that that has caused confusion for
+
+283
+00:13:14,510 --> 00:13:18,120
+people at times. Um so in
+
+284
+00:13:18,620 --> 00:13:24,899
+linear discriminant analysis, um uh
+
+285
+00:13:25,399 --> 00:13:29,450
+what we're gonna do is we're gonna Uh,
+
+286
+00:13:29,950 --> 00:13:32,430
+well, I'm gonna take one one step back for
+
+287
+00:13:32,560 --> 00:13:34,130
+just a moment before we think about that.
+
+288
+00:13:34,720 --> 00:13:35,190
+Um,
+
+289
+00:13:38,150 --> 00:13:39,797
+put linear discriminant analysis out of
+
+290
+00:13:40,297 --> 00:13:42,374
+your head for for a second and imagine
+
+291
+00:13:42,874 --> 00:13:44,810
+that we just we separated these into two
+
+292
+00:13:45,310 --> 00:13:47,018
+groups just by eyeballing it and then put
+
+293
+00:13:47,518 --> 00:13:50,314
+a dividing line down the middle. Um, if I
+
+294
+00:13:50,814 --> 00:13:53,849
+then asked you, So you have this model for
+
+295
+00:13:54,349 --> 00:13:55,570
+your data of how you divide it between the
+
+296
+00:13:55,620 --> 00:13:58,936
+two groups. Can you then generate me more
+
+297
+00:13:59,436 --> 00:14:00,790
+samples that look like the data we have?
+
+298
+00:14:01,560 --> 00:14:04,800
+With what we have so far, really all you
+
+299
+00:14:05,300 --> 00:14:06,720
+could do is put a random number on one
+
+300
+00:14:06,740 --> 00:14:07,978
+side of the line or on the other side of
+
+301
+00:14:08,478 --> 00:14:10,140
+the line. But you don't have any- there's
+
+302
+00:14:10,640 --> 00:14:14,477
+no sort of framework here for generating
+
+303
+00:14:14,540 --> 00:14:18,993
+data. So um What
+
+304
+00:14:19,493 --> 00:14:20,547
+I'm trying to illustrate here is when we
+
+305
+00:14:21,047 --> 00:14:23,605
+we we often use the words, talk about
+
+306
+00:14:24,105 --> 00:14:26,716
+generative or discriminative uh models,
+
+307
+00:14:27,216 --> 00:14:28,238
+here we're not talking about a
+
+308
+00:14:28,738 --> 00:14:31,958
+mathematical model that in any sense
+
+309
+00:14:32,458 --> 00:14:33,740
+models how the data is generated, we're
+
+310
+00:14:34,240 --> 00:14:36,070
+just discriminating between the the groups
+
+311
+00:14:36,150 --> 00:14:39,180
+of data. But if we move forward to um
+
+312
+00:14:40,800 --> 00:14:44,390
+linear uh discriminant analysis, Um,
+
+313
+00:14:45,160 --> 00:14:47,087
+uh, often what we're gonna do is say,
+
+314
+00:14:47,587 --> 00:14:50,058
+well, let's assume uh each group of our
+
+315
+00:14:50,558 --> 00:14:53,010
+data is Gaussian distributed and then find
+
+316
+00:14:53,340 --> 00:14:55,330
+the 2 Gaussian distributions that most
+
+317
+00:14:55,340 --> 00:14:56,510
+make sense for this data.
+
+318
+00:14:58,800 --> 00:15:02,310
+Um, so here's what the the real
+
+319
+00:15:02,500 --> 00:15:04,180
+underlying data looks like. This is
+
+320
+00:15:04,810 --> 00:15:06,452
+straight from the Fisher's data. You could
+
+321
+00:15:06,952 --> 00:15:08,540
+download it and make the same histogram
+
+322
+00:15:08,568 --> 00:15:11,470
+yourself. The blue is is one type of virus
+
+323
+00:15:11,970 --> 00:15:13,692
+and the The green is another type of
+
+324
+00:15:14,192 --> 00:15:16,628
+virus. Um, and so if you look at that and
+
+325
+00:15:17,128 --> 00:15:19,167
+if you squint enough, you could say, I
+
+326
+00:15:19,667 --> 00:15:21,100
+could imagine that those are actually
+
+327
+00:15:21,550 --> 00:15:24,830
+Gaussian distributions. They're they're
+
+328
+00:15:24,980 --> 00:15:26,410
+they don't look like a perfect bell curve,
+
+329
+00:15:26,910 --> 00:15:27,620
+but they're something like a normal
+
+330
+00:15:28,120 --> 00:15:30,092
+distribution going on there. Um, so we
+
+331
+00:15:30,592 --> 00:15:32,900
+could define then a mathematical model
+
+332
+00:15:32,930 --> 00:15:36,520
+where we sample data from Gaussian
+
+333
+00:15:37,020 --> 00:15:38,540
+distributions And they have different
+
+334
+00:15:38,840 --> 00:15:40,470
+parameters, and this gives us these two
+
+335
+00:15:40,970 --> 00:15:42,622
+different groups. And so then the question
+
+336
+00:15:43,122 --> 00:15:45,016
+we could ask is, if we assume that this is
+
+337
+00:15:45,516 --> 00:15:46,447
+a Gaussian distribution and this is a
+
+338
+00:15:46,450 --> 00:15:49,070
+Gaussian distribution, what are the most
+
+339
+00:15:49,420 --> 00:15:53,330
+um likely, we might
+
+340
+00:15:53,830 --> 00:15:55,562
+say, most likely parameters that generated
+
+341
+00:15:55,570 --> 00:15:59,054
+this data? Um, and in linear discriminant
+
+342
+00:15:59,554 --> 00:16:03,762
+analysis, what we're gonna do is, uh try
+
+343
+00:16:04,262 --> 00:16:05,661
+and answer that same question when we
+
+344
+00:16:06,161 --> 00:16:08,345
+don't know the two colors here. So imagine
+
+345
+00:16:08,845 --> 00:16:11,140
+we're back to our previous graph, um,
+
+346
+00:16:12,810 --> 00:16:14,621
+and we say we think this is made up of a
+
+347
+00:16:15,121 --> 00:16:16,250
+mixture of Gaussian distributions. These
+
+348
+00:16:16,750 --> 00:16:18,720
+are numbers generated from two random-
+
+349
+00:16:19,720 --> 00:16:21,274
+from two different um Gaussian
+
+350
+00:16:21,774 --> 00:16:23,150
+distributions or normal distributions.
+
+351
+00:16:23,440 --> 00:16:25,650
+What are the most likely parameters for
+
+352
+00:16:25,660 --> 00:16:26,670
+those distributions?
+
+353
+00:16:29,260 --> 00:16:32,480
+All right, so the reason I'm uh kind of
+
+354
+00:16:32,840 --> 00:16:35,004
+hammering that hard is because that's the
+
+355
+00:16:35,504 --> 00:16:36,480
+exact same framework that we're gonna
+
+356
+00:16:36,520 --> 00:16:37,694
+think about when we think of Latent
+
+357
+00:16:38,194 --> 00:16:39,730
+Dirichlet Allocation. Um,
+
+358
+00:16:40,940 --> 00:16:43,130
+so uh I originally gave this talk at
+
+359
+00:16:43,160 --> 00:16:45,580
+PyData in New York City. Um,
+
+360
+00:16:46,900 --> 00:16:49,163
+so all the code that— which is gonna be a
+
+361
+00:16:49,663 --> 00:16:50,490
+lot of the slides following— is Python
+
+362
+00:16:50,500 --> 00:16:53,590
+code. Um, it all makes sense to me. I look
+
+363
+00:16:54,090 --> 00:16:56,673
+at Python every day. Um, if there are
+
+364
+00:16:57,173 --> 00:16:57,881
+things that you have questions about,
+
+365
+00:16:57,930 --> 00:16:59,646
+feel free to ask, but most of it is gonna
+
+366
+00:17:00,146 --> 00:17:03,955
+be um pretty readable. Um, but so, let's
+
+367
+00:17:04,455 --> 00:17:05,596
+try and see what that would look like to
+
+368
+00:17:06,096 --> 00:17:09,900
+generate data from uh from
+
+369
+00:17:10,400 --> 00:17:13,572
+this model that I'm describing. So we're
+
+370
+00:17:14,072 --> 00:17:15,287
+gonna say, we're gonna define mixture
+
+371
+00:17:15,787 --> 00:17:18,675
+proportions. So what that's saying is that
+
+372
+00:17:18,680 --> 00:17:20,550
+the we're gonna assume the two groups are
+
+373
+00:17:21,050 --> 00:17:22,951
+about the same size. So the proportions
+
+374
+00:17:23,451 --> 00:17:25,646
+are 50/50. And then our means of our
+
+375
+00:17:26,146 --> 00:17:27,367
+Gaussian distributions are gonna be about
+
+376
+00:17:27,867 --> 00:17:30,216
+5 and about 6.6. So I just guessed from
+
+377
+00:17:30,716 --> 00:17:33,000
+here, maybe about 5, and here about 6.6.
+
+378
+00:17:33,390 --> 00:17:37,352
+And then I um gave it standard deviations
+
+379
+00:17:37,420 --> 00:17:40,716
+for the uh the two distributions.
+
+380
+00:17:41,216 --> 00:17:43,047
+So I'm defining all these parameters for a
+
+381
+00:17:43,547 --> 00:17:44,830
+model, and I'm saying, what I'm saying
+
+382
+00:17:45,330 --> 00:17:48,359
+right now is that that those parameters
+
+383
+00:17:48,859 --> 00:17:50,097
+are gonna generate data that looks similar
+
+384
+00:17:50,597 --> 00:17:53,099
+to this. So I have 100 data points. For
+
+385
+00:17:53,599 --> 00:17:55,150
+each data point, I'm gonna go in and
+
+386
+00:17:55,470 --> 00:17:59,078
+randomly choose um one
+
+387
+00:17:59,578 --> 00:18:00,950
+of my iris types. So I'm just gonna say,
+
+388
+00:18:01,450 --> 00:18:04,639
+am I A or B, given a 50/50 division. Um
+
+389
+00:18:05,139 --> 00:18:06,640
+and then I'm gonna join uh generate the
+
+390
+00:18:07,140 --> 00:18:10,568
+sepal length um from these mean and
+
+391
+00:18:11,068 --> 00:18:12,097
+standard deviation for one normal
+
+392
+00:18:12,597 --> 00:18:13,670
+distribution, mean and standard deviation
+
+393
+00:18:13,690 --> 00:18:15,374
+for the other. And which one I choose
+
+394
+00:18:15,874 --> 00:18:17,664
+depends on which iris_type I generated in
+
+395
+00:18:18,164 --> 00:18:20,310
+the first line. So this is just saying
+
+396
+00:18:20,421 --> 00:18:23,904
+generate a random uh normal variate and
+
+397
+00:18:24,404 --> 00:18:26,314
+then I'm gonna append it to a list. So if
+
+398
+00:18:26,814 --> 00:18:30,933
+I do that, I generated uh data randomly
+
+399
+00:18:31,433 --> 00:18:34,247
+that looks like this. And if you remember
+
+400
+00:18:34,747 --> 00:18:36,171
+back to the graph we just had, it looks
+
+401
+00:18:36,671 --> 00:18:38,120
+something sort of maybe like that data
+
+402
+00:18:38,620 --> 00:18:41,297
+that we just had, right? Any questions
+
+403
+00:18:41,797 --> 00:18:43,706
+right at that point then, how how we came
+
+404
+00:18:44,206 --> 00:18:44,280
+up with this?
+
+405
+00:18:47,450 --> 00:18:51,676
+All right, so um so
+
+406
+00:18:52,176 --> 00:18:55,257
+far we're um manually specifying all the
+
+407
+00:18:55,360 --> 00:18:59,340
+parameters for our model. Um if
+
+408
+00:18:59,380 --> 00:19:00,740
+we want to take that a step further,
+
+409
+00:19:01,240 --> 00:19:02,762
+instead of just manually specifying all
+
+410
+00:19:03,262 --> 00:19:08,100
+these parameters, we could um also-
+
+411
+00:19:08,370 --> 00:19:10,259
+these are just numbers. We could get them
+
+412
+00:19:10,759 --> 00:19:12,457
+from a- probability distribution. So we
+
+413
+00:19:12,957 --> 00:19:14,617
+could define probability distributions
+
+414
+00:19:15,117 --> 00:19:17,240
+that generate all these numbers just for
+
+415
+00:19:17,260 --> 00:19:19,462
+fun if we want to. Um, we're gonna
+
+416
+00:19:19,962 --> 00:19:20,884
+generate our mixture proportions from
+
+417
+00:19:21,384 --> 00:19:22,690
+something called Dirichlet distribution.
+
+418
+00:19:23,640 --> 00:19:25,144
+Name probably rings a bell, and I'll talk
+
+419
+00:19:25,644 --> 00:19:27,170
+about that more in a second. And then our
+
+420
+00:19:27,670 --> 00:19:29,317
+means, we're gonna we're gonna assume that
+
+421
+00:19:29,817 --> 00:19:30,997
+these also come from a normal
+
+422
+00:19:31,497 --> 00:19:32,410
+distribution. So the means of a normal
+
+423
+00:19:32,910 --> 00:19:33,890
+distribution from a normal distribution,
+
+424
+00:19:34,350 --> 00:19:35,703
+and our standard deviations we're gonna
+
+425
+00:19:36,203 --> 00:19:37,580
+draw from normal distribution just 'cause
+
+426
+00:19:38,080 --> 00:19:41,605
+it's easy. Um, so just
+
+427
+00:19:42,105 --> 00:19:43,684
+a a brief aside, what is a Dirichlet
+
+428
+00:19:44,184 --> 00:19:45,608
+distribution? Um, it's a continuous
+
+429
+00:19:46,108 --> 00:19:48,490
+distribution over unit vectors. Um,
+
+430
+00:19:49,580 --> 00:19:52,430
+a um,
+
+431
+00:19:52,920 --> 00:19:55,093
+a sample from a Dirichlet distribution,
+
+432
+00:19:55,120 --> 00:19:56,773
+so it's a it's a probability distribution.
+
+433
+00:19:57,273 --> 00:19:59,081
+If we draw a sample from it, could often
+
+434
+00:19:59,581 --> 00:20:01,696
+be itself considered a probability
+
+435
+00:20:02,196 --> 00:20:03,660
+distribution. And that's a little bit
+
+436
+00:20:03,680 --> 00:20:05,208
+confusing. We're thinking about a
+
+437
+00:20:05,708 --> 00:20:08,030
+distribution where a sample is itself a
+
+438
+00:20:08,290 --> 00:20:10,470
+probability distribution. In our example
+
+439
+00:20:10,490 --> 00:20:12,538
+problem, a sample from a Dirichlet
+
+440
+00:20:13,038 --> 00:20:14,459
+distribution determines the relative
+
+441
+00:20:14,959 --> 00:20:16,203
+number of data points that go into each of
+
+442
+00:20:16,703 --> 00:20:19,677
+our groups. So by sampling from unit
+
+443
+00:20:19,690 --> 00:20:22,603
+vectors, we mean that if we draw a sample,
+
+444
+00:20:23,103 --> 00:20:25,081
+it's gonna add up to 1. And in this case,
+
+445
+00:20:25,581 --> 00:20:29,154
+we have two just two um elements.
+
+446
+00:20:29,654 --> 00:20:31,050
+All a Dirichlet distribution is is like
+
+447
+00:20:31,510 --> 00:20:33,270
+random sample that generates a weight
+
+448
+00:20:33,420 --> 00:20:36,110
+saying how likely our coin is to be heads
+
+449
+00:20:36,263 --> 00:20:39,830
+or tails. Put another way, these are-
+
+450
+00:20:40,750 --> 00:20:42,144
+we're talking about 2-dimensional
+
+451
+00:20:42,644 --> 00:20:43,890
+Dirichlet distribution. You could also
+
+452
+00:20:44,390 --> 00:20:46,970
+think about it 3-dimensional and draw 10
+
+453
+00:20:47,470 --> 00:20:50,238
+random variables from it. So each each
+
+454
+00:20:50,738 --> 00:20:52,561
+sample from our distribution, if you look
+
+455
+00:20:53,061 --> 00:20:54,390
+at these numbers and you add them up,
+
+456
+00:20:54,890 --> 00:20:56,589
+they're gonna add up across to 1. So this
+
+457
+00:20:57,089 --> 00:20:58,858
+is a sample from the distribution, this is
+
+458
+00:20:59,358 --> 00:21:00,880
+a sample from the distribution, Uh, and
+
+459
+00:21:01,380 --> 00:21:03,670
+all of- um,
+
+460
+00:21:04,350 --> 00:21:06,182
+you could consider this then to be a
+
+461
+00:21:06,682 --> 00:21:11,271
+probability distribution, um, where you're
+
+462
+00:21:11,350 --> 00:21:13,380
+have a like a 3-sided die that you're
+
+463
+00:21:13,880 --> 00:21:15,173
+rolling, and it's the likelihood of it
+
+464
+00:21:15,673 --> 00:21:17,164
+landing on each side. If that is a little
+
+465
+00:21:17,664 --> 00:21:18,307
+bit confusing to you, if that's the first
+
+466
+00:21:18,807 --> 00:21:20,087
+time you've ever heard that, um,
+
+467
+00:21:20,587 --> 00:21:22,040
+hopefully that's a help- helpful start of
+
+468
+00:21:22,540 --> 00:21:24,605
+an introduction, but you're gonna be able
+
+469
+00:21:25,105 --> 00:21:26,192
+to follow, I think, the talk without
+
+470
+00:21:26,692 --> 00:21:30,973
+understanding that. Um, so this
+
+471
+00:21:31,473 --> 00:21:34,430
+is uh maybe making- thinking about our
+
+472
+00:21:34,930 --> 00:21:37,280
+model in a slightly more Bayesian fashion.
+
+473
+00:21:37,750 --> 00:21:39,969
+Um, so we want to generate data that looks
+
+474
+00:21:40,469 --> 00:21:42,280
+like this Iris data. So we're going to
+
+475
+00:21:42,780 --> 00:21:44,349
+randomly choose our mixture proportion
+
+476
+00:21:44,849 --> 00:21:45,820
+from a Dirichlet distribution. We're going
+
+477
+00:21:45,868 --> 00:21:48,041
+to randomly choose mean, and we're
+
+478
+00:21:48,541 --> 00:21:50,184
+randomly choose standard deviation. Uh,
+
+479
+00:21:50,684 --> 00:21:51,848
+and then we're going to sample 100 data
+
+480
+00:21:51,930 --> 00:21:54,268
+points. Um, and we're going to sample
+
+481
+00:21:54,768 --> 00:21:55,704
+exactly the same way we did before,
+
+482
+00:21:56,204 --> 00:21:57,107
+except instead of using our fixed
+
+483
+00:21:57,210 --> 00:21:58,511
+parameters, we have these randomly
+
+484
+00:21:59,011 --> 00:22:02,250
+generated. And so if we run that, we get,
+
+485
+00:22:02,270 --> 00:22:05,020
+again, data that looks like this. Now the
+
+486
+00:22:05,560 --> 00:22:08,302
+it might be shifted or or skewed a little
+
+487
+00:22:08,802 --> 00:22:09,740
+bit differently from our earlier data,
+
+488
+00:22:10,090 --> 00:22:12,130
+but you see that this looks something
+
+489
+00:22:12,630 --> 00:22:13,435
+similar to the data that we had
+
+490
+00:22:13,935 --> 00:22:15,539
+originally. But this is data that we just
+
+491
+00:22:16,039 --> 00:22:19,460
+randomly simulated using Python. The code
+
+492
+00:22:19,960 --> 00:22:20,953
+here is just making the plot, so you can
+
+493
+00:22:21,453 --> 00:22:23,900
+ignore the you can ignore the code. Um.
+
+494
+00:22:25,710 --> 00:22:28,970
+Right, so we randomly generated this data.
+
+495
+00:22:29,007 --> 00:22:31,170
+If we ran all the same code again,
+
+496
+00:22:31,540 --> 00:22:35,135
+um, we would get different
+
+497
+00:22:35,635 --> 00:22:37,191
+looking data. So here's just the same
+
+498
+00:22:37,230 --> 00:22:39,086
+code. We could run it a second time, and
+
+499
+00:22:39,586 --> 00:22:42,566
+we get completely different looking data.
+
+500
+00:22:43,066 --> 00:22:44,210
+But we see again, it's these two Gaussian
+
+501
+00:22:44,710 --> 00:22:45,150
+distributions.
+
+502
+00:22:49,910 --> 00:22:55,724
+Okay. So um all
+
+503
+00:22:56,224 --> 00:22:58,223
+we're doing right now is randomly
+
+504
+00:22:58,723 --> 00:23:01,250
+generating data. And what you're saying to
+
+505
+00:23:01,750 --> 00:23:05,133
+me, maybe, or thinking, is how then is
+
+506
+00:23:05,633 --> 00:23:09,970
+this connected um to machine learning or
+
+507
+00:23:10,470 --> 00:23:11,823
+to Bayesian modeling or these various
+
+508
+00:23:12,323 --> 00:23:15,810
+things? Um and the idea-
+
+509
+00:23:17,890 --> 00:23:21,120
+And this is a this is an uh
+
+510
+00:23:21,730 --> 00:23:24,510
+a big idea in this whole talk, is that
+
+511
+00:23:25,100 --> 00:23:26,953
+here we're thinking about generating data
+
+512
+00:23:27,453 --> 00:23:29,640
+in a forward fashion. We could instead
+
+513
+00:23:30,140 --> 00:23:32,940
+start from our data and work back up, and
+
+514
+00:23:33,440 --> 00:23:35,269
+and what work back up means is a little
+
+515
+00:23:35,769 --> 00:23:38,233
+bit irrelevant right now, and say, given
+
+516
+00:23:38,733 --> 00:23:40,020
+this data, what are the parameters that
+
+517
+00:23:40,520 --> 00:23:43,130
+we're most likely to have generated? This
+
+518
+00:23:43,330 --> 00:23:46,540
+data. So we could go back to our Iris
+
+519
+00:23:47,040 --> 00:23:48,950
+data, our our histogram that has two
+
+520
+00:23:49,450 --> 00:23:51,195
+modes, but we didn't know which group it's
+
+521
+00:23:51,695 --> 00:23:53,700
+in, and say, we're gonna assume that this
+
+522
+00:23:54,200 --> 00:23:56,830
+came from two different normal
+
+523
+00:23:57,220 --> 00:23:59,340
+distributions. What are the parameters
+
+524
+00:23:59,840 --> 00:24:02,072
+that were most likely to have generated
+
+525
+00:24:02,572 --> 00:24:05,220
+that data? And most likely could mean,
+
+526
+00:24:05,640 --> 00:24:07,870
+um, uh,
+
+527
+00:24:09,300 --> 00:24:11,220
+different things. Uh, I mean, you,
+
+528
+00:24:12,260 --> 00:24:12,920
+um,
+
+529
+00:24:14,790 --> 00:24:18,315
+uh, if you've heard of maximum
+
+530
+00:24:18,815 --> 00:24:19,792
+likelihood estimation, for example,
+
+531
+00:24:20,292 --> 00:24:21,857
+that's a way of of defining what we mean
+
+532
+00:24:22,357 --> 00:24:24,520
+by most likely, or in a Bayesian context,
+
+533
+00:24:25,010 --> 00:24:28,488
+um, we're gonna start
+
+534
+00:24:28,988 --> 00:24:31,364
+with what we're gonna call our prior
+
+535
+00:24:31,864 --> 00:24:33,030
+distribution and say like, well, we have
+
+536
+00:24:33,530 --> 00:24:34,550
+some idea of what those parameters must
+
+537
+00:24:35,050 --> 00:24:36,330
+have looked like. So let's start with
+
+538
+00:24:36,360 --> 00:24:38,548
+those and then feed our data into it and
+
+539
+00:24:39,048 --> 00:24:41,302
+then get this um Bayesian estimate, um
+
+540
+00:24:41,802 --> 00:24:43,043
+which instead of just being a single value
+
+541
+00:24:43,543 --> 00:24:44,790
+like you get in maximum likelihood
+
+542
+00:24:45,170 --> 00:24:46,540
+estimation, you get a distribution. But
+
+543
+00:24:47,020 --> 00:24:49,279
+all those things are are important but a
+
+544
+00:24:49,779 --> 00:24:51,750
+little bit irrelevant. And the idea being
+
+545
+00:24:52,990 --> 00:24:56,630
+what we're trying to do is uh have some
+
+546
+00:24:57,130 --> 00:24:58,944
+data, define the process that we think
+
+547
+00:24:59,444 --> 00:25:00,848
+generated that data, and then work
+
+548
+00:25:00,920 --> 00:25:02,760
+backwards on that process and say what's
+
+549
+00:25:03,060 --> 00:25:04,583
+What are the parameters of that process
+
+550
+00:25:04,670 --> 00:25:06,950
+that made this data happen? Um,
+
+551
+00:25:07,810 --> 00:25:10,190
+so in our example here, given data without
+
+552
+00:25:10,690 --> 00:25:12,230
+cluster assignments, uh and in no
+
+553
+00:25:12,730 --> 00:25:16,150
+particular order, first we need to specify
+
+554
+00:25:16,180 --> 00:25:18,640
+which cluster we think the point is most
+
+555
+00:25:19,140 --> 00:25:21,614
+likely to come from. And then for each of
+
+556
+00:25:22,114 --> 00:25:23,550
+our two clusters, what are the parameters
+
+557
+00:25:24,050 --> 00:25:26,083
+that— the me- if they're normal, the what
+
+558
+00:25:26,583 --> 00:25:27,630
+is the mean and standard deviation that
+
+559
+00:25:27,640 --> 00:25:30,350
+define that? That cluster. Um,
+
+560
+00:25:31,590 --> 00:25:34,520
+and then somewhat related here,
+
+561
+00:25:35,450 --> 00:25:39,231
+um, what's the mixture of um proportions
+
+562
+00:25:39,731 --> 00:25:40,898
+between the two clusters? So what what are
+
+563
+00:25:41,398 --> 00:25:42,650
+the relative sizes of the two clusters?
+
+564
+00:25:44,360 --> 00:25:47,495
+So instead of working forward to generate
+
+565
+00:25:47,995 --> 00:25:50,211
+our data, we're working backwards to find
+
+566
+00:25:50,711 --> 00:25:52,880
+our parameters given our data. Yes?
+
+567
+00:25:55,950 --> 00:25:58,129
+Yeah. When you say find the parameters of
+
+568
+00:25:58,350 --> 00:26:00,690
+each cluster, you talked about a Bayesian
+
+569
+00:26:01,110 --> 00:26:04,450
+approach. Is it repeated simulation
+
+570
+00:26:04,950 --> 00:26:08,010
+to find the optimal set of parameters,
+
+571
+00:26:08,400 --> 00:26:11,056
+or is there an algorithmic way to
+
+572
+00:26:11,556 --> 00:26:13,433
+determine the parameters? Yeah, so that's
+
+573
+00:26:13,933 --> 00:26:17,130
+a very good question. So the question is,
+
+574
+00:26:18,160 --> 00:26:20,410
+when we talk about finding the parameters,
+
+575
+00:26:20,720 --> 00:26:23,223
+Do you just like run some algorithm to
+
+576
+00:26:23,723 --> 00:26:24,744
+find those, or is there an optimal way to
+
+577
+00:26:25,244 --> 00:26:28,503
+find those? Um, uh, the answer to that
+
+578
+00:26:29,003 --> 00:26:32,970
+question um depends on
+
+579
+00:26:34,690 --> 00:26:37,974
+uh being more specific about what you
+
+580
+00:26:38,474 --> 00:26:40,473
+define how you define the problem. One one
+
+581
+00:26:40,973 --> 00:26:42,580
+possibility is that you could take this,
+
+582
+00:26:43,190 --> 00:26:45,001
+and you could take your likelihood
+
+583
+00:26:45,501 --> 00:26:46,348
+function, which we talked about the
+
+584
+00:26:46,848 --> 00:26:48,684
+likelihood for for Latent Dirichlet
+
+585
+00:26:49,184 --> 00:26:50,810
+Allocation way back. And you could- you
+
+586
+00:26:51,310 --> 00:26:51,968
+can frame this completely as an
+
+587
+00:26:52,468 --> 00:26:53,598
+optimization problem and you can just
+
+588
+00:26:54,098 --> 00:26:57,149
+solve that and get your- that's like a
+
+589
+00:26:57,649 --> 00:27:00,442
+maximum likelihood or a MAP estimate, MLE
+
+590
+00:27:00,942 --> 00:27:03,170
+or MAP estimate.
+
+591
+00:27:05,860 --> 00:27:09,877
+So that's one option. In a- in
+
+592
+00:27:10,377 --> 00:27:12,318
+a Bayesian context, what you often end up
+
+593
+00:27:12,818 --> 00:27:14,855
+doing is instead of thinking about trying
+
+594
+00:27:15,355 --> 00:27:19,467
+to find um fixed values
+
+595
+00:27:19,967 --> 00:27:21,210
+for your parameters or point estimates.
+
+596
+00:27:21,281 --> 00:27:24,160
+You're instead gonna say, um let me try
+
+597
+00:27:24,660 --> 00:27:27,637
+and find- let me describe these as
+
+598
+00:27:27,740 --> 00:27:29,333
+probability distributions, which we kind
+
+599
+00:27:29,833 --> 00:27:31,109
+of did in sampling, and find what were the
+
+600
+00:27:31,609 --> 00:27:34,790
+most likely um probability distributions,
+
+601
+00:27:35,130 --> 00:27:36,760
+which in in some ways helps capture
+
+602
+00:27:37,310 --> 00:27:39,622
+uncertainty that we have because of noise
+
+603
+00:27:40,122 --> 00:27:41,786
+or or other things. And when you do that,
+
+604
+00:27:42,286 --> 00:27:43,835
+there are- You can also frame that as an
+
+605
+00:27:44,335 --> 00:27:46,108
+optimization problem. Uh, my background's
+
+606
+00:27:46,608 --> 00:27:47,510
+in operations research, though. I'm
+
+607
+00:27:47,550 --> 00:27:49,597
+pleased to find out everything is actually
+
+608
+00:27:50,097 --> 00:27:51,570
+just an optimization problem. But um,
+
+609
+00:27:52,660 --> 00:27:56,111
+another possibility is uh, if you hear
+
+610
+00:27:56,611 --> 00:27:59,740
+about MCMC, Markov Chain Monte Carlo,
+
+611
+00:28:00,160 --> 00:28:00,670
+um,
+
+612
+00:28:03,310 --> 00:28:05,339
+arguably also sort of an optimization
+
+613
+00:28:05,839 --> 00:28:07,400
+thing. But essentially, what you're doing
+
+614
+00:28:07,900 --> 00:28:12,655
+there is figuring
+
+615
+00:28:13,155 --> 00:28:14,470
+out a way to draw samples from these
+
+616
+00:28:14,540 --> 00:28:16,903
+probability distributions that that we're
+
+617
+00:28:17,403 --> 00:28:19,201
+modeling. And so then you run this thing
+
+618
+00:28:19,701 --> 00:28:21,290
+for a long time and it it's painfully slow
+
+619
+00:28:21,660 --> 00:28:23,500
+and it just spits out random numbers and
+
+620
+00:28:24,000 --> 00:28:25,257
+those random numbers you get to interpret
+
+621
+00:28:25,757 --> 00:28:26,967
+as the distributions describing the
+
+622
+00:28:27,040 --> 00:28:28,690
+parameters of your model. Does that help?
+
+623
+00:28:30,010 --> 00:28:34,044
+Uh and so um If
+
+624
+00:28:34,544 --> 00:28:36,106
+you want to apply this stuff, you have to
+
+625
+00:28:36,606 --> 00:28:39,295
+start to understand um those things at a
+
+626
+00:28:39,795 --> 00:28:43,309
+little bit deeper level. Um in this talk,
+
+627
+00:28:43,809 --> 00:28:47,260
+I am not uh hoping to tell you at all
+
+628
+00:28:47,760 --> 00:28:50,615
+how to actually solve um Latent Dirichlet
+
+629
+00:28:51,115 --> 00:28:52,446
+Allocation and actually find topics in a
+
+630
+00:28:52,946 --> 00:28:55,038
+model. Um what I'm hoping to communicate
+
+631
+00:28:55,538 --> 00:28:57,460
+is how how the model actually works,
+
+632
+00:28:57,830 --> 00:29:00,980
+which is um a big step,
+
+633
+00:29:01,500 --> 00:29:03,522
+it's gonna really help you as you try to
+
+634
+00:29:04,022 --> 00:29:05,020
+solve it and try to interpret solutions.
+
+635
+00:29:06,220 --> 00:29:07,770
+If you wanna do this thing that I just
+
+636
+00:29:07,810 --> 00:29:11,321
+described here, um in Python there's a a
+
+637
+00:29:11,821 --> 00:29:15,091
+library called PyMC3. Um there's
+
+638
+00:29:15,591 --> 00:29:17,319
+a a notebook called Gaussian Mixture
+
+639
+00:29:17,819 --> 00:29:19,686
+Models in PyMC3, and this will tell you
+
+640
+00:29:20,186 --> 00:29:22,337
+exactly how to fit a Gaussian mixture
+
+641
+00:29:22,837 --> 00:29:23,315
+model, which is what we're just
+
+642
+00:29:23,815 --> 00:29:25,679
+describing, to data. So this data looks
+
+643
+00:29:26,179 --> 00:29:27,771
+kind of like ours, and it's gonna run all
+
+644
+00:29:28,271 --> 00:29:29,260
+these Markov chains, which give you a
+
+645
+00:29:29,760 --> 00:29:30,999
+bunch of random numbers. And it's gonna
+
+646
+00:29:31,499 --> 00:29:32,219
+turn out you can interpret all those
+
+647
+00:29:32,719 --> 00:29:33,907
+random numbers as describing the
+
+648
+00:29:33,960 --> 00:29:35,389
+parameters of your model. And it's it's
+
+649
+00:29:35,889 --> 00:29:37,020
+quite magical and fun if you have the
+
+650
+00:29:37,040 --> 00:29:38,070
+patience to let it run.
+
+651
+00:29:40,530 --> 00:29:44,550
+Um, anyone who has
+
+652
+00:29:46,470 --> 00:29:49,320
+spent time doing that, I'm sure, knows
+
+653
+00:29:49,820 --> 00:29:52,926
+what I mean. Um, unfortunately, I
+
+654
+00:29:53,426 --> 00:29:54,693
+navigated out of my slides, which is bad
+
+655
+00:29:55,193 --> 00:29:58,080
+news. Oh, good.
+
+656
+00:29:58,990 --> 00:30:01,580
+Um, I also have an IPython notebook.
+
+657
+00:30:03,880 --> 00:30:05,870
+Just one second, I will field that
+
+658
+00:30:05,930 --> 00:30:09,017
+question. Um, if you're interested
+
+659
+00:30:09,517 --> 00:30:11,587
+in math, which is is my favorite, uh I
+
+660
+00:30:12,087 --> 00:30:13,817
+have an IPython notebook that you can look
+
+661
+00:30:14,317 --> 00:30:17,034
+at um that talks about how you describe
+
+662
+00:30:17,534 --> 00:30:19,850
+how you def- um derive the math to
+
+663
+00:30:20,350 --> 00:30:22,920
+actually do this. And so to give you an
+
+664
+00:30:23,420 --> 00:30:24,710
+idea of what you're missing out on, you
+
+665
+00:30:25,210 --> 00:30:28,234
+get things like this. Um but my
+
+666
+00:30:28,734 --> 00:30:29,857
+contribution here is that I do the math
+
+667
+00:30:29,870 --> 00:30:32,180
+and then I actually uh write it all out in
+
+668
+00:30:32,250 --> 00:30:34,753
+Python, um and so you can work through
+
+669
+00:30:35,253 --> 00:30:37,083
+both. But uh it's quite quite a blast to
+
+670
+00:30:37,583 --> 00:30:41,417
+do this stuff, uh I think so. Melinda also
+
+671
+00:30:41,490 --> 00:30:43,380
+thinks so, I bet. A question?
+
+672
+00:30:55,840 --> 00:30:59,442
+Yeah, I mean, so if your data doesn't- if
+
+673
+00:30:59,942 --> 00:31:00,654
+you don't have enough data- so the
+
+674
+00:31:01,154 --> 00:31:01,945
+question was, what if your Gaussians
+
+675
+00:31:02,445 --> 00:31:05,624
+overlap? Um, the short answer is
+
+676
+00:31:06,124 --> 00:31:06,770
+you just don't have enough data. In that
+
+677
+00:31:07,270 --> 00:31:08,347
+case, you need other dimensions to your
+
+678
+00:31:08,847 --> 00:31:09,626
+problem or something to figure out how to
+
+679
+00:31:10,126 --> 00:31:11,210
+do counter-discrimination.
+
+680
+00:31:22,030 --> 00:31:24,440
+Um, well,
+
+681
+00:31:26,110 --> 00:31:28,098
+you would, yeah. I mean, it's it's not
+
+682
+00:31:28,598 --> 00:31:30,260
+magic, right? So the if there's nothing if
+
+683
+00:31:30,760 --> 00:31:32,040
+there's no way to tell the things apart,
+
+684
+00:31:32,150 --> 00:31:33,351
+just because you do a lot of fancy math,
+
+685
+00:31:33,851 --> 00:31:34,671
+you're not gonna be able to tell them
+
+686
+00:31:34,760 --> 00:31:38,010
+apart. Does that- Rule of thumb, they need
+
+687
+00:31:38,026 --> 00:31:40,360
+to be- sorry, I'm totally interrupting,
+
+688
+00:31:40,860 --> 00:31:42,277
+I'm sorry- they need to be at least 1
+
+689
+00:31:42,777 --> 00:31:44,753
+standard deviation apart, right? That you
+
+690
+00:31:45,253 --> 00:31:46,442
+need about 1 standard deviation to
+
+691
+00:31:46,942 --> 00:31:48,100
+separate them. I'm just saying that the
+
+692
+00:31:48,600 --> 00:31:49,962
+first step there, find the cluster for
+
+693
+00:31:50,462 --> 00:31:52,296
+each group, might not be necessary in
+
+694
+00:31:52,796 --> 00:31:54,861
+order to find the parameters. But you you
+
+695
+00:31:55,361 --> 00:31:58,050
+you can't start talking about- I mean,
+
+696
+00:31:59,240 --> 00:32:01,396
+for the recording, the question is, what
+
+697
+00:32:01,896 --> 00:32:03,338
+if you can't tell your groups apart, can
+
+698
+00:32:03,838 --> 00:32:05,473
+you still find the parameters? But And one
+
+699
+00:32:05,973 --> 00:32:07,592
+way you can think about it is if you're if
+
+700
+00:32:07,610 --> 00:32:09,274
+you can't really discriminate, there are
+
+701
+00:32:09,280 --> 00:32:11,177
+potentially like infinite possible ways to
+
+702
+00:32:11,677 --> 00:32:14,228
+discriminate. And so I I don't actually
+
+703
+00:32:14,728 --> 00:32:15,570
+know exactly what happens if you try and
+
+704
+00:32:15,600 --> 00:32:17,110
+fit something like that with MCMC, but
+
+705
+00:32:17,380 --> 00:32:19,400
+typically mathematically, if you have this
+
+706
+00:32:19,900 --> 00:32:20,687
+optimization and you're looking for
+
+707
+00:32:21,187 --> 00:32:22,383
+infinite number or there are an infinite
+
+708
+00:32:22,883 --> 00:32:23,760
+number of possible solutions, it's never
+
+709
+00:32:24,260 --> 00:32:26,093
+gonna converge on your solution or or
+
+710
+00:32:26,593 --> 00:32:27,360
+various things could go wrong like that.
+
+711
+00:32:27,800 --> 00:32:30,000
+But the reality is a one-dimensional
+
+712
+00:32:30,460 --> 00:32:32,834
+Gaussian discriminant analysis is only
+
+713
+00:32:33,334 --> 00:32:36,010
+interesting in textbooks. I mean, if
+
+714
+00:32:36,510 --> 00:32:37,952
+anyone has a counterexample to that, I'd
+
+715
+00:32:38,452 --> 00:32:41,090
+be curious. But um, you start to define
+
+716
+00:32:41,590 --> 00:32:42,570
+models where you have much more complex
+
+717
+00:32:42,660 --> 00:32:44,155
+data, that's where it really gets to be
+
+718
+00:32:44,655 --> 00:32:48,293
+interesting. But I mean, uh, I I don't
+
+719
+00:32:48,793 --> 00:32:50,140
+know about how all this necessarily
+
+720
+00:32:50,178 --> 00:32:53,690
+happens, but um, often if you
+
+721
+00:32:54,190 --> 00:32:56,310
+try and define models for this kind of
+
+722
+00:32:56,810 --> 00:33:00,333
+thing, you end up having uh like matrices
+
+723
+00:33:00,833 --> 00:33:04,410
+that uh are ill-conditioned, and then you
+
+724
+00:33:04,600 --> 00:33:06,765
+you have numerical instability as you try
+
+725
+00:33:07,265 --> 00:33:08,130
+to solve- like all kinds of disastrous
+
+726
+00:33:08,630 --> 00:33:10,632
+things try to go wrong if you if you have
+
+727
+00:33:11,132 --> 00:33:12,300
+an ill-defined model like that, often.
+
+728
+00:33:13,310 --> 00:33:16,573
+All right. Um, so to
+
+729
+00:33:17,073 --> 00:33:18,830
+move one step beyond that, um,
+
+730
+00:33:21,590 --> 00:33:24,758
+uh just To get Melinda's comment a second
+
+731
+00:33:25,258 --> 00:33:26,169
+ago on the recording, what Melinda said is
+
+732
+00:33:26,680 --> 00:33:28,517
+a rule of thumb is you want your groups in
+
+733
+00:33:29,017 --> 00:33:30,481
+a Gaussian distribution to be a standard
+
+734
+00:33:30,981 --> 00:33:32,130
+deviation apart before you try and fit
+
+735
+00:33:32,190 --> 00:33:35,397
+them. But um that's not related to this
+
+736
+00:33:35,897 --> 00:33:39,955
+slide, but I just thought of that. Um so
+
+737
+00:33:40,455 --> 00:33:41,350
+I say there's nothing inherently special
+
+738
+00:33:41,850 --> 00:33:43,024
+about the normal distribution, which is
+
+739
+00:33:43,524 --> 00:33:44,430
+supposed to make everyone with statistics
+
+740
+00:33:44,450 --> 00:33:46,479
+training laugh, uh because we know that
+
+741
+00:33:46,979 --> 00:33:47,992
+every there's everything special about
+
+742
+00:33:48,492 --> 00:33:50,668
+normal distribution. Uh, maybe the the
+
+743
+00:33:51,168 --> 00:33:53,350
+specialist of distributions. Um,
+
+744
+00:33:53,680 --> 00:33:55,860
+but in this thing that we're doing,
+
+745
+00:33:56,880 --> 00:33:59,117
+as we were generating data, we were like
+
+746
+00:33:59,617 --> 00:34:01,980
+sampling from a normal distribution, but
+
+747
+00:34:02,168 --> 00:34:03,894
+in our Python code, it's clear we could
+
+748
+00:34:04,394 --> 00:34:05,657
+just throw any distribution in there we
+
+749
+00:34:06,157 --> 00:34:10,100
+want. Um, so we could define um,
+
+750
+00:34:12,760 --> 00:34:14,610
+uh, our mixture proportion again, and then
+
+751
+00:34:15,110 --> 00:34:16,719
+we could define something some these uh
+
+752
+00:34:17,219 --> 00:34:18,940
+cluster distributions, which are are just
+
+753
+00:34:19,490 --> 00:34:22,859
+um numbers that happen to sum to 1. Uh and
+
+754
+00:34:23,359 --> 00:34:24,430
+then for every data point, we could
+
+755
+00:34:24,850 --> 00:34:26,730
+randomly choose which cluster the data
+
+756
+00:34:26,740 --> 00:34:28,525
+point is gonna be in. And then instead of
+
+757
+00:34:29,025 --> 00:34:30,140
+drawing from a normal distribution like we
+
+758
+00:34:30,640 --> 00:34:32,299
+did a second ago, we could just randomly
+
+759
+00:34:32,799 --> 00:34:35,200
+choose between snake, panda, and and bar
+
+760
+00:34:35,700 --> 00:34:37,718
+chart. Uh so anyone who's knowledgeable
+
+761
+00:34:38,218 --> 00:34:40,013
+about um Python knows that this is Python
+
+762
+00:34:40,513 --> 00:34:42,366
+3, 'cause we have uh beautiful Unicode
+
+763
+00:34:42,866 --> 00:34:43,940
+like right right in there and there are no
+
+764
+00:34:44,440 --> 00:34:47,036
+errors anywhere, which is is great. Um and
+
+765
+00:34:47,536 --> 00:34:49,220
+so we could randomly choose from snake,
+
+766
+00:34:49,300 --> 00:34:52,678
+panda, and bar chart using— uh if we're in
+
+767
+00:34:52,710 --> 00:34:56,501
+cluster 1, a 30% chance
+
+768
+00:34:57,001 --> 00:34:58,481
+we get snake, 30% chance we get panda,
+
+769
+00:34:58,981 --> 00:35:00,496
+30% chance we get bar chart. If we're in
+
+770
+00:35:00,996 --> 00:35:03,538
+cluster 2, 20% chance we get snake, 80%
+
+771
+00:35:04,038 --> 00:35:05,550
+chance we get panda, and no chance we get
+
+772
+00:35:06,050 --> 00:35:07,280
+bar chart. We we can generate data like
+
+773
+00:35:07,780 --> 00:35:08,385
+that. There's no one stopping us from
+
+774
+00:35:08,885 --> 00:35:09,937
+doing that. Doing that, right? So then we
+
+775
+00:35:10,437 --> 00:35:14,130
+could um get the these two groups
+
+776
+00:35:14,630 --> 00:35:16,302
+of data, which we can't plot in the same
+
+777
+00:35:16,802 --> 00:35:17,743
+way, but we have a bunch of snakes, a
+
+778
+00:35:18,243 --> 00:35:19,350
+bunch of pandas, a bunch of bar charts.
+
+779
+00:35:19,480 --> 00:35:21,376
+And the top one and the bottom is the same
+
+780
+00:35:21,876 --> 00:35:23,809
+except uh no bar charts, and we can see
+
+781
+00:35:24,309 --> 00:35:26,250
+this one is about roughly twice as big as
+
+782
+00:35:26,700 --> 00:35:28,610
+as this one, give or take a little bit.
+
+783
+00:35:28,703 --> 00:35:33,826
+All right, so we can um uh we
+
+784
+00:35:34,326 --> 00:35:37,147
+can start to uh describe how we generate
+
+785
+00:35:37,647 --> 00:35:39,986
+data any way we want to. Uh and this is
+
+786
+00:35:40,486 --> 00:35:41,980
+the great promise of Bayesian statistics,
+
+787
+00:35:42,520 --> 00:35:45,162
+uh is that if you can describe how you get
+
+788
+00:35:45,662 --> 00:35:47,300
+your data, then you can fit this beautiful
+
+789
+00:35:47,800 --> 00:35:50,760
+statistical model to it. Um the the big uh
+
+790
+00:35:52,030 --> 00:35:53,913
+real-world question of that is is can you
+
+791
+00:35:54,413 --> 00:35:58,091
+actually fit the the the um model
+
+792
+00:35:58,591 --> 00:36:00,210
+to your data, and and the answer is often
+
+793
+00:36:01,160 --> 00:36:02,919
+Not just for anything you can describe,
+
+794
+00:36:03,419 --> 00:36:05,780
+but people like to make that claim anyway.
+
+795
+00:36:07,640 --> 00:36:10,634
+So we can extend this again, and this is
+
+796
+00:36:11,134 --> 00:36:12,249
+all kind of hypothetical at the moment,
+
+797
+00:36:12,749 --> 00:36:13,896
+but what we're gonna see is that this is
+
+798
+00:36:14,396 --> 00:36:15,662
+gonna work up towards our mathematical
+
+799
+00:36:16,162 --> 00:36:18,001
+description of generating documents. So
+
+800
+00:36:18,501 --> 00:36:20,806
+instead of um defining our mixture
+
+801
+00:36:21,306 --> 00:36:22,550
+proportions and defining our cluster
+
+802
+00:36:23,050 --> 00:36:25,846
+distributions, we could sample our mixture
+
+803
+00:36:26,346 --> 00:36:27,780
+proportions So that's whether or not
+
+804
+00:36:28,280 --> 00:36:29,256
+you're in group 1 or group 2 from a
+
+805
+00:36:29,756 --> 00:36:31,862
+Dirichlet distribution. And then for each
+
+806
+00:36:31,890 --> 00:36:34,136
+group, we have a cluster distribution
+
+807
+00:36:34,636 --> 00:36:36,290
+defining how likely are you to have snake,
+
+808
+00:36:36,350 --> 00:36:38,288
+panda, or bar chart. And so then we could
+
+809
+00:36:38,788 --> 00:36:41,027
+just randomly generate those, then
+
+810
+00:36:41,527 --> 00:36:43,200
+randomly select each of our 100 data
+
+811
+00:36:43,220 --> 00:36:44,943
+points. And then we have no idea what
+
+812
+00:36:45,443 --> 00:36:46,240
+we'll get, but we can look at our output.
+
+813
+00:36:46,830 --> 00:36:49,560
+And we have something that looks a little
+
+814
+00:36:50,060 --> 00:36:52,296
+bit similar to what we had before, but all
+
+815
+00:36:52,796 --> 00:36:57,355
+of this is- is randomly- this is like a a
+
+816
+00:36:57,855 --> 00:36:59,397
+random sample. You could consider all of
+
+817
+00:36:59,897 --> 00:37:00,868
+this as like a complex probability
+
+818
+00:37:01,368 --> 00:37:02,663
+distribution and this is a random sample
+
+819
+00:37:03,163 --> 00:37:05,000
+from it, cluster 1 and cluster 2. But
+
+820
+00:37:05,530 --> 00:37:07,960
+instead of normal random variants, we have
+
+821
+00:37:08,460 --> 00:37:10,720
+just these crazy discrete things um
+
+822
+00:37:10,870 --> 00:37:11,800
+described by Unicode.
+
+823
+00:37:15,190 --> 00:37:18,771
+Why do we do that? We're moving uh closer
+
+824
+00:37:19,271 --> 00:37:23,322
+and closer towards um describing creation
+
+825
+00:37:23,822 --> 00:37:27,610
+of documents, right? So right now, we as
+
+826
+00:37:28,110 --> 00:37:30,010
+we generated a data point, we just
+
+827
+00:37:30,510 --> 00:37:31,594
+randomly chose which group it's in and
+
+828
+00:37:32,094 --> 00:37:35,330
+then chose uh which word or emoji
+
+829
+00:37:35,820 --> 00:37:38,196
+uh we want to generate. What if we stepped
+
+830
+00:37:38,696 --> 00:37:43,730
+it up a little bit and said, um we
+
+831
+00:37:44,230 --> 00:37:47,003
+we have a vocabulary again, And then we
+
+832
+00:37:47,503 --> 00:37:49,017
+have boring vocabulary to play nice with
+
+833
+00:37:49,030 --> 00:37:52,398
+Matplotlib. Um, but what if
+
+834
+00:37:52,898 --> 00:37:54,850
+we also had two different topics, one
+
+835
+00:37:55,350 --> 00:37:56,550
+topic called sunshine and one called
+
+836
+00:37:56,580 --> 00:37:59,980
+clouds, um, and then sunny
+
+837
+00:38:00,480 --> 00:38:03,860
+and cloud here. And, um, what if
+
+838
+00:38:03,880 --> 00:38:07,520
+the way that our words are distributed
+
+839
+00:38:08,350 --> 00:38:10,653
+within the topics are defined by some sort
+
+840
+00:38:11,153 --> 00:38:12,455
+of probability distribution? So what we're
+
+841
+00:38:12,955 --> 00:38:15,950
+saying here, is in the sunny topic, it's
+
+842
+00:38:16,190 --> 00:38:19,316
+10% chance of being a snake, 30% chance of
+
+843
+00:38:19,816 --> 00:38:22,931
+being a panda, and 60% chance of being a
+
+844
+00:38:23,431 --> 00:38:26,150
+bar chart. Sunny days and and bar charts
+
+845
+00:38:26,650 --> 00:38:28,690
+go together. Um and in the cloud topic,
+
+846
+00:38:28,710 --> 00:38:31,510
+it's an 80% chance that we get a snake, a
+
+847
+00:38:31,560 --> 00:38:33,210
+10% chance we get a panda, and a 10%
+
+848
+00:38:33,710 --> 00:38:35,905
+chance we get a bar chart. And then what
+
+849
+00:38:36,405 --> 00:38:40,380
+we're gonna say down here is a sunny
+
+850
+00:38:40,880 --> 00:38:43,439
+topic is 30% chance and a cloudy topic is
+
+851
+00:38:43,939 --> 00:38:47,671
+a 70% chance. And so that's a lot
+
+852
+00:38:48,171 --> 00:38:49,803
+to keep- sorry, I keep whacking the mic,
+
+853
+00:38:49,840 --> 00:38:52,088
+John, I really apologize. Um, that's a lot
+
+854
+00:38:52,588 --> 00:38:55,193
+to keep track of in your head, but uh, so
+
+855
+00:38:55,693 --> 00:38:57,984
+here we're saying the the cloud topic is
+
+856
+00:38:58,484 --> 00:39:00,310
+70%, sunny topic is 30%.
+
+857
+00:39:01,860 --> 00:39:05,455
+Within the cloud topic, uh, snake is
+
+858
+00:39:05,460 --> 00:39:08,637
+the most likely word that we see. And in
+
+859
+00:39:09,137 --> 00:39:10,370
+the sunny topic, bar chart is the most
+
+860
+00:39:10,400 --> 00:39:14,073
+likely word that we see. So then we could
+
+861
+00:39:14,573 --> 00:39:16,217
+generate documents based on these
+
+862
+00:39:16,300 --> 00:39:19,683
+parameters, right? So what we're assuming
+
+863
+00:39:20,183 --> 00:39:22,250
+here is that we know we have 10 documents.
+
+864
+00:39:22,860 --> 00:39:25,017
+And what I'm gonna do as I generate each
+
+865
+00:39:25,040 --> 00:39:28,170
+document is randomly choose a topic the
+
+866
+00:39:28,670 --> 00:39:29,897
+document's gonna be about and then
+
+867
+00:39:30,397 --> 00:39:31,760
+randomly choose the words from that topic.
+
+868
+00:39:32,340 --> 00:39:35,547
+So I want to generate topic document 1. I
+
+869
+00:39:36,047 --> 00:39:37,280
+randomly choose its topic from this
+
+870
+00:39:37,780 --> 00:39:40,040
+discrete distribution. Well, 30% chance I
+
+871
+00:39:40,540 --> 00:39:43,726
+got sunny. And then in this case, I'm
+
+872
+00:39:44,226 --> 00:39:45,632
+gonna randomly choose how long my document
+
+873
+00:39:46,132 --> 00:39:47,586
+is from a Poisson distribution. That's
+
+874
+00:39:47,630 --> 00:39:49,172
+fine. I mean, you could generate how long
+
+875
+00:39:49,672 --> 00:39:52,043
+it is however you want. And then I'm gonna
+
+876
+00:39:52,543 --> 00:39:54,472
+generate all my words or my emoji in my
+
+877
+00:39:54,972 --> 00:39:58,610
+document um from- the
+
+878
+00:39:59,020 --> 00:40:01,490
+the word distribution that corresponds to
+
+879
+00:40:01,530 --> 00:40:04,654
+the topic. So remember, sunny topic is
+
+880
+00:40:05,154 --> 00:40:06,760
+most likely to be about bar charts. So
+
+881
+00:40:07,260 --> 00:40:09,011
+this document that's about the sunny topic
+
+882
+00:40:09,511 --> 00:40:11,512
+is mostly bar charts. And then another
+
+883
+00:40:12,012 --> 00:40:14,170
+document that's the sunny topic, it's
+
+884
+00:40:14,670 --> 00:40:16,166
+mostly about bar charts. A cloudy
+
+885
+00:40:16,666 --> 00:40:18,862
+document, mostly about snakes. Again,
+
+886
+00:40:19,362 --> 00:40:20,720
+cloudy about snakes, cloudy about snakes.
+
+887
+00:40:21,350 --> 00:40:23,615
+And then we're back to— uh we we got uh
+
+888
+00:40:24,115 --> 00:40:25,327
+our sunny document, it's about bar charts
+
+889
+00:40:25,827 --> 00:40:27,141
+again. And then clouds, it's about snakes.
+
+890
+00:40:28,490 --> 00:40:33,500
+So this is a crazy thing, and uh um
+
+891
+00:40:35,040 --> 00:40:36,212
+it's the kind of thing when I learned how
+
+892
+00:40:36,712 --> 00:40:38,791
+to program my TI-83 calculator in 7th
+
+893
+00:40:39,291 --> 00:40:40,530
+grade, I would have just like made stuff
+
+894
+00:40:40,540 --> 00:40:42,600
+like this all day long and thought it was
+
+895
+00:40:43,100 --> 00:40:44,581
+the coolest thing. But in reality, like
+
+896
+00:40:45,081 --> 00:40:46,420
+this is a completely useless thing,
+
+897
+00:40:46,920 --> 00:40:49,107
+right? There um other than making a cool
+
+898
+00:40:49,607 --> 00:40:51,510
+picture, this this doesn't help anyone.
+
+899
+00:40:51,850 --> 00:40:52,988
+You don't want to take this and show it to
+
+900
+00:40:53,488 --> 00:40:54,264
+your boss and say, you know, I understand
+
+901
+00:40:54,764 --> 00:40:56,317
+all the documents in our data now. I can
+
+902
+00:40:56,817 --> 00:40:58,210
+randomly generate meaningless documents.
+
+903
+00:40:58,760 --> 00:41:00,938
+Right? And so also, why am I saying
+
+904
+00:41:01,438 --> 00:41:04,190
+documents? You can look here,
+
+905
+00:41:05,180 --> 00:41:08,920
+uh, and these are emoji.
+
+906
+00:41:10,030 --> 00:41:11,597
+But you could also think about these as
+
+907
+00:41:11,620 --> 00:41:14,790
+being words. And you
+
+908
+00:41:15,290 --> 00:41:16,484
+could think about making your vocabulary
+
+909
+00:41:16,984 --> 00:41:18,843
+way bigger than 3. You could- make it
+
+910
+00:41:19,343 --> 00:41:20,730
+really large. You could even um
+
+911
+00:41:21,960 --> 00:41:25,240
+empirically construct topics by like
+
+912
+00:41:25,250 --> 00:41:26,830
+loading in a bunch of documents and then
+
+913
+00:41:27,330 --> 00:41:28,253
+just counting the words and using those
+
+914
+00:41:28,753 --> 00:41:31,513
+relative or empirical distributions here.
+
+915
+00:41:32,013 --> 00:41:33,507
+And so you could generate a bunch of
+
+916
+00:41:34,007 --> 00:41:35,437
+words, right? And so you could call it a
+
+917
+00:41:35,440 --> 00:41:40,013
+document. There's one glaring- maybe
+
+918
+00:41:40,513 --> 00:41:43,497
+multiple, but what is a glaring issue with
+
+919
+00:41:43,560 --> 00:41:46,820
+calling these documents? Any thoughts?
+
+920
+00:41:48,130 --> 00:41:49,910
+It's the only class participating. What?
+
+921
+00:41:50,138 --> 00:41:51,445
+There's no punctuation. There's no
+
+922
+00:41:51,945 --> 00:41:54,130
+punctuation. What?
+
+923
+00:41:56,930 --> 00:41:59,360
+There's also only one topic per document.
+
+924
+00:41:59,433 --> 00:42:01,058
+All right, so there are at least 3 glaring
+
+925
+00:42:01,558 --> 00:42:05,073
+issues. The third one being- oh,
+
+926
+00:42:05,573 --> 00:42:06,340
+I guess I'm talking about it in a second.
+
+927
+00:42:06,530 --> 00:42:10,020
+The third one being that word order
+
+928
+00:42:10,420 --> 00:42:12,550
+is completely arbitrary here. And you can
+
+929
+00:42:13,050 --> 00:42:14,005
+see that by the fact that I actually just
+
+930
+00:42:14,505 --> 00:42:16,275
+sorted these. So this isn't the order in
+
+931
+00:42:16,775 --> 00:42:21,340
+which they're generated. Um, and um,
+
+932
+00:42:21,520 --> 00:42:24,266
+I have sorted here, but in the way I'm
+
+933
+00:42:24,766 --> 00:42:25,760
+talking about this, word order doesn't
+
+934
+00:42:26,260 --> 00:42:26,970
+matter. So keep that in your mind for a
+
+935
+00:42:27,470 --> 00:42:28,270
+second. I thought that was the next slide,
+
+936
+00:42:28,760 --> 00:42:32,182
+um, but it's coming up in a moment. But
+
+937
+00:42:32,682 --> 00:42:35,406
+uh, the other things mentioned,
+
+938
+00:42:35,906 --> 00:42:37,175
+punctuation and and one topic per
+
+939
+00:42:37,675 --> 00:42:39,229
+document, is also relevant. But all right,
+
+940
+00:42:39,729 --> 00:42:42,540
+so um thinking back to our Bayesian model
+
+941
+00:42:43,040 --> 00:42:44,435
+and our example earlier, we could try and
+
+942
+00:42:44,935 --> 00:42:46,880
+reverse this process. We've defined a way
+
+943
+00:42:46,910 --> 00:42:50,129
+for generating documents. We could start
+
+944
+00:42:50,629 --> 00:42:52,530
+with a collection of documents and then
+
+945
+00:42:52,700 --> 00:42:55,290
+find the topic of each document and find
+
+946
+00:42:55,740 --> 00:42:58,990
+um the distribution over um topics. So
+
+947
+00:42:59,470 --> 00:43:01,209
+what's the proportion, the likelihood that
+
+948
+00:43:01,709 --> 00:43:03,187
+a given document is in a given about a
+
+949
+00:43:03,687 --> 00:43:05,240
+given topic? And then we could Think about
+
+950
+00:43:05,290 --> 00:43:06,795
+within that topic, how are the words
+
+951
+00:43:07,295 --> 00:43:09,098
+distributed? How likely is it if your
+
+952
+00:43:09,598 --> 00:43:11,423
+topic is sunshine, how likely is it you're
+
+953
+00:43:11,923 --> 00:43:15,401
+talking about bar charts? Right? So in our
+
+954
+00:43:15,901 --> 00:43:17,596
+heads, maybe we could imagine some sort of
+
+955
+00:43:18,096 --> 00:43:20,688
+mathematical means of starting with
+
+956
+00:43:21,188 --> 00:43:25,000
+documents and thinking about uh our
+
+957
+00:43:25,500 --> 00:43:27,497
+model and then finding the parameters that
+
+958
+00:43:27,997 --> 00:43:29,150
+we had in our model, right? So these are
+
+959
+00:43:29,650 --> 00:43:33,446
+our- all our uh parameters
+
+960
+00:43:33,946 --> 00:43:34,853
+for a model. We could try and figure out
+
+961
+00:43:35,353 --> 00:43:37,713
+what they are. We're not gonna do that,
+
+962
+00:43:38,213 --> 00:43:39,782
+but uh it turns out there you you could
+
+963
+00:43:40,282 --> 00:43:42,955
+actually do that if you wanted to. Um so
+
+964
+00:43:43,455 --> 00:43:44,653
+there are several obvious limitations here
+
+965
+00:43:45,153 --> 00:43:46,639
+in thinking about real-world data. One is
+
+966
+00:43:47,139 --> 00:43:48,160
+there's a single topic per document.
+
+967
+00:43:48,520 --> 00:43:50,960
+That's a a huge limitation uh if you know
+
+968
+00:43:51,750 --> 00:43:55,600
+um much about you know how how documents
+
+969
+00:43:55,610 --> 00:43:57,280
+get written in the English language or in
+
+970
+00:43:57,800 --> 00:44:01,260
+or just in any situation. Um,
+
+971
+00:44:02,800 --> 00:44:05,500
+another implicit assumption that I just
+
+972
+00:44:06,000 --> 00:44:08,060
+said I'm making is that the word order is
+
+973
+00:44:08,200 --> 00:44:09,620
+irrelevant. So this is what you call the
+
+974
+00:44:10,120 --> 00:44:12,272
+bag of words assumption. Uh, a third thing
+
+975
+00:44:12,772 --> 00:44:14,005
+we didn't talk about is this also is
+
+976
+00:44:14,505 --> 00:44:18,590
+assuming that we know the number of topics
+
+977
+00:44:19,100 --> 00:44:23,250
+uh that we're dealing with. So the first
+
+978
+00:44:23,750 --> 00:44:26,384
+the first issue we're gonna step forward
+
+979
+00:44:26,884 --> 00:44:28,720
+and try to deal with. The second two
+
+980
+00:44:29,220 --> 00:44:32,704
+issues are implicit
+
+981
+00:44:33,204 --> 00:44:35,298
+in Latent Dirichlet Allocation and they're
+
+982
+00:44:35,340 --> 00:44:37,132
+massive simplifying assumptions about
+
+983
+00:44:37,632 --> 00:44:41,658
+language that are in basic
+
+984
+00:44:42,158 --> 00:44:44,049
+Latent Dirichlet Allocation, just
+
+985
+00:44:44,549 --> 00:44:47,560
+something you have to to deal with. And um
+
+986
+00:44:48,670 --> 00:44:51,007
+so I put in a a slide here to to try and
+
+987
+00:44:51,507 --> 00:44:53,183
+make that hit home. Uh, again, I gave this
+
+988
+00:44:53,683 --> 00:44:55,829
+at the PyData conference, but um, for
+
+989
+00:44:56,329 --> 00:44:57,330
+those who don't know, in Python you can
+
+990
+00:44:57,840 --> 00:45:01,554
+um, you can type import this and
+
+991
+00:45:02,054 --> 00:45:03,317
+it it's kind of a Easter egg. It prints
+
+992
+00:45:03,817 --> 00:45:05,170
+out something called the Zen of Python,
+
+993
+00:45:05,480 --> 00:45:07,165
+uh, which I've concatenated all together
+
+994
+00:45:07,665 --> 00:45:08,673
+here and stripped out the punctuation,
+
+995
+00:45:09,173 --> 00:45:11,681
+but um, the Zen of Python is: beautiful is
+
+996
+00:45:12,181 --> 00:45:13,449
+better than ugly, explicit is better than
+
+997
+00:45:13,949 --> 00:45:15,960
+implicit, simple is better than complex,
+
+998
+00:45:16,000 --> 00:45:18,290
+complex is better than complicated. And so
+
+999
+00:45:18,790 --> 00:45:22,276
+on. Right, so that's uh already without
+
+1000
+00:45:22,776 --> 00:45:24,626
+the punctuation, it's kind of weird. But
+
+1001
+00:45:25,126 --> 00:45:26,410
+if you make the bag of words assumption,
+
+1002
+00:45:26,890 --> 00:45:30,143
+uh you know, you could probably go back in
+
+1003
+00:45:30,643 --> 00:45:33,426
+and figure out the punctuation here. But
+
+1004
+00:45:33,926 --> 00:45:34,715
+if you make the bag of words assumption,
+
+1005
+00:45:35,215 --> 00:45:36,730
+the Zen of Python is A, A, although,
+
+1006
+00:45:37,230 --> 00:45:39,290
+although, although, ambiguity, and, are,
+
+1007
+00:45:39,300 --> 00:45:42,300
+aren't, at, bad, B, B, B, beats,
+
+1008
+00:45:42,460 --> 00:45:44,667
+beautiful. If someone memorizes that, you
+
+1009
+00:45:45,167 --> 00:45:47,060
+could recite it at a- maybe Chris will let
+
+1010
+00:45:47,560 --> 00:45:50,260
+you recite it at PyData next year.
+
+1011
+00:45:51,640 --> 00:45:54,100
+Xen and Python in alphabetical order. But
+
+1012
+00:45:54,600 --> 00:45:58,405
+but uh what I want you
+
+1013
+00:45:58,905 --> 00:45:59,948
+to to look at this and say, well, that's
+
+1014
+00:46:00,448 --> 00:46:01,580
+an absurd thing. Like how how do you think
+
+1015
+00:46:02,080 --> 00:46:04,529
+about- you can't think about English
+
+1016
+00:46:05,029 --> 00:46:06,226
+language and say the word order doesn't
+
+1017
+00:46:06,726 --> 00:46:09,346
+matter. Um that's a huge lie because
+
+1018
+00:46:09,846 --> 00:46:11,344
+people do that all the time. When they do
+
+1019
+00:46:11,844 --> 00:46:16,778
+text analysis. And um uh what
+
+1020
+00:46:17,278 --> 00:46:18,206
+I think looking at Latent Dirichlet
+
+1021
+00:46:18,706 --> 00:46:20,223
+Allocation in this framework that we're
+
+1022
+00:46:20,723 --> 00:46:24,223
+building up here helps you see is these
+
+1023
+00:46:24,260 --> 00:46:26,072
+kind of limitations. And and hopefully
+
+1024
+00:46:26,572 --> 00:46:28,090
+this is the healthy kind of skepticism
+
+1025
+00:46:28,590 --> 00:46:32,450
+that Melinda uh said I have,
+
+1026
+00:46:32,830 --> 00:46:35,918
+uh in that um Latent Dirichlet Allocation
+
+1027
+00:46:36,418 --> 00:46:40,222
+has been a a very uh touted mathematical
+
+1028
+00:46:40,722 --> 00:46:42,302
+model, like, oh, here's this uh
+
+1029
+00:46:42,802 --> 00:46:45,910
+impressive, uh complex Bayesian model
+
+1030
+00:46:46,570 --> 00:46:49,644
+developed by you know some of the the
+
+1031
+00:46:50,144 --> 00:46:51,810
+hotshots of machine learning and Bayesian
+
+1032
+00:46:52,480 --> 00:46:55,504
+uh um models, David Blei and I think
+
+1033
+00:46:56,004 --> 00:46:57,860
+Michael Jordan and some some of these big
+
+1034
+00:46:58,360 --> 00:47:01,261
+shots when they were at um Berkeley or
+
+1035
+00:47:01,761 --> 00:47:04,836
+Columbia or wherever. Um, and oh, it's so
+
+1036
+00:47:05,336 --> 00:47:06,520
+impressive, and the math is extremely
+
+1037
+00:47:06,580 --> 00:47:10,053
+complex, and computing it is is is
+
+1038
+00:47:10,120 --> 00:47:12,330
+difficult, and all this very stuff. But
+
+1039
+00:47:12,370 --> 00:47:13,834
+the reality is, underneath, it's making
+
+1040
+00:47:14,334 --> 00:47:16,475
+this really stupid assumption about how
+
+1041
+00:47:16,975 --> 00:47:18,720
+language actually works. Um,
+
+1042
+00:47:21,520 --> 00:47:23,187
+to be fair, if you've ever tried to do any
+
+1043
+00:47:23,687 --> 00:47:25,174
+text analysis, you've also made really
+
+1044
+00:47:25,674 --> 00:47:26,790
+stupid assumptions about how language
+
+1045
+00:47:26,810 --> 00:47:28,420
+works, because text is really, really
+
+1046
+00:47:28,920 --> 00:47:31,370
+complex, and language in particular is
+
+1047
+00:47:31,870 --> 00:47:40,924
+very complex. Um, but- Right.
+
+1048
+00:47:41,424 --> 00:47:42,666
+So so the comment was you could be less
+
+1049
+00:47:43,166 --> 00:47:45,000
+stupid by considering more complex ways of
+
+1050
+00:47:45,160 --> 00:47:48,190
+of modeling um things. Uh,
+
+1051
+00:47:49,800 --> 00:47:53,583
+the with Bayesian models, you could be
+
+1052
+00:47:54,083 --> 00:47:56,809
+less stupid uh if you have exponentially
+
+1053
+00:47:57,309 --> 00:48:01,437
+more time to wait, often, um meaning very
+
+1054
+00:48:01,937 --> 00:48:04,220
+quickly, if you have a billion years, you
+
+1055
+00:48:04,720 --> 00:48:06,458
+could maybe fit your model to you know 100
+
+1056
+00:48:06,958 --> 00:48:10,712
+documents. So um the the
+
+1057
+00:48:11,212 --> 00:48:12,460
+reality of that goes out the window pretty
+
+1058
+00:48:12,470 --> 00:48:15,920
+quickly with many solution methods. Um but
+
+1059
+00:48:17,920 --> 00:48:19,680
+even then, you know,
+
+1060
+00:48:20,920 --> 00:48:23,191
+nothing is is perfect because at some
+
+1061
+00:48:23,691 --> 00:48:25,630
+level, language itself isn't perfect. Um,
+
+1062
+00:48:27,130 --> 00:48:29,180
+all right, so we're gonna take one more
+
+1063
+00:48:29,680 --> 00:48:33,140
+step up. Uh,
+
+1064
+00:48:34,810 --> 00:48:36,420
+I'm gonna jump ahead. I'm sorry. I don't
+
+1065
+00:48:36,920 --> 00:48:37,720
+like when speakers do this, but I'm gonna
+
+1066
+00:48:37,730 --> 00:48:40,980
+do this. Uh, we're gonna
+
+1067
+00:48:43,530 --> 00:48:45,165
+change one thing we were doing in our
+
+1068
+00:48:45,665 --> 00:48:49,300
+previous model, and that is instead of um
+
+1069
+00:48:49,850 --> 00:48:52,490
+assuming each document is about a single
+
+1070
+00:48:52,540 --> 00:48:55,653
+topic, we're gonna generate
+
+1071
+00:48:56,153 --> 00:48:58,880
+our document as a combination of multiple
+
+1072
+00:48:58,920 --> 00:49:01,633
+topics. So what we're describing here in
+
+1073
+00:49:02,133 --> 00:49:04,380
+this Python code is a process of
+
+1074
+00:49:04,880 --> 00:49:07,477
+generating documents by generating them
+
+1075
+00:49:07,977 --> 00:49:09,093
+one word at a time. And the way we're
+
+1076
+00:49:09,593 --> 00:49:12,030
+gonna generate a word is we're gonna say,
+
+1077
+00:49:12,240 --> 00:49:15,060
+I want a word, Python, I want a word.
+
+1078
+00:49:15,770 --> 00:49:17,546
+And what it's gonna say is, okay, I'm
+
+1079
+00:49:18,046 --> 00:49:19,377
+gonna flip a coin, decide which document
+
+1080
+00:49:19,877 --> 00:49:22,333
+you're in, And then I'm gonna flip a coin
+
+1081
+00:49:22,833 --> 00:49:24,860
+specific to that document and decide which
+
+1082
+00:49:24,910 --> 00:49:27,192
+topic you're in. And then I'm gonna flip a
+
+1083
+00:49:27,210 --> 00:49:30,260
+coin specific to that topic and decide
+
+1084
+00:49:30,720 --> 00:49:34,724
+which word you are. And that is- what
+
+1085
+00:49:35,224 --> 00:49:36,109
+I just described to you and what we have
+
+1086
+00:49:36,609 --> 00:49:39,743
+here in Python is a generative model that
+
+1087
+00:49:40,243 --> 00:49:41,210
+we call Latent Dirichlet Allocation.
+
+1088
+00:49:43,910 --> 00:49:46,654
+All right. So. I'm assuming I have 10
+
+1089
+00:49:47,154 --> 00:49:50,060
+documents. It's a hardcoded parameter.
+
+1090
+00:49:50,670 --> 00:49:53,943
+I'm going to- something I didn't
+
+1091
+00:49:54,443 --> 00:49:55,480
+just mention is I'm going to randomly
+
+1092
+00:49:55,840 --> 00:49:58,823
+select the length of the document, the
+
+1093
+00:49:59,323 --> 00:50:00,040
+number of words in the document, from a
+
+1094
+00:50:00,540 --> 00:50:02,066
+Poisson distribution. You can do that or
+
+1095
+00:50:02,566 --> 00:50:05,790
+not. Uh, in reality, when you're fitting
+
+1096
+00:50:06,290 --> 00:50:07,139
+these models, you know how long your
+
+1097
+00:50:07,639 --> 00:50:09,420
+documents are, I hope. Um.
+
+1098
+00:50:13,450 --> 00:50:22,426
+And um right.
+
+1099
+00:50:22,926 --> 00:50:24,174
+So I'm gonna choose how long my document
+
+1100
+00:50:24,674 --> 00:50:26,807
+is, and then I'm gonna choose a
+
+1101
+00:50:27,307 --> 00:50:28,992
+probability distribution called mixture
+
+1102
+00:50:29,492 --> 00:50:33,020
+proportion that determines um how
+
+1103
+00:50:33,520 --> 00:50:35,030
+likely I am to be in one of two topics.
+
+1104
+00:50:35,050 --> 00:50:37,090
+So I'm not I'm knowing I have two topics.
+
+1105
+00:50:37,740 --> 00:50:40,883
+So now I want to generate all the words in
+
+1106
+00:50:41,383 --> 00:50:44,099
+this document. So I'm gonna say randomly
+
+1107
+00:50:44,599 --> 00:50:48,520
+choose one of the topics based on the
+
+1108
+00:50:48,690 --> 00:50:52,060
+the mixture proportion. Sorry,
+
+1109
+00:50:54,300 --> 00:50:55,840
+I should have clarified this to start.
+
+1110
+00:50:56,770 --> 00:50:59,253
+This mixture proportion is inside the for
+
+1111
+00:50:59,753 --> 00:51:00,950
+loop that corresponds to this document.
+
+1112
+00:51:01,180 --> 00:51:03,294
+So this mixture proportion here is
+
+1113
+00:51:03,794 --> 00:51:05,631
+specific to this document. So what I'm
+
+1114
+00:51:06,131 --> 00:51:10,152
+saying is, uh, the the the way
+
+1115
+00:51:10,652 --> 00:51:12,950
+my two topics are distributed within this
+
+1116
+00:51:13,220 --> 00:51:15,183
+document is specific to the document
+
+1117
+00:51:15,683 --> 00:51:18,030
+itself. So if you think there are sunny
+
+1118
+00:51:18,530 --> 00:51:20,627
+and and cloudy topics, uh, in this
+
+1119
+00:51:20,640 --> 00:51:23,171
+document, maybe the the the distribution
+
+1120
+00:51:23,671 --> 00:51:25,992
+is 10% sunny and 90% cloudy. In another
+
+1121
+00:51:26,492 --> 00:51:29,126
+document, it might be 50/50, right? So I'm
+
+1122
+00:51:29,626 --> 00:51:30,730
+gonna generate words given that
+
+1123
+00:51:31,190 --> 00:51:33,430
+document-specific proportion.
+
+1124
+00:51:35,440 --> 00:51:39,473
+And then once I've decided on my
+
+1125
+00:51:39,530 --> 00:51:41,444
+topic for the word, I'm gonna randomly
+
+1126
+00:51:41,944 --> 00:51:44,621
+choose my word from the vocabulary uh
+
+1127
+00:51:45,121 --> 00:51:49,530
+using the uh word distribution. And um
+
+1128
+00:51:51,350 --> 00:51:55,010
+in this case, the word distribution is uh
+
+1129
+00:51:55,510 --> 00:52:00,080
+specific to my
+
+1130
+00:52:00,730 --> 00:52:03,044
+topic. I think I might have accidentally
+
+1131
+00:52:03,544 --> 00:52:04,663
+deleted a slide out of here that set some
+
+1132
+00:52:05,163 --> 00:52:06,261
+of this up. I'm sorry about that, but
+
+1133
+00:52:06,761 --> 00:52:09,590
+we'll just roll with that. But um we chose
+
+1134
+00:52:10,090 --> 00:52:11,364
+our topic specific to the document, and
+
+1135
+00:52:11,864 --> 00:52:13,141
+then that topic also has an associated
+
+1136
+00:52:13,641 --> 00:52:14,741
+distribution of words. So that's how
+
+1137
+00:52:15,241 --> 00:52:19,050
+likely snake um panda bar chart is within
+
+1138
+00:52:19,290 --> 00:52:21,479
+that that topic. Actually, you know what I
+
+1139
+00:52:21,979 --> 00:52:24,508
+did? This is recycling my distributions
+
+1140
+00:52:24,520 --> 00:52:26,080
+from the previous example. That's that's
+
+1141
+00:52:26,150 --> 00:52:29,472
+where that came from. Um and so I'm
+
+1142
+00:52:29,972 --> 00:52:31,074
+randomly choosing the word from that, and
+
+1143
+00:52:31,574 --> 00:52:32,351
+then I'm just inserting it into my
+
+1144
+00:52:32,851 --> 00:52:36,054
+document, right? So that was a confusing
+
+1145
+00:52:36,554 --> 00:52:38,651
+explanation and some some Python code,
+
+1146
+00:52:39,151 --> 00:52:40,019
+but I I think where this gets helpful is
+
+1147
+00:52:40,519 --> 00:52:41,886
+when you get to see the output. So what
+
+1148
+00:52:42,386 --> 00:52:44,760
+did I do? I generated 10 documents,
+
+1149
+00:52:46,060 --> 00:52:49,936
+and each document is composed
+
+1150
+00:52:50,436 --> 00:52:51,900
+of words generated from one of two topics.
+
+1151
+00:52:52,430 --> 00:52:54,401
+But the vocabulary of the topics is
+
+1152
+00:52:54,901 --> 00:52:57,108
+shared- or the vocabulary is shared
+
+1153
+00:52:57,608 --> 00:52:59,160
+between the topics. It's just how the the
+
+1154
+00:52:59,184 --> 00:53:01,430
+relative frequency of the words within the
+
+1155
+00:53:01,470 --> 00:53:04,007
+topic are different, right? So sunny and
+
+1156
+00:53:04,507 --> 00:53:07,268
+cloudy are both about pandas, um snakes,
+
+1157
+00:53:07,270 --> 00:53:10,709
+and bar charts. It's just that um sunny
+
+1158
+00:53:11,209 --> 00:53:12,346
+is more likely to be about bar charts and
+
+1159
+00:53:12,420 --> 00:53:13,880
+cloudy is more likely to be about snakes.
+
+1160
+00:53:15,550 --> 00:53:17,950
+So document 1 is mostly from topic sunny.
+
+1161
+00:53:18,990 --> 00:53:21,228
+It's a lot of bar chart talk. Document 2
+
+1162
+00:53:21,728 --> 00:53:25,820
+is all from topic sunny. Document 3 is uh
+
+1163
+00:53:26,070 --> 00:53:30,147
+mostly from document sunny. Um so on down
+
+1164
+00:53:30,647 --> 00:53:33,060
+to document 6, it's mostly from topic uh
+
+1165
+00:53:33,560 --> 00:53:35,471
+cloudy, and cloudy is mostly about um
+
+1166
+00:53:35,971 --> 00:53:39,781
+snakes. So I I I did something
+
+1167
+00:53:40,281 --> 00:53:41,826
+here. Again, we we've already talked
+
+1168
+00:53:41,850 --> 00:53:43,760
+about, I sorted these things so that the
+
+1169
+00:53:44,220 --> 00:53:45,988
+characters all occur together just because
+
+1170
+00:53:46,488 --> 00:53:47,530
+it's easier to see the random frequencies.
+
+1171
+00:53:47,990 --> 00:53:50,600
+And I also divided them, the words, based
+
+1172
+00:53:51,100 --> 00:53:52,510
+on whether or not they're from one of the
+
+1173
+00:53:52,530 --> 00:53:55,855
+two topics. And so that- and I also used
+
+1174
+00:53:56,355 --> 00:53:58,254
+emoji instead of words, and I also used a
+
+1175
+00:53:58,754 --> 00:54:01,127
+very limited vocabulary, 3 emoji or 3
+
+1176
+00:54:01,627 --> 00:54:05,077
+words. Um, but that's also to illustrate a
+
+1177
+00:54:05,080 --> 00:54:08,671
+point that um Latent
+
+1178
+00:54:09,171 --> 00:54:10,049
+Dirichlet Allocation, which we're
+
+1179
+00:54:10,549 --> 00:54:13,347
+describing This is how Latent Dirichlet
+
+1180
+00:54:13,847 --> 00:54:15,074
+Allocation is assuming your document is
+
+1181
+00:54:15,150 --> 00:54:17,920
+generated, is a process exactly like this.
+
+1182
+00:54:18,910 --> 00:54:22,018
+And it's assuming that the order is
+
+1183
+00:54:22,040 --> 00:54:25,361
+completely irrelevant. And so the way that
+
+1184
+00:54:25,861 --> 00:54:28,690
+you order it in an example like this, it
+
+1185
+00:54:28,700 --> 00:54:31,014
+doesn't matter, right? So the Latent
+
+1186
+00:54:31,514 --> 00:54:32,890
+Dirichlet Allocation knows nothing about
+
+1187
+00:54:33,330 --> 00:54:34,350
+the the ordering of your words.
+
+1188
+00:54:36,030 --> 00:54:39,770
+Uh. Hopefully that that is um
+
+1189
+00:54:39,960 --> 00:54:43,128
+hitting home. But there there is a uh a
+
+1190
+00:54:43,628 --> 00:54:45,740
+slightly subtle thing that's going on um
+
+1191
+00:54:46,240 --> 00:54:48,900
+that is very interesting. And going back,
+
+1192
+00:54:50,330 --> 00:54:54,090
+I said that the the two— um
+
+1193
+00:54:56,550 --> 00:54:58,440
+the vocabulary between the topics is
+
+1194
+00:54:58,940 --> 00:55:00,350
+shared, right? Both topics are about
+
+1195
+00:55:00,760 --> 00:55:02,230
+snakes, pandas, and bar charts.
+
+1196
+00:55:04,100 --> 00:55:07,550
+And what that means is if you you um
+
+1197
+00:55:10,390 --> 00:55:12,251
+fit Latent Dirichlet Allocation to your
+
+1198
+00:55:12,751 --> 00:55:15,784
+documents, in theory, it can start
+
+1199
+00:55:16,284 --> 00:55:18,939
+to detect that the same word spelled the
+
+1200
+00:55:19,439 --> 00:55:21,380
+same way might be used in different
+
+1201
+00:55:21,420 --> 00:55:24,634
+senses, right? And and what that means in
+
+1202
+00:55:25,134 --> 00:55:28,419
+concrete terms is uh you run Latent
+
+1203
+00:55:28,919 --> 00:55:32,556
+Dirichlet Allocation And it might- when
+
+1204
+00:55:33,056 --> 00:55:34,963
+you run it, it assigns a topic to every
+
+1205
+00:55:35,463 --> 00:55:38,019
+word, right? So it's it's saying, here are
+
+1206
+00:55:38,519 --> 00:55:39,974
+your documents and here are the topics I
+
+1207
+00:55:40,050 --> 00:55:43,350
+think each each uh each word is
+
+1208
+00:55:43,850 --> 00:55:46,914
+in. And if you use the same word multiple
+
+1209
+00:55:47,414 --> 00:55:48,940
+times, it might get assigned to different
+
+1210
+00:55:49,030 --> 00:55:53,550
+topics, right? And so it's- I'm
+
+1211
+00:55:54,050 --> 00:55:56,170
+kind of emphasizing the simplicity of the
+
+1212
+00:55:56,670 --> 00:55:57,710
+model in that word order doesn't matter,
+
+1213
+00:55:58,210 --> 00:55:59,500
+but it actually does have these more
+
+1214
+00:55:59,830 --> 00:56:03,311
+nuanced things where uh it can potentially
+
+1215
+00:56:03,811 --> 00:56:05,268
+detect that a word can be used in multiple
+
+1216
+00:56:05,768 --> 00:56:07,680
+different ways. And this is an extreme
+
+1217
+00:56:08,180 --> 00:56:09,510
+example, but it's just a little bit funny.
+
+1218
+00:56:09,930 --> 00:56:13,097
+Hopefully people know there's a a
+
+1219
+00:56:13,597 --> 00:56:14,762
+grammatically correct sentence: "Buffalo,
+
+1220
+00:56:15,262 --> 00:56:16,240
+buffalo, buffalo, buffalo, buffalo,
+
+1221
+00:56:16,740 --> 00:56:19,263
+buffalo, buffalo, buffalo." Uh you can-
+
+1222
+00:56:19,763 --> 00:56:21,545
+this is from the Wikipedia page, the
+
+1223
+00:56:22,045 --> 00:56:23,000
+sentence diagram, and you can look it up.
+
+1224
+00:56:23,700 --> 00:56:27,834
+Um and see what it means. But uh
+
+1225
+00:56:28,334 --> 00:56:31,119
+the reason I use this is is it's one one
+
+1226
+00:56:31,619 --> 00:56:32,634
+word repeated over and over. Latent
+
+1227
+00:56:33,134 --> 00:56:35,204
+Dirichlet Allocation would probably fail
+
+1228
+00:56:35,704 --> 00:56:37,445
+miserably in this particular example, but
+
+1229
+00:56:37,945 --> 00:56:40,002
+it does have the power to detect the
+
+1230
+00:56:40,502 --> 00:56:42,839
+nuances of of how words get used in
+
+1231
+00:56:43,339 --> 00:56:47,343
+different ways. All right, so um
+
+1232
+00:56:47,843 --> 00:56:49,119
+same thing we've talked about over and
+
+1233
+00:56:49,619 --> 00:56:52,086
+over. We just described how to generate
+
+1234
+00:56:52,586 --> 00:56:54,860
+documents using this random probability
+
+1235
+00:56:55,170 --> 00:56:57,810
+model where we fixed our parameters or
+
+1236
+00:56:57,970 --> 00:57:00,521
+draw- drew our parameters from our random
+
+1237
+00:57:01,021 --> 00:57:04,404
+distributions. When we do the whole Latent
+
+1238
+00:57:04,904 --> 00:57:06,651
+Dirichlet Allocation process, what we're
+
+1239
+00:57:07,151 --> 00:57:08,224
+gonna do is take a collection of
+
+1240
+00:57:08,724 --> 00:57:11,310
+documents, right? So we know- you can
+
+1241
+00:57:11,810 --> 00:57:12,937
+think of a collection of documents as like
+
+1242
+00:57:13,437 --> 00:57:17,104
+a- uh a
+
+1243
+00:57:17,604 --> 00:57:18,870
+ragged array that has like word counts,
+
+1244
+00:57:18,930 --> 00:57:21,950
+right? So document 1 is just— uh you use
+
+1245
+00:57:21,990 --> 00:57:24,950
+the word "and" 1,000 times, the word "the"
+
+1246
+00:57:25,290 --> 00:57:27,400
+500 times, you know, whatever words.
+
+1247
+00:57:28,870 --> 00:57:30,582
+So we know how long the documents are and
+
+1248
+00:57:31,082 --> 00:57:32,670
+exactly what words they're in. And we also
+
+1249
+00:57:33,170 --> 00:57:34,528
+know exactly how many documents we have,
+
+1250
+00:57:34,620 --> 00:57:36,470
+right? So those are not uncertain things.
+
+1251
+00:57:36,500 --> 00:57:39,390
+Those are known things. So for each word
+
+1252
+00:57:39,890 --> 00:57:43,200
+in each document, We want to find the
+
+1253
+00:57:43,700 --> 00:57:46,160
+topic that that word came from, right? So
+
+1254
+00:57:46,660 --> 00:57:49,840
+we have some number of topics. We want to
+
+1255
+00:57:50,340 --> 00:57:52,920
+assign to the word the topic it came from.
+
+1256
+00:57:55,710 --> 00:57:57,500
+We also want to know, um,
+
+1257
+00:58:00,790 --> 00:58:04,720
+for each document, how are
+
+1258
+00:58:05,220 --> 00:58:07,416
+the how are the topics distributed within
+
+1259
+00:58:07,916 --> 00:58:11,370
+that document? So how- given this
+
+1260
+00:58:11,870 --> 00:58:13,150
+document or given this Hillary Clinton
+
+1261
+00:58:13,650 --> 00:58:15,119
+email, how likely is that email to be
+
+1262
+00:58:15,619 --> 00:58:19,466
+about, you know, weekend plans versus a
+
+1263
+00:58:19,966 --> 00:58:21,325
+situation in another country or something
+
+1264
+00:58:21,825 --> 00:58:24,357
+like that? Uh,
+
+1265
+00:58:24,857 --> 00:58:27,230
+finally, um, we want to know,
+
+1266
+00:58:28,100 --> 00:58:31,508
+for a given topic, how is the
+
+1267
+00:58:32,008 --> 00:58:33,175
+vocabulary or how are the words
+
+1268
+00:58:33,675 --> 00:58:36,102
+distributed within that topic? So all of
+
+1269
+00:58:36,602 --> 00:58:37,383
+these things are things that we kind of
+
+1270
+00:58:37,883 --> 00:58:39,557
+defined as we generated our documents
+
+1271
+00:58:39,690 --> 00:58:41,848
+previously. Instead, we want to start with
+
+1272
+00:58:42,348 --> 00:58:43,776
+some documents and then figure out what
+
+1273
+00:58:44,276 --> 00:58:45,980
+are those numbers that characterize each
+
+1274
+00:58:46,040 --> 00:58:48,321
+of those probability distributions. So
+
+1275
+00:58:48,520 --> 00:58:50,600
+when you say terms, is that a set of
+
+1276
+00:58:51,100 --> 00:58:54,162
+words? Um, yeah, so that's the vo- uh,
+
+1277
+00:58:54,662 --> 00:58:55,704
+the distribution of terms is just the
+
+1278
+00:58:56,204 --> 00:58:58,503
+distribution of the vocabulary. So given
+
+1279
+00:58:59,003 --> 00:59:01,953
+your topic, uh, what's the- It's like a
+
+1280
+00:59:02,453 --> 00:59:04,829
+large categorical distribution over your
+
+1281
+00:59:05,329 --> 00:59:07,150
+vocabulary. Which word are you likely to
+
+1282
+00:59:07,170 --> 00:59:07,430
+generate?
+
+1283
+00:59:12,030 --> 00:59:16,310
+So that is the
+
+1284
+00:59:16,630 --> 00:59:19,440
+the grand and exciting conclusion of this
+
+1285
+00:59:19,940 --> 00:59:23,304
+talk, the the plus or minus a few more
+
+1286
+00:59:23,804 --> 00:59:25,986
+slides. If you want to do this, you have
+
+1287
+00:59:26,486 --> 00:59:27,370
+to do something that I completely
+
+1288
+00:59:27,870 --> 00:59:28,771
+different from anything I've described
+
+1289
+00:59:28,820 --> 00:59:32,100
+here. Uh other than briefly earlier, um
+
+1290
+00:59:32,330 --> 00:59:34,446
+you have to do very complex, um,
+
+1291
+00:59:34,946 --> 00:59:38,193
+mathematical computations to actually do
+
+1292
+00:59:38,693 --> 00:59:41,036
+this, right? So, uh, this is the blessing
+
+1293
+00:59:41,536 --> 00:59:43,450
+and curse of these Bayesian-type models.
+
+1294
+00:59:43,780 --> 00:59:47,233
+They're often or or potentially very easy
+
+1295
+00:59:47,733 --> 00:59:51,690
+to describe but very complex possibly
+
+1296
+00:59:51,971 --> 00:59:54,037
+to actually solve. So you might have heard
+
+1297
+00:59:54,537 --> 00:59:56,437
+of MCMC, I know some of you are well
+
+1298
+00:59:56,937 --> 00:59:58,083
+acquainted with that. Um, for example,
+
+1299
+00:59:58,100 --> 01:00:00,496
+Gibbs sampling or other types of samplers,
+
+1300
+01:00:00,996 --> 01:00:04,075
+Metropolis sampler. Um, something called
+
+1301
+01:00:04,575 --> 01:00:06,190
+variational inference, which are
+
+1302
+01:00:06,300 --> 01:00:08,710
+approximation-based algorithms. So you're
+
+1303
+01:00:09,210 --> 01:00:11,565
+gonna turn this into an optimization
+
+1304
+01:00:12,065 --> 01:00:14,958
+problem and then solve a simpler uh
+
+1305
+01:00:15,458 --> 01:00:18,134
+version of the approximation— uh the
+
+1306
+01:00:18,634 --> 01:00:22,337
+optimization problem. Um. Or or otherwise.
+
+1307
+01:00:22,430 --> 01:00:24,560
+There are other things you could do, um,
+
+1308
+01:00:28,420 --> 01:00:29,870
+which I'm happy to talk to you about if
+
+1309
+01:00:30,370 --> 01:00:31,800
+you if you have more questions about that.
+
+1310
+01:00:32,530 --> 01:00:35,932
+Um, so in this model, we eliminated
+
+1311
+01:00:36,432 --> 01:00:39,050
+the concern that there's a single topic
+
+1312
+01:00:39,120 --> 01:00:42,116
+per document. Um, there are another a
+
+1313
+01:00:42,616 --> 01:00:45,578
+number of other limitations, um, as we've
+
+1314
+01:00:46,078 --> 01:00:47,660
+already mentioned. Some important ones,
+
+1315
+01:00:48,540 --> 01:00:49,903
+word order is irrelevant. We're
+
+1316
+01:00:50,403 --> 01:00:51,593
+considering the the the bag-of-words
+
+1317
+01:00:52,093 --> 01:00:55,652
+model. Um, Hannah Wallach, who is
+
+1318
+01:00:56,152 --> 01:00:57,193
+a very well-known machine learning uh
+
+1319
+01:00:57,693 --> 01:01:00,002
+researcher, I think her dissertation was
+
+1320
+01:01:00,502 --> 01:01:04,820
+on this topic, uh no pun intended, um or
+
+1321
+01:01:05,320 --> 01:01:06,120
+at least some of her significant
+
+1322
+01:01:06,600 --> 01:01:09,680
+contributions. As far as I know, her ideas
+
+1323
+01:01:10,180 --> 01:01:12,122
+for dealing with the word order issue
+
+1324
+01:01:12,622 --> 01:01:14,007
+haven't been implemented. And good
+
+1325
+01:01:14,507 --> 01:01:17,580
+solvers, which is uh too bad. Um,
+
+1326
+01:01:18,520 --> 01:01:20,853
+we're also assuming here that we know the
+
+1327
+01:01:21,353 --> 01:01:22,218
+number of topics. And I haven't really
+
+1328
+01:01:22,250 --> 01:01:24,520
+hammered on that hard enough, but um,
+
+1329
+01:01:25,300 --> 01:01:26,829
+this is assuming you have a whole bunch of
+
+1330
+01:01:27,329 --> 01:01:28,126
+documents and maybe you have thousands of
+
+1331
+01:01:28,626 --> 01:01:30,279
+documents, and you go to solve this with
+
+1332
+01:01:30,779 --> 01:01:32,403
+some computer program, and you go through
+
+1333
+01:01:32,903 --> 01:01:33,587
+your command prompt, and it's gonna say,
+
+1334
+01:01:34,087 --> 01:01:35,720
+well, how many topics you have? And you're
+
+1335
+01:01:35,830 --> 01:01:38,256
+gonna be like, I have no idea. I want you
+
+1336
+01:01:38,756 --> 01:01:39,558
+to tell me that. That's that's the whole
+
+1337
+01:01:39,600 --> 01:01:41,544
+point of using- But in Latent Dirichlet
+
+1338
+01:01:42,044 --> 01:01:43,330
+Allocation, you have to specify the number
+
+1339
+01:01:43,830 --> 01:01:44,965
+of topics. And as with other things like
+
+1340
+01:01:45,070 --> 01:01:46,603
+K-means or something, maybe you solve it
+
+1341
+01:01:47,103 --> 01:01:50,162
+with multiple um numbers and you somehow
+
+1342
+01:01:50,662 --> 01:01:52,550
+decide which one's the best fit. Um you
+
+1343
+01:01:53,050 --> 01:01:54,984
+can also use something called hierarchical
+
+1344
+01:01:55,484 --> 01:01:58,837
+Dirichlet process um models. This is what
+
+1345
+01:01:59,337 --> 01:01:59,997
+I was working on in my last job,
+
+1346
+01:02:00,497 --> 01:02:03,072
+actually. Um the math and computational
+
+1347
+01:02:03,572 --> 01:02:05,597
+complexity just explode as soon as you do
+
+1348
+01:02:06,097 --> 01:02:08,070
+this. But this essentially allows you to
+
+1349
+01:02:08,790 --> 01:02:10,466
+to make the number of topics also a
+
+1350
+01:02:10,510 --> 01:02:12,340
+parameter of the model by using these
+
+1351
+01:02:12,840 --> 01:02:15,339
+infinite-dimensional um prior
+
+1352
+01:02:15,839 --> 01:02:17,693
+distributions. Uh and and it's very
+
+1353
+01:02:18,193 --> 01:02:20,010
+interesting. Uh and I have an uh
+
+1354
+01:02:21,100 --> 01:02:23,223
+Python-based implementation of a Gibbs
+
+1355
+01:02:23,723 --> 01:02:26,195
+sampler for this. Um so if you're
+
+1356
+01:02:26,695 --> 01:02:29,502
+extremely patient, uh you could you could
+
+1357
+01:02:30,002 --> 01:02:31,610
+actually do that. Um and I I'd be happy to
+
+1358
+01:02:32,110 --> 01:02:33,460
+talk to you about that. But Um,
+
+1359
+01:02:35,150 --> 01:02:38,339
+uh, those are
+
+1360
+01:02:38,839 --> 01:02:39,843
+both real limitations, and there are other
+
+1361
+01:02:40,343 --> 01:02:42,370
+real limitations. Melinda mentioned
+
+1362
+01:02:42,870 --> 01:02:44,230
+punctuation, and there are other things.
+
+1363
+01:02:44,840 --> 01:02:47,310
+Uh, you know, we're assuming that each
+
+1364
+01:02:47,810 --> 01:02:49,840
+word comes from a single topic. Maybe we
+
+1365
+01:02:50,340 --> 01:02:51,590
+could use language more complex than that.
+
+1366
+01:02:53,100 --> 01:02:56,250
+Um, so I'm showing you this uh for two
+
+1367
+01:02:56,750 --> 01:02:58,228
+different reasons. This is from a very
+
+1368
+01:02:58,728 --> 01:03:00,746
+good paper uh if I remember correctly
+
+1369
+01:03:01,246 --> 01:03:02,843
+which one this is from, on Latent
+
+1370
+01:03:03,343 --> 01:03:04,427
+Dirichlet Allocation. And this is trying
+
+1371
+01:03:04,927 --> 01:03:06,360
+to illustrate this generative process. So
+
+1372
+01:03:06,423 --> 01:03:08,900
+what it's showing here is that a document
+
+1373
+01:03:09,880 --> 01:03:12,980
+um is a distribution of topics.
+
+1374
+01:03:14,570 --> 01:03:16,476
+And then each word, this is like each
+
+1375
+01:03:16,976 --> 01:03:18,240
+circle here is corresponding to a word,
+
+1376
+01:03:19,250 --> 01:03:21,380
+and the color is showing the topic word,
+
+1377
+01:03:21,770 --> 01:03:23,860
+and then we're generating the word from
+
+1378
+01:03:24,360 --> 01:03:26,233
+each topic. So you can see here, this is
+
+1379
+01:03:26,733 --> 01:03:29,344
+like the hierarchical framework of the
+
+1380
+01:03:29,844 --> 01:03:32,261
+Bayesian model. Um, so I think this is
+
+1381
+01:03:32,761 --> 01:03:34,140
+maybe a little bit interesting. As you can
+
+1382
+01:03:34,640 --> 01:03:36,060
+see, like this is um,
+
+1383
+01:03:37,910 --> 01:03:39,508
+this is illustrating what I was
+
+1384
+01:03:40,008 --> 01:03:41,629
+illustrating with Python, which is here's
+
+1385
+01:03:42,129 --> 01:03:44,486
+this hierarchical process where you can
+
+1386
+01:03:44,986 --> 01:03:46,021
+generate a document. And what we want to
+
+1387
+01:03:46,521 --> 01:03:48,260
+do is then reverse that process and maybe
+
+1388
+01:03:48,300 --> 01:03:49,717
+fit numbers to these probability
+
+1389
+01:03:50,217 --> 01:03:51,592
+distributions. Where I think this is
+
+1390
+01:03:52,092 --> 01:03:53,501
+misleading and why I have this talking
+
+1391
+01:03:54,001 --> 01:03:56,803
+about bag-of-words assumptions is my
+
+1392
+01:03:57,303 --> 01:03:59,877
+opinion is things like this are uh
+
+1393
+01:04:00,377 --> 01:04:02,773
+confusing in that this indicates that the
+
+1394
+01:04:03,273 --> 01:04:05,343
+word order matters. But Latent Dirichlet
+
+1395
+01:04:05,843 --> 01:04:06,607
+Allocation doesn't know anything about
+
+1396
+01:04:07,107 --> 01:04:10,390
+these word orders. So this
+
+1397
+01:04:10,890 --> 01:04:12,015
+isn't really how a document's generated
+
+1398
+01:04:12,515 --> 01:04:14,900
+because it's just generating a bunch of
+
+1399
+01:04:14,910 --> 01:04:16,963
+words and someone very cleverly put them
+
+1400
+01:04:17,463 --> 01:04:19,520
+in the right order here. So, um,
+
+1401
+01:04:21,260 --> 01:04:23,120
+I'm I'm hammering hard on that, but uh,
+
+1402
+01:04:26,000 --> 01:04:27,577
+my more meta point there is like you
+
+1403
+01:04:28,077 --> 01:04:28,925
+really have to evaluate the assumptions
+
+1404
+01:04:29,425 --> 01:04:30,090
+that you're making with these kind of
+
+1405
+01:04:30,590 --> 01:04:33,730
+models. And, uh, you know, I I I don't
+
+1406
+01:04:34,230 --> 01:04:35,538
+want to be the one to keep people out of
+
+1407
+01:04:36,038 --> 01:04:37,602
+applying predictive analytics and machine
+
+1408
+01:04:38,102 --> 01:04:39,442
+learning and various things, but uh, this
+
+1409
+01:04:39,942 --> 01:04:41,450
+is the risk if you're new to this or
+
+1410
+01:04:41,800 --> 01:04:43,479
+people on your team are new to this. You
+
+1411
+01:04:43,979 --> 01:04:45,315
+know, you go and apply some very nice
+
+1412
+01:04:45,400 --> 01:04:49,636
+library, I think you can do um variational
+
+1413
+01:04:50,136 --> 01:04:52,180
+inference, which is very fast with LDA
+
+1414
+01:04:52,680 --> 01:04:53,640
+using scikit-learn for those who are
+
+1415
+01:04:54,140 --> 01:04:56,234
+Python programmers. And I am a full
+
+1416
+01:04:56,734 --> 01:04:58,810
+supporter of that kind of thing, but um
+
+1417
+01:05:01,150 --> 01:05:04,052
+sometimes the limitations of your model
+
+1418
+01:05:04,552 --> 01:05:07,188
+are are are subtle and hard to understand.
+
+1419
+01:05:07,688 --> 01:05:09,872
+And it really— I you know, not an
+
+1420
+01:05:10,372 --> 01:05:11,092
+encouragement to keep you out, but an
+
+1421
+01:05:11,592 --> 01:05:13,184
+encouragement to keep studying and keep
+
+1422
+01:05:13,684 --> 01:05:15,096
+trying to understand the the things that
+
+1423
+01:05:15,596 --> 01:05:16,210
+you're doing with your models.
+
+1424
+01:05:21,030 --> 01:05:25,020
+Um, to to point you to a few resources,
+
+1425
+01:05:25,520 --> 01:05:26,629
+and then if there's time, I'll be happy to
+
+1426
+01:05:27,129 --> 01:05:30,401
+answer questions. Um, I think a lot of the
+
+1427
+01:05:30,901 --> 01:05:31,630
+literature on this stuff is really
+
+1428
+01:05:32,130 --> 01:05:35,890
+terrible, uh, to be frank. Um,
+
+1429
+01:05:37,120 --> 01:05:40,931
+even the- Even
+
+1430
+01:05:41,431 --> 01:05:43,230
+the the technical literature in in good
+
+1431
+01:05:43,730 --> 01:05:45,161
+journals is sometimes very bad, and I
+
+1432
+01:05:45,661 --> 01:05:47,590
+think that's too unfortunate. Um,
+
+1433
+01:05:49,720 --> 01:05:52,950
+my yeah, well, I won't I won't say more
+
+1434
+01:05:53,450 --> 01:05:55,697
+than that, but uh David Blei, who is one
+
+1435
+01:05:56,197 --> 01:05:58,278
+of the original developers of this um
+
+1436
+01:05:58,778 --> 01:06:01,854
+stuff, he has a a a very good paper, or
+
+1437
+01:06:02,354 --> 01:06:06,200
+it's like a um more
+
+1438
+01:06:06,700 --> 01:06:08,180
+friendly introduction to topic models.
+
+1439
+01:06:08,430 --> 01:06:09,987
+That was in the Communications of the ACM.
+
+1440
+01:06:10,487 --> 01:06:11,358
+If you're interested in this stuff, I
+
+1441
+01:06:11,858 --> 01:06:13,393
+highly recommend going out and reading
+
+1442
+01:06:13,893 --> 01:06:15,229
+this. Uh and I wouldn't say that for all
+
+1443
+01:06:15,729 --> 01:06:17,487
+of David Blei's uh stuff. I mean,
+
+1444
+01:06:17,987 --> 01:06:18,920
+despite, you know, he's obviously very
+
+1445
+01:06:19,420 --> 01:06:20,370
+talented, but it's just not always that
+
+1446
+01:06:20,460 --> 01:06:23,290
+clear, and I I think you can be lost in a
+
+1447
+01:06:23,790 --> 01:06:25,517
+lot of the math and and uh a lot of the
+
+1448
+01:06:26,017 --> 01:06:27,280
+hand-waving, but this is a really good
+
+1449
+01:06:27,319 --> 01:06:30,160
+piece, uh so I highly recommend that. Um
+
+1450
+01:06:31,690 --> 01:06:34,890
+This is a blog post by Edwin
+
+1451
+01:06:35,910 --> 01:06:39,180
+Chen, which is a similar approach to this
+
+1452
+01:06:39,970 --> 01:06:41,770
+from my own presentation. And he was
+
+1453
+01:06:42,270 --> 01:06:43,450
+inspirational to me in this in some ways.
+
+1454
+01:06:43,870 --> 01:06:46,160
+It's a a friendly introduction to how this
+
+1455
+01:06:46,460 --> 01:06:48,450
+uh works. Um.
+
+1456
+01:06:50,730 --> 01:06:53,842
+Uh I recommend that to you. Uh there's a
+
+1457
+01:06:54,342 --> 01:06:56,163
+good- for Python programmers, uh this is
+
+1458
+01:06:56,663 --> 01:06:58,182
+the The package I recommend is the is
+
+1459
+01:06:58,682 --> 01:07:00,734
+called LDA by Alan Riddle, who's an
+
+1460
+01:07:01,234 --> 01:07:03,160
+academic, but it's a Gibbs sampler for
+
+1461
+01:07:03,660 --> 01:07:06,451
+LDA. Uh for various reasons, I'm partial
+
+1462
+01:07:06,460 --> 01:07:09,388
+to uh Gibbs sampling over approximation
+
+1463
+01:07:09,888 --> 01:07:11,835
+methods like variation methods, um which
+
+1464
+01:07:12,335 --> 01:07:13,897
+is is probably not a fair bias, but uh
+
+1465
+01:07:14,397 --> 01:07:16,040
+it's a very usable package, and I found it
+
+1466
+01:07:16,250 --> 01:07:18,154
+more approachable than what people often
+
+1467
+01:07:18,654 --> 01:07:20,080
+recommend, which is the gensim library.
+
+1468
+01:07:21,320 --> 01:07:23,050
+If you're interested in the math, I have
+
+1469
+01:07:23,550 --> 01:07:24,950
+some resources I'd be happy to point you
+
+1470
+01:07:25,450 --> 01:07:28,030
+to, one I linked to earlier, um but the
+
+1471
+01:07:28,530 --> 01:07:31,190
+Finding Scientific Topics by Griffiths and
+
+1472
+01:07:31,950 --> 01:07:35,497
+uh Stavers. And then this is really cool
+
+1473
+01:07:35,560 --> 01:07:37,950
+is if you're doing this kind of stuff,
+
+1474
+01:07:38,030 --> 01:07:40,310
+PyLDA Vis by Ben Mabie.
+
+1475
+01:07:40,860 --> 01:07:44,570
+Um let's see.
+
+1476
+01:07:46,360 --> 01:07:49,712
+Here's a way of uh visualizing topic
+
+1477
+01:07:50,212 --> 01:07:53,190
+models using Python and this interactive
+
+1478
+01:07:53,890 --> 01:07:58,130
+JavaScript little thing. Um, this is
+
+1479
+01:07:59,160 --> 01:08:02,383
+is um like movie
+
+1480
+01:08:02,883 --> 01:08:05,290
+reviews or something that he has found 20
+
+1481
+01:08:05,790 --> 01:08:07,624
+topics and then used multidimensional
+
+1482
+01:08:07,650 --> 01:08:10,486
+scaling to plot it on uh 2 axes. So these
+
+1483
+01:08:10,986 --> 01:08:12,384
+are your topics, and then you can like
+
+1484
+01:08:12,884 --> 01:08:14,352
+hover over each topic and it shows how the
+
+1485
+01:08:14,852 --> 01:08:16,910
+words are distributed within that topic
+
+1486
+01:08:17,430 --> 01:08:19,624
+versus like their global distribution. So
+
+1487
+01:08:20,124 --> 01:08:23,496
+you can see- and something I should
+
+1488
+01:08:23,996 --> 01:08:27,034
+have done sooner is explain that in LDA,
+
+1489
+01:08:27,534 --> 01:08:29,871
+what we actually mean by topic- I never
+
+1490
+01:08:30,371 --> 01:08:31,250
+really defined that to you, but what LDA
+
+1491
+01:08:31,750 --> 01:08:32,890
+means by topic is the distributions of
+
+1492
+01:08:32,920 --> 01:08:36,466
+words, right? So it's uh extracting words
+
+1493
+01:08:36,966 --> 01:08:38,200
+from your own documents in an organic
+
+1494
+01:08:38,290 --> 01:08:39,730
+fashion, so you're not specifying the
+
+1495
+01:08:40,230 --> 01:08:42,394
+words, but you're kind of determining your
+
+1496
+01:08:42,894 --> 01:08:46,950
+documents by um or um
+
+1497
+01:08:47,330 --> 01:08:49,274
+extracting them— the topics from your
+
+1498
+01:08:49,774 --> 01:08:52,335
+documents. So um here's this very common
+
+1499
+01:08:52,835 --> 01:08:53,862
+topic. It's big. It's about films,
+
+1500
+01:08:54,362 --> 01:08:56,683
+movies, uh time, the word good,
+
+1501
+01:08:57,183 --> 01:08:58,937
+character, characters, character, film.
+
+1502
+01:08:59,437 --> 01:09:00,455
+And then you know you have more obscure
+
+1503
+01:09:00,955 --> 01:09:02,360
+topics that might be something like uh
+
+1504
+01:09:04,070 --> 01:09:06,750
+files, Ryan, movie, Tom, series.
+
+1505
+01:09:07,229 --> 01:09:11,175
+Hanks, sixth, Oscar. Um, let's see
+
+1506
+01:09:11,675 --> 01:09:13,449
+if- that one's mostly about sex.
+
+1507
+01:09:14,589 --> 01:09:18,170
+Um, so this topic is scream,
+
+1508
+01:09:18,670 --> 01:09:20,889
+horror, killer, Smith, summer. So slasher,
+
+1509
+01:09:21,389 --> 01:09:23,849
+maybe it's- those are about horror movies,
+
+1510
+01:09:24,059 --> 01:09:26,662
+also horror movies. Action, Jackie Chan,
+
+1511
+01:09:27,162 --> 01:09:29,277
+fight, Hong, fan, Kong, Chinese. I mean,
+
+1512
+01:09:29,777 --> 01:09:30,435
+so you could guess what that topic is
+
+1513
+01:09:30,935 --> 01:09:32,917
+about. Um, Disney, animated, animation,
+
+1514
+01:09:33,417 --> 01:09:37,553
+wars. Story start, right? So you can- this
+
+1515
+01:09:38,053 --> 01:09:39,394
+is just a really helpful tool to start to
+
+1516
+01:09:39,894 --> 01:09:44,051
+interpret these things because uh what
+
+1517
+01:09:44,551 --> 01:09:46,114
+these models do is just dump a bunch of
+
+1518
+01:09:46,614 --> 01:09:47,474
+data back to you and you have to start to
+
+1519
+01:09:47,974 --> 01:09:49,066
+make sense of it. This is a really nice
+
+1520
+01:09:49,080 --> 01:09:50,566
+way to do that. All right, so I'll stop
+
+1521
+01:09:51,066 --> 01:09:51,854
+talking and I'd be happy to field
+
+1522
+01:09:51,870 --> 01:09:55,140
+questions. Uh sorry,
+
+1523
+01:09:55,440 --> 01:09:57,170
+I meant an hour and 15 minutes, Chris,
+
+1524
+01:09:57,670 --> 01:10:00,890
+not an hour. I'm kidding.
+
+1525
+01:10:01,400 --> 01:10:03,160
+But uh I don't know when we have to leave,
+
+1526
+01:10:03,660 --> 01:10:06,620
+but I'm happy to answer any questions.

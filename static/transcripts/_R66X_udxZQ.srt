@@ -1,0 +1,3455 @@
+1
+00:00:05,540 --> 00:00:07,561
+I'm gonna go ahead and get started. Thank
+
+2
+00:00:08,061 --> 00:00:10,537
+you, everyone, for coming. I'm gonna make
+
+3
+00:00:11,037 --> 00:00:13,591
+myself a clock so I can know it. This is
+
+4
+00:00:14,091 --> 00:00:15,070
+40 minutes, Christine? Is that right?
+
+5
+00:00:15,570 --> 00:00:18,662
+About till- OK. Um, so my talk is
+
+6
+00:00:19,162 --> 00:00:20,610
+Understanding Probabilistic Topic Models
+
+7
+00:00:21,110 --> 00:00:24,701
+by Simulation. Um, mostly by probabilistic
+
+8
+00:00:25,201 --> 00:00:26,462
+topic models, I mean Latent Dirichlet
+
+9
+00:00:26,962 --> 00:00:30,851
+Allocation. Um, and let's
+
+10
+00:00:31,351 --> 00:00:33,080
+see what that is. So what is a topic
+
+11
+00:00:33,580 --> 00:00:37,667
+model? Um, I I don't know if there's one
+
+12
+00:00:38,167 --> 00:00:40,041
+single definition of topic model that that
+
+13
+00:00:40,541 --> 00:00:43,809
+uh is used, but it's the idea of trying to
+
+14
+00:00:44,309 --> 00:00:46,338
+extract what topics a collection of
+
+15
+00:00:46,838 --> 00:00:48,720
+documents are talking about using some
+
+16
+00:00:49,220 --> 00:00:52,086
+sort of statistical method. Um, so we'll
+
+17
+00:00:52,586 --> 00:00:53,729
+see how Latent Dirichlet Allocation
+
+18
+00:00:54,229 --> 00:00:56,365
+defines a topic, but the the idea is like
+
+19
+00:00:56,865 --> 00:00:59,111
+summarizing a document base or collection
+
+20
+00:00:59,611 --> 00:01:00,238
+of documents. Documents based on the
+
+21
+00:01:00,738 --> 00:01:01,626
+topics that are discussed within those
+
+22
+00:01:02,126 --> 00:01:04,325
+documents. And that's using just topic and
+
+23
+00:01:04,825 --> 00:01:06,916
+document in very natural terms. That's not
+
+24
+00:01:07,416 --> 00:01:09,504
+using them in necessarily any weird math
+
+25
+00:01:09,510 --> 00:01:12,221
+sense. Um, so if you look at Wikipedia,
+
+26
+00:01:12,721 --> 00:01:13,604
+you get this definition of Latent
+
+27
+00:01:14,104 --> 00:01:16,047
+Dirichlet Allocation. Uh, like most math
+
+28
+00:01:16,080 --> 00:01:18,660
+on Wikipedia, that's um not super useful
+
+29
+00:01:19,160 --> 00:01:21,746
+unless you are familiar with the ideas of
+
+30
+00:01:22,246 --> 00:01:23,700
+these terms, and maybe not even then. So
+
+31
+00:01:24,200 --> 00:01:26,203
+I'm not gonna bother with that. You could
+
+32
+00:01:26,703 --> 00:01:27,790
+also look at it from a statistical
+
+33
+00:01:28,290 --> 00:01:30,363
+perspective and see a generative model
+
+34
+00:01:30,863 --> 00:01:32,017
+written in this sort of form, which to
+
+35
+00:01:32,517 --> 00:01:33,156
+some people this might make a lot of
+
+36
+00:01:33,656 --> 00:01:34,843
+sense. And if you spend a lot of time in
+
+37
+00:01:35,343 --> 00:01:36,703
+this world, it does make sense, and that's
+
+38
+00:01:37,203 --> 00:01:39,259
+really great. I think to most people who
+
+39
+00:01:39,759 --> 00:01:41,190
+don't uh have the statistics training,
+
+40
+00:01:41,690 --> 00:01:44,190
+this is not really helpful. Um,
+
+41
+00:01:44,980 --> 00:01:46,561
+I would argue even less helpful than
+
+42
+00:01:47,061 --> 00:01:49,590
+statistics is is plate models. I don't
+
+43
+00:01:50,090 --> 00:01:53,647
+know anyone who really- uh benefits um
+
+44
+00:01:54,147 --> 00:01:58,473
+from plate models. So um if
+
+45
+00:01:58,973 --> 00:02:00,633
+Andreas claps, then I guess I'm correct on
+
+46
+00:02:01,133 --> 00:02:03,555
+that. Um you could also just look at a
+
+47
+00:02:04,055 --> 00:02:06,633
+likelihood, you know, back to the uh
+
+48
+00:02:07,133 --> 00:02:09,794
+statistics. Again, I I think some people
+
+49
+00:02:10,294 --> 00:02:11,108
+spend a lot of time in this world, and
+
+50
+00:02:11,608 --> 00:02:13,212
+this is a helpful way to think about the
+
+51
+00:02:13,712 --> 00:02:16,860
+problem, um you know, but I I think for
+
+52
+00:02:17,360 --> 00:02:19,951
+the analyst who actually cares about um
+
+53
+00:02:20,451 --> 00:02:22,318
+doing some sort of data analysis on
+
+54
+00:02:22,818 --> 00:02:26,159
+documents, which is is uh often not the
+
+55
+00:02:26,659 --> 00:02:28,160
+same set of people who develop these
+
+56
+00:02:28,660 --> 00:02:30,624
+models from a statistical perspective.
+
+57
+00:02:31,124 --> 00:02:32,642
+This is just not really a helpful way to
+
+58
+00:02:33,142 --> 00:02:35,590
+look at this. So um I've spent a lot of
+
+59
+00:02:36,090 --> 00:02:38,765
+time uh trying to understand what's going
+
+60
+00:02:39,265 --> 00:02:41,111
+on with Latent Dirichlet Allocation and uh
+
+61
+00:02:41,611 --> 00:02:42,853
+similar models and extensions of Latent
+
+62
+00:02:43,353 --> 00:02:45,189
+Dirichlet Allocation. And I've really
+
+63
+00:02:45,689 --> 00:02:49,640
+wrestled a lot with um poor explanations.
+
+64
+00:02:49,790 --> 00:02:52,440
+I've watched a lot of tutorial videos.
+
+65
+00:02:52,760 --> 00:02:56,123
+I've read a lot of papers and often come
+
+66
+00:02:56,623 --> 00:02:59,263
+away come away really confused. Um and so
+
+67
+00:02:59,763 --> 00:03:01,948
+what I'm attempting to do here is present
+
+68
+00:03:02,030 --> 00:03:05,851
+Latent Dirichlet Allocation as a model in
+
+69
+00:03:06,351 --> 00:03:09,630
+a more um friendly uh framework for those
+
+70
+00:03:10,130 --> 00:03:12,517
+who understand Python or can can read some
+
+71
+00:03:13,017 --> 00:03:15,050
+somewhat straightforward code. Really,
+
+72
+00:03:15,550 --> 00:03:16,778
+the hopefully the one thing that I'm
+
+73
+00:03:17,278 --> 00:03:18,706
+assuming here is that you understand just
+
+74
+00:03:19,206 --> 00:03:20,661
+the basics of code and then you also
+
+75
+00:03:21,161 --> 00:03:22,435
+understand something about how random
+
+76
+00:03:22,935 --> 00:03:23,946
+numbers are generated and how you sample
+
+77
+00:03:23,980 --> 00:03:25,570
+from distributions. Distributions. I'm not
+
+78
+00:03:26,070 --> 00:03:27,261
+gonna go into how that works, but I'm just
+
+79
+00:03:27,761 --> 00:03:30,140
+gonna be kind of assuming that. Um,
+
+80
+00:03:31,300 --> 00:03:35,173
+the- my hope is I'm not contributing to
+
+81
+00:03:35,673 --> 00:03:38,683
+the great uh corpus of literature that
+
+82
+00:03:38,820 --> 00:03:40,923
+confuses these topics because I think
+
+83
+00:03:41,423 --> 00:03:42,170
+there's already too much of that out
+
+84
+00:03:42,210 --> 00:03:45,883
+there. Um, all right, so we want
+
+85
+00:03:46,383 --> 00:03:48,180
+to think- we're we're gonna start from
+
+86
+00:03:48,680 --> 00:03:50,276
+just the the basic ideas of clustering
+
+87
+00:03:50,776 --> 00:03:53,014
+data and move on from there uh to Latent
+
+88
+00:03:53,514 --> 00:03:54,643
+Dirichlet Allocation. Actually, one more
+
+89
+00:03:55,143 --> 00:03:56,330
+thing I wanted to say before that. What
+
+90
+00:03:56,380 --> 00:03:58,184
+What I'm not gonna be presenting on here
+
+91
+00:03:58,684 --> 00:03:59,937
+is how to actually do the statistical
+
+92
+00:04:00,437 --> 00:04:02,423
+inference on Latent Dirichlet Allocation,
+
+93
+00:04:02,923 --> 00:04:05,078
+which is um in some ways a whole nother
+
+94
+00:04:05,130 --> 00:04:07,568
+problem on its own. Um so I'm gonna try
+
+95
+00:04:08,068 --> 00:04:09,412
+and explain what the model is, what are
+
+96
+00:04:09,912 --> 00:04:11,399
+the assumptions the model's making, how
+
+97
+00:04:11,899 --> 00:04:13,500
+does it represent your data. I'm not gonna
+
+98
+00:04:14,000 --> 00:04:16,077
+say— explain how you actually fit that
+
+99
+00:04:16,577 --> 00:04:17,838
+model to your data. If that's what you
+
+100
+00:04:18,338 --> 00:04:19,810
+came here hoping to hear, I really don't
+
+101
+00:04:20,310 --> 00:04:21,970
+mind if you uh get up and leave. That but
+
+102
+00:04:22,129 --> 00:04:23,379
+That's that's not what we're gonna talk
+
+103
+00:04:23,879 --> 00:04:25,176
+about here. Unfortunately, it takes more
+
+104
+00:04:25,676 --> 00:04:27,793
+than 40 minutes to to explain, I think.
+
+105
+00:04:28,293 --> 00:04:32,359
+Um, so here's some uh some
+
+106
+00:04:32,589 --> 00:04:35,412
+uh measurements from Fisher's Iris data.
+
+107
+00:04:35,912 --> 00:04:37,565
+So this is measurements from two different
+
+108
+00:04:38,065 --> 00:04:41,428
+kinds of irises. And um, if we didn't know
+
+109
+00:04:41,928 --> 00:04:43,979
+what which two kinds of irises this came
+
+110
+00:04:44,479 --> 00:04:45,866
+from, could we, in an unsupervised way,
+
+111
+00:04:46,366 --> 00:04:47,965
+divide up this data and say, well, here
+
+112
+00:04:48,465 --> 00:04:49,786
+are two different clusters of this data?
+
+113
+00:04:50,286 --> 00:04:52,008
+So we could cluster in what we might call
+
+114
+00:04:52,508 --> 00:04:54,130
+the uh eyeball method, which is the So it
+
+115
+00:04:54,630 --> 00:04:55,340
+looked like there are two modes. Let's
+
+116
+00:04:55,840 --> 00:04:57,234
+draw a line between the modes and see if
+
+117
+00:04:57,734 --> 00:04:59,620
+that correctly clusters our data.
+
+118
+00:05:00,090 --> 00:05:03,140
+Something that just clusters data in one
+
+119
+00:05:03,640 --> 00:05:05,740
+dimension by dividing your line- dividing
+
+120
+00:05:06,240 --> 00:05:07,283
+your data into a line is gonna be what we
+
+121
+00:05:07,783 --> 00:05:08,844
+would call a discriminative model. It's
+
+122
+00:05:09,344 --> 00:05:10,612
+just gonna separate your data into two
+
+123
+00:05:11,112 --> 00:05:12,320
+classes. It doesn't actually tell us
+
+124
+00:05:12,820 --> 00:05:15,060
+anything or make any- well,
+
+125
+00:05:15,770 --> 00:05:17,681
+not telling us, for example, what kind of
+
+126
+00:05:18,181 --> 00:05:19,399
+distributions the data might have come
+
+127
+00:05:19,899 --> 00:05:20,880
+from. I was gonna say it doesn't make any-
+
+128
+00:05:20,930 --> 00:05:23,040
+assumptions about the distribution of your
+
+129
+00:05:23,540 --> 00:05:25,454
+data, but that's probably not true. So in
+
+130
+00:05:25,954 --> 00:05:28,680
+reality, uh these are the two classes of
+
+131
+00:05:29,180 --> 00:05:32,392
+data from um that that that Fisher
+
+132
+00:05:32,892 --> 00:05:35,560
+collected. So we could start to think in
+
+133
+00:05:36,060 --> 00:05:37,562
+what is gonna be called a generative
+
+134
+00:05:38,062 --> 00:05:40,920
+model, which is, can we say we didn't know
+
+135
+00:05:41,420 --> 00:05:43,280
+this information, but can we make some
+
+136
+00:05:43,780 --> 00:05:45,480
+assumptions about how the data might have
+
+137
+00:05:45,980 --> 00:05:48,160
+been generated or what um distributions
+
+138
+00:05:48,830 --> 00:05:51,848
+might have generated the data. So a
+
+139
+00:05:52,348 --> 00:05:53,252
+Gaussian mixture model, which you've
+
+140
+00:05:53,752 --> 00:05:54,721
+probably seen- you can do a Gaussian
+
+141
+00:05:55,221 --> 00:05:57,135
+mixture model with like PyMC or in
+
+142
+00:05:57,635 --> 00:06:00,200
+scikit-learn- is assuming that each
+
+143
+00:06:00,240 --> 00:06:04,597
+cluster of your data is generated from a
+
+144
+00:06:05,097 --> 00:06:06,489
+Gaussian distribution. And you're trying
+
+145
+00:06:06,989 --> 00:06:08,190
+to- by doing inference on the model,
+
+146
+00:06:08,690 --> 00:06:09,853
+you're trying to say what- which Gaussian
+
+147
+00:06:10,353 --> 00:06:12,936
+distributions were these clusters
+
+148
+00:06:13,436 --> 00:06:16,361
+generated from. So instead of just trying
+
+149
+00:06:16,861 --> 00:06:18,155
+to separate the data, we're trying to
+
+150
+00:06:18,655 --> 00:06:20,120
+model how the data has been generated.
+
+151
+00:06:21,390 --> 00:06:25,340
+Um, so we could simulate the generative
+
+152
+00:06:25,380 --> 00:06:27,661
+process for the data in Python. And this
+
+153
+00:06:28,161 --> 00:06:29,991
+is gonna be a core of a lot of what I'm uh
+
+154
+00:06:30,491 --> 00:06:32,080
+talking about here. And I'm trying to- my
+
+155
+00:06:32,580 --> 00:06:33,963
+goal here is to build this up into being
+
+156
+00:06:34,463 --> 00:06:36,563
+able to simulate um Latent Dirichlet
+
+157
+00:06:37,063 --> 00:06:37,400
+Allocation.
+
+158
+00:06:41,080 --> 00:06:44,863
+Um, so we could assume the mixture
+
+159
+00:06:45,363 --> 00:06:48,010
+proportions for our data are 50/50. So 50%
+
+160
+00:06:48,510 --> 00:06:51,434
+of the data um goes into one cluster and
+
+161
+00:06:51,934 --> 00:06:53,514
+50% into the other. We could also assume
+
+162
+00:06:54,014 --> 00:06:56,262
+that the data have these means and these
+
+163
+00:06:56,762 --> 00:06:58,173
+standard deviations. And then we could
+
+164
+00:06:58,673 --> 00:07:00,618
+just write some Python code to sample data
+
+165
+00:07:01,118 --> 00:07:03,130
+points from these distributions. So we
+
+166
+00:07:03,630 --> 00:07:05,119
+want to generate 100 data points. And for
+
+167
+00:07:05,619 --> 00:07:08,558
+each data point, we're going to flip a
+
+168
+00:07:09,058 --> 00:07:11,016
+coin, essentially, and decide which uh
+
+169
+00:07:11,516 --> 00:07:13,371
+type of iris it is. And then we're going
+
+170
+00:07:13,871 --> 00:07:17,333
+to um generate the sepal length from a
+
+171
+00:07:17,833 --> 00:07:18,911
+normal distribution. We're assuming that
+
+172
+00:07:19,411 --> 00:07:20,958
+this data came from a normal distribution.
+
+173
+00:07:21,458 --> 00:07:24,560
+And so this is just using um SciPy to
+
+174
+00:07:24,580 --> 00:07:26,170
+fill in the mean and standard deviation.
+
+175
+00:07:26,670 --> 00:07:28,079
+And then I'm just um appending it to a
+
+176
+00:07:28,579 --> 00:07:30,846
+list. And so we could plot that data, and
+
+177
+00:07:31,346 --> 00:07:32,937
+we get something that looks maybe a little
+
+178
+00:07:33,437 --> 00:07:35,257
+bit like that uh data we saw previously,
+
+179
+00:07:35,757 --> 00:07:37,793
+which if you go back- looked like this.
+
+180
+00:07:38,293 --> 00:07:39,420
+So we're trying to, in some way,
+
+181
+00:07:39,920 --> 00:07:41,579
+replicate this data set by generating it
+
+182
+00:07:42,079 --> 00:07:43,860
+from a normal- from normal distributions.
+
+183
+00:07:45,770 --> 00:07:49,088
+Um, as we move this into a
+
+184
+00:07:49,588 --> 00:07:52,555
+a a Bayesian context, instead of just
+
+185
+00:07:53,055 --> 00:07:54,106
+having the mixture proportion, mean, and
+
+186
+00:07:54,606 --> 00:07:56,952
+standard deviation be fixed values, we
+
+187
+00:07:57,452 --> 00:08:00,353
+often are gonna represent those things as
+
+188
+00:08:00,853 --> 00:08:02,696
+distributions themselves. So the mixture
+
+189
+00:08:03,196 --> 00:08:05,340
+proportions, how how many points go into
+
+190
+00:08:05,840 --> 00:08:07,482
+each class, we can model as a Dirichlet
+
+191
+00:08:07,982 --> 00:08:09,906
+distribution. A Dirichlet distribution is
+
+192
+00:08:10,406 --> 00:08:14,720
+a- you can think of as a distribution
+
+193
+00:08:15,220 --> 00:08:16,266
+over like discrete probability
+
+194
+00:08:16,766 --> 00:08:18,802
+distribution. So in the in the
+
+195
+00:08:19,302 --> 00:08:22,480
+two-dimensional case, it's like a draw
+
+196
+00:08:22,980 --> 00:08:24,330
+from the Dirichlet distribution is gonna
+
+197
+00:08:24,830 --> 00:08:28,310
+be like uh generating a weighted coin uh
+
+198
+00:08:28,320 --> 00:08:30,722
+where the weight can vary. The sample is
+
+199
+00:08:31,222 --> 00:08:33,823
+corresponds to the weight. And then our
+
+200
+00:08:34,323 --> 00:08:36,440
+mean and standard deviation themselves,
+
+201
+00:08:36,940 --> 00:08:38,413
+we're gonna draw from a normal
+
+202
+00:08:38,913 --> 00:08:40,940
+distribution. So we're doing the ex- The
+
+203
+00:08:41,000 --> 00:08:43,404
+for loop here is exactly the same, except
+
+204
+00:08:43,480 --> 00:08:44,906
+that instead of starting with these
+
+205
+00:08:45,406 --> 00:08:47,482
+hardcoded distributions, we're gonna use
+
+206
+00:08:47,982 --> 00:08:49,870
+ones that we we drew from this Dirichlet
+
+207
+00:08:50,370 --> 00:08:52,620
+and normal distributions. And we could
+
+208
+00:08:53,120 --> 00:08:54,920
+again generate data, which looks different
+
+209
+00:08:55,070 --> 00:08:56,749
+from the data we generated previously
+
+210
+00:08:57,249 --> 00:08:58,400
+because the parameters we put into the
+
+211
+00:08:58,900 --> 00:09:02,090
+model are different. Um,
+
+212
+00:09:03,010 --> 00:09:05,825
+if we run this exact same code again,
+
+213
+00:09:06,325 --> 00:09:11,270
+we're gonna get different samples. So this
+
+214
+00:09:11,770 --> 00:09:13,047
+time, it's gonna look like this. The idea
+
+215
+00:09:13,547 --> 00:09:15,992
+being that, in a sense, you could think of
+
+216
+00:09:16,492 --> 00:09:19,798
+this histogram being itself a sample from
+
+217
+00:09:20,298 --> 00:09:22,127
+a distribution, and each time we run this
+
+218
+00:09:22,627 --> 00:09:23,110
+thing, we're getting a different
+
+219
+00:09:23,610 --> 00:09:24,710
+histogram. We're sampling a different
+
+220
+00:09:25,210 --> 00:09:29,230
+histogram. So if we-
+
+221
+00:09:29,700 --> 00:09:32,367
+this is what we just described is a
+
+222
+00:09:32,867 --> 00:09:34,543
+generative model for clusters. You're
+
+223
+00:09:35,043 --> 00:09:37,590
+saying data could be generated by this
+
+224
+00:09:37,600 --> 00:09:41,210
+process into two Gaussian clusters. And so
+
+225
+00:09:41,710 --> 00:09:44,600
+if we want to then have some data and fit
+
+226
+00:09:45,100 --> 00:09:48,059
+the model to those- to that data, we could
+
+227
+00:09:48,559 --> 00:09:49,800
+sort of reverse this process, which is,
+
+228
+00:09:49,820 --> 00:09:51,840
+given some data, we don't know which
+
+229
+00:09:51,860 --> 00:09:54,770
+clusters it's in. For each point, we want
+
+230
+00:09:55,270 --> 00:09:57,105
+to find which cluster it's in. And then
+
+231
+00:09:57,605 --> 00:09:59,037
+potentially, we want to find those
+
+232
+00:09:59,537 --> 00:10:01,986
+parameters, the mixture proportions or
+
+233
+00:10:02,486 --> 00:10:05,274
+the- parameters on the the mean and
+
+234
+00:10:05,774 --> 00:10:08,883
+standard deviation. So that's what that
+
+235
+00:10:09,383 --> 00:10:12,157
+is in itself a whole nother talk as to how
+
+236
+00:10:12,657 --> 00:10:13,420
+you could actually go about that. But
+
+237
+00:10:13,920 --> 00:10:15,774
+that's how we use a generative model to
+
+238
+00:10:16,274 --> 00:10:18,150
+fit some data. So you can do this with
+
+239
+00:10:18,650 --> 00:10:20,653
+PyMC. I actually have a notebook where I
+
+240
+00:10:21,153 --> 00:10:23,828
+walk through um a lot of the math as to
+
+241
+00:10:24,328 --> 00:10:25,365
+how that that works. And if you're
+
+242
+00:10:25,865 --> 00:10:27,150
+interested, you can look at that or or
+
+243
+00:10:27,650 --> 00:10:30,933
+talk to me. All right, so uh
+
+244
+00:10:31,433 --> 00:10:32,645
+I say there's nothing inherently special
+
+245
+00:10:33,145 --> 00:10:34,267
+about the normal distribution. Okay,
+
+246
+00:10:34,767 --> 00:10:38,267
+that's actually an utter lie, other than
+
+247
+00:10:38,767 --> 00:10:41,440
+in the case of a uh generative model like
+
+248
+00:10:41,940 --> 00:10:43,383
+this, we don't have to just sample from a
+
+249
+00:10:43,883 --> 00:10:45,549
+normal distribution for our data. We could
+
+250
+00:10:46,049 --> 00:10:49,004
+sample from any distribution. So in here,
+
+251
+00:10:49,504 --> 00:10:52,128
+instead of sampling continuous values from
+
+252
+00:10:52,628 --> 00:10:54,440
+a normal distribution, I'm going to sample
+
+253
+00:10:54,750 --> 00:10:57,840
+uh a snake, panda, or bar chart from just
+
+254
+00:10:57,910 --> 00:11:00,251
+this discrete distribution of of 3 items.
+
+255
+00:11:00,751 --> 00:11:03,093
+So we're like flipping a 3-sided coin or
+
+256
+00:11:03,593 --> 00:11:05,260
+rolling a 3-sided die or something, if you
+
+257
+00:11:05,760 --> 00:11:07,553
+could imagine a dimension where that would
+
+258
+00:11:08,053 --> 00:11:10,983
+be feasible. So in this case, I'm gonna
+
+259
+00:11:11,483 --> 00:11:15,136
+say with a 30% chance you go into to one
+
+260
+00:11:15,636 --> 00:11:19,800
+cluster and a 7% chance you go into the um
+
+261
+00:11:22,200 --> 00:11:27,010
+Uh, other cluster. I have
+
+262
+00:11:27,120 --> 00:11:30,408
+3 cluster- is my mic- oh, I just need
+
+263
+00:11:30,908 --> 00:11:33,098
+to keep my head forward, sorry. Um, I have
+
+264
+00:11:33,598 --> 00:11:34,527
+3 clusters here, which actually I think
+
+265
+00:11:35,027 --> 00:11:36,526
+might be a mistake because I I'm only
+
+266
+00:11:37,026 --> 00:11:39,472
+talking about um 2 different clusters.
+
+267
+00:11:39,972 --> 00:11:41,926
+But what I'm gonna be doing here is the
+
+268
+00:11:42,426 --> 00:11:44,270
+exact same thing. So for each data point,
+
+269
+00:11:44,770 --> 00:11:46,703
+I want to generate a cluster by flipping
+
+270
+00:11:47,203 --> 00:11:49,230
+this biased coin. So the coin is either
+
+271
+00:11:49,730 --> 00:11:52,410
+30% or 70% to to one or the other side.
+
+272
+00:11:52,910 --> 00:11:55,187
+And then I want to draw a data point from
+
+273
+00:11:55,687 --> 00:11:57,743
+the cluster distribution corresponding to
+
+274
+00:11:58,243 --> 00:12:01,322
+that cluster. So if I um go to the 30%
+
+275
+00:12:01,822 --> 00:12:02,664
+one, I'm gonna choose this first
+
+276
+00:12:03,164 --> 00:12:05,274
+distribution, which is here. The 70% one,
+
+277
+00:12:05,774 --> 00:12:06,906
+I'm gonna choose the second distribution.
+
+278
+00:12:07,406 --> 00:12:08,234
+And I guess what you could say is zero
+
+279
+00:12:08,734 --> 00:12:11,480
+probability choose the third one. And then
+
+280
+00:12:12,670 --> 00:12:15,370
+I can sample my snake, panda,
+
+281
+00:12:15,870 --> 00:12:18,389
+or bar chart from that distribution. So
+
+282
+00:12:18,889 --> 00:12:21,493
+these are distributions over these 3
+
+283
+00:12:21,993 --> 00:12:26,440
+items. So we can run that and then
+
+284
+00:12:26,750 --> 00:12:28,613
+get some data which might look like this.
+
+285
+00:12:29,113 --> 00:12:32,137
+So our first cluster is gonna have a bunch
+
+286
+00:12:32,637 --> 00:12:34,046
+of snakes and a few pandas and a bunch of
+
+287
+00:12:34,546 --> 00:12:36,592
+bar charts. The second cluster is all a
+
+288
+00:12:37,092 --> 00:12:38,481
+handful of snakes and then all the rest
+
+289
+00:12:38,530 --> 00:12:40,435
+pandas. So the first one is about 30% of
+
+290
+00:12:40,935 --> 00:12:42,227
+the data points and the second one is
+
+291
+00:12:42,727 --> 00:12:45,540
+about 70% of the data points. So you could
+
+292
+00:12:46,040 --> 00:12:47,826
+again say, well, given these clusters,
+
+293
+00:12:48,326 --> 00:12:50,476
+could I- if I didn't know which clusters
+
+294
+00:12:50,976 --> 00:12:53,290
+my data points were in, could I go back
+
+295
+00:12:53,320 --> 00:12:55,956
+and and figure that out as the inference
+
+296
+00:12:56,456 --> 00:12:58,658
+step? We're going to ignore that for the
+
+297
+00:12:59,158 --> 00:13:04,609
+time being, except we could say- we
+
+298
+00:13:05,109 --> 00:13:06,740
+could again do this in Bayesian fashion.
+
+299
+00:13:07,240 --> 00:13:07,887
+Instead of hard coding those
+
+300
+00:13:08,387 --> 00:13:10,089
+distributions, we could sample those
+
+301
+00:13:10,589 --> 00:13:12,801
+distributions from the Dirichlet
+
+302
+00:13:13,301 --> 00:13:17,489
+distribution. So mixture proportion
+
+303
+00:13:17,989 --> 00:13:19,135
+and cluster distributions are, again,
+
+304
+00:13:19,635 --> 00:13:23,554
+just gonna be uh fixed vec- vectors
+
+305
+00:13:24,054 --> 00:13:25,137
+representing these probability
+
+306
+00:13:25,637 --> 00:13:26,844
+distributions, except that we're drawing
+
+307
+00:13:27,344 --> 00:13:29,038
+them from the Dirichlet distribution. So
+
+308
+00:13:29,538 --> 00:13:30,633
+we could, again, generate some documents.
+
+309
+00:13:31,133 --> 00:13:32,914
+In this case, our first cluster is really
+
+310
+00:13:33,414 --> 00:13:34,468
+small. It's one snake. And the second
+
+311
+00:13:34,968 --> 00:13:36,864
+cluster is all the rest of the data points
+
+312
+00:13:37,364 --> 00:13:40,021
+down here. OK, so this model in itself
+
+313
+00:13:40,040 --> 00:13:42,478
+actually isn't um super useful, but this
+
+314
+00:13:42,978 --> 00:13:44,745
+is sort of an intermediate step between
+
+315
+00:13:45,245 --> 00:13:46,409
+what we call a Gaussian mixture model and
+
+316
+00:13:46,909 --> 00:13:49,940
+Latent Dirichlet Allocation. All right,
+
+317
+00:13:50,080 --> 00:13:54,155
+I'm gonna take a quick little
+
+318
+00:13:54,655 --> 00:13:58,421
+break here um and
+
+319
+00:13:58,921 --> 00:14:03,402
+talk about what we call um a
+
+320
+00:14:03,902 --> 00:14:07,100
+bag-of-words assumption. So if we
+
+321
+00:14:07,600 --> 00:14:10,832
+go back and think about these clusters as
+
+322
+00:14:11,332 --> 00:14:13,060
+being words, which is what we're actually
+
+323
+00:14:13,560 --> 00:14:14,463
+starting to model- we're starting to model
+
+324
+00:14:14,963 --> 00:14:17,273
+discrete things, which could be emoji or
+
+325
+00:14:17,773 --> 00:14:19,760
+they could be words- it turns out the
+
+326
+00:14:19,780 --> 00:14:21,581
+order in which these were generated is
+
+327
+00:14:22,081 --> 00:14:23,400
+completely irrelevant. This model knows
+
+328
+00:14:23,900 --> 00:14:25,438
+nothing at all about the order in which we
+
+329
+00:14:25,938 --> 00:14:27,976
+generated them. So if we tried to do
+
+330
+00:14:28,476 --> 00:14:30,141
+inference on this model, we could shuffle
+
+331
+00:14:30,641 --> 00:14:31,835
+around the order of our snakes and pandas
+
+332
+00:14:32,335 --> 00:14:34,260
+and and bar charts and the model's not
+
+333
+00:14:34,760 --> 00:14:35,862
+gonna care. That maybe makes sense with
+
+334
+00:14:36,362 --> 00:14:37,441
+emoji, but if we're talking about words,
+
+335
+00:14:37,941 --> 00:14:39,880
+that's that starts to be important. So
+
+336
+00:14:40,380 --> 00:14:42,250
+this maybe looks familiar. Beautiful is
+
+337
+00:14:42,280 --> 00:14:44,787
+better than ugly. Explicit is better than
+
+338
+00:14:45,287 --> 00:14:47,040
+implicit. Simple is better than complex.
+
+339
+00:14:47,430 --> 00:14:49,880
+Um, this is the the Zen of Python. Well,
+
+340
+00:14:50,380 --> 00:14:53,747
+what we're saying by the um bag of words
+
+341
+00:14:54,247 --> 00:14:57,520
+assumption is that this string is exactly
+
+342
+00:14:57,730 --> 00:14:59,355
+equivalent to this string. A, A,
+
+343
+00:14:59,855 --> 00:15:01,640
+although, although, although, ambiguity,
+
+344
+00:15:02,140 --> 00:15:04,831
+and, are, aren't. Well, reading that,
+
+345
+00:15:05,331 --> 00:15:07,270
+that that appears to not be nearly as
+
+346
+00:15:07,770 --> 00:15:09,541
+meaningful. But that is an assumption that
+
+347
+00:15:10,041 --> 00:15:11,663
+you're making in a Latent Dirichlet
+
+348
+00:15:12,163 --> 00:15:15,934
+Allocation model. I'm actually confused-
+
+349
+00:15:16,434 --> 00:15:18,207
+I'm gonna come back to that hopefully.
+
+350
+00:15:18,707 --> 00:15:20,545
+That's not in the place I thought it uh I
+
+351
+00:15:21,045 --> 00:15:23,603
+wanted it to be. All right. So, I'm gonna
+
+352
+00:15:24,103 --> 00:15:27,925
+move on from sampling from just
+
+353
+00:15:28,425 --> 00:15:29,707
+two different clusters of data to what I'm
+
+354
+00:15:30,207 --> 00:15:32,423
+gonna call sampling documents of data or
+
+355
+00:15:32,923 --> 00:15:34,646
+what um statisticians might also call
+
+356
+00:15:35,146 --> 00:15:38,530
+grouped data. Um so here I still have my
+
+357
+00:15:39,030 --> 00:15:40,760
+same vocabulary of snakes, pandas, and bar
+
+358
+00:15:41,260 --> 00:15:44,245
+charts and uh the number of terms is 3. I
+
+359
+00:15:44,745 --> 00:15:46,022
+have my boring vocabulary because
+
+360
+00:15:46,522 --> 00:15:49,458
+Matplotlib doesn't handle uh emoji very
+
+361
+00:15:49,958 --> 00:15:53,090
+nicely yet. Um then I'm also gonna
+
+362
+00:15:53,590 --> 00:15:54,818
+create something that I'm gonna call
+
+363
+00:15:55,318 --> 00:15:58,319
+topics and I have a sunny and a uh cloudy
+
+364
+00:15:58,819 --> 00:16:02,520
+topic. Um, and what these topics
+
+365
+00:16:02,560 --> 00:16:05,730
+are gonna be are distributions over my
+
+366
+00:16:06,230 --> 00:16:09,930
+vocabulary. So a topic is uh
+
+367
+00:16:10,430 --> 00:16:12,571
+a discrete distribution that when you like
+
+368
+00:16:13,071 --> 00:16:15,418
+draw from your topic, you're drawing a
+
+369
+00:16:15,918 --> 00:16:17,354
+word. And that's actually how Latent
+
+370
+00:16:17,854 --> 00:16:19,743
+Dirichlet Allocation is going to uh
+
+371
+00:16:20,243 --> 00:16:21,583
+understand what a topic is. It's just a
+
+372
+00:16:22,083 --> 00:16:23,937
+topic is a distribution over words. So if
+
+373
+00:16:24,437 --> 00:16:26,472
+you say, my document is about this topic,
+
+374
+00:16:26,972 --> 00:16:29,380
+what we're gonna mean by that is, the
+
+375
+00:16:29,880 --> 00:16:32,089
+words have probability of coming from this
+
+376
+00:16:32,589 --> 00:16:36,130
+this distribution. Finally, I'm gonna um
+
+377
+00:16:37,880 --> 00:16:41,150
+have a mixture proportion which describes
+
+378
+00:16:41,180 --> 00:16:44,969
+the um probability of— uh or
+
+379
+00:16:45,469 --> 00:16:48,850
+the proportion of um documents
+
+380
+00:16:49,350 --> 00:16:51,505
+being of each topic. All right. So now— uh
+
+381
+00:16:52,005 --> 00:16:55,420
+okay. So my- Um,
+
+382
+00:16:55,970 --> 00:16:58,085
+I'm gonna have about 70% of my documents
+
+383
+00:16:58,120 --> 00:17:00,595
+being about clouds and 70% being about the
+
+384
+00:17:01,095 --> 00:17:04,725
+topic sunny. And within those topics,
+
+385
+00:17:05,225 --> 00:17:07,980
+I have a distribution over words. So the
+
+386
+00:17:08,480 --> 00:17:11,243
+the cloudy topic is mostly— involves the
+
+387
+00:17:11,743 --> 00:17:13,956
+word snake or the emoji snake. The that is
+
+388
+00:17:14,456 --> 00:17:17,000
+not actually— there's not a really a
+
+389
+00:17:17,500 --> 00:17:18,940
+connection there necessarily. The sunny
+
+390
+00:17:19,440 --> 00:17:21,060
+topic is gonna be about bar charts and
+
+391
+00:17:21,560 --> 00:17:24,628
+pandas primarily. All right,
+
+392
+00:17:25,128 --> 00:17:28,077
+so again, I can describe this generative
+
+393
+00:17:28,577 --> 00:17:31,040
+model that generates topics. So for each
+
+394
+00:17:31,540 --> 00:17:34,240
+document, and this time, um, the first
+
+395
+00:17:34,740 --> 00:17:35,842
+thing I'm gonna do is flip a coin and
+
+396
+00:17:36,342 --> 00:17:38,247
+choose a topic that the document is about.
+
+397
+00:17:38,747 --> 00:17:40,328
+Then I'm gonna generate the length of the
+
+398
+00:17:40,828 --> 00:17:44,423
+document from a Poisson distribution. And
+
+399
+00:17:44,923 --> 00:17:49,230
+then I'm going to um generate the topic
+
+400
+00:17:49,420 --> 00:17:51,842
+by looking at the distrib- or I'm gonna
+
+401
+00:17:52,342 --> 00:17:54,061
+generate each word in the document by
+
+402
+00:17:54,561 --> 00:17:56,291
+looking at the topic. And a topic is
+
+403
+00:17:56,791 --> 00:17:59,670
+simply a distribution over words. So,
+
+404
+00:17:59,760 --> 00:18:02,486
+um, this unfortunately is a little bit—
+
+405
+00:18:02,986 --> 00:18:05,974
+uh, the line break didn't— messed up. But
+
+406
+00:18:06,474 --> 00:18:09,940
+I'm gonna create my documents by drawing
+
+407
+00:18:10,440 --> 00:18:11,670
+a word from that distribution of words,
+
+408
+00:18:12,170 --> 00:18:13,643
+which is what we call a topic, for every
+
+409
+00:18:14,143 --> 00:18:16,432
+word in the document. So this gives me 5
+
+410
+00:18:16,932 --> 00:18:19,566
+documents about cloudy, which are- cloudy,
+
+411
+00:18:20,066 --> 00:18:21,952
+remember, is mostly about snakes, and 5
+
+412
+00:18:22,452 --> 00:18:25,660
+documents about uh sun or sunny, which is
+
+413
+00:18:26,160 --> 00:18:28,520
+mostly about uh pandas and bar charts.
+
+414
+00:18:29,390 --> 00:18:30,860
+All right, so those are those are the
+
+415
+00:18:31,360 --> 00:18:33,653
+documents that I that I generated. So this
+
+416
+00:18:34,153 --> 00:18:35,829
+is what we could call a topic model. We
+
+417
+00:18:36,329 --> 00:18:38,130
+could then feed a bunch of documents and
+
+418
+00:18:38,630 --> 00:18:39,864
+we could, instead of using emoji, we could
+
+419
+00:18:40,364 --> 00:18:43,500
+use words and then we could say, what are
+
+420
+00:18:44,000 --> 00:18:48,210
+the topics that each- that the- so
+
+421
+00:18:48,250 --> 00:18:50,483
+what are the topics that each document is
+
+422
+00:18:50,983 --> 00:18:53,790
+about? And for each topic, how are the
+
+423
+00:18:54,290 --> 00:18:57,995
+words distributed within that topic? This
+
+424
+00:18:58,495 --> 00:18:59,902
+is not quite Latent Dirichlet Allocation,
+
+425
+00:19:00,402 --> 00:19:02,480
+however, and the reason for that is in
+
+426
+00:19:02,980 --> 00:19:04,273
+Latent Dirichlet Allocation, we want to
+
+427
+00:19:04,773 --> 00:19:06,690
+have documents be able to be composed of
+
+428
+00:19:06,920 --> 00:19:09,087
+multiple topics instead of what we are
+
+429
+00:19:09,587 --> 00:19:11,722
+describing here, which is a document is uh
+
+430
+00:19:12,222 --> 00:19:13,810
+composed of a single topic.
+
+431
+00:19:16,040 --> 00:19:19,951
+All right. Um. But before we get
+
+432
+00:19:20,451 --> 00:19:21,519
+to the Latent Dirichlet Allocation, we
+
+433
+00:19:22,019 --> 00:19:24,232
+could- this is basically what I just said.
+
+434
+00:19:24,732 --> 00:19:26,326
+Given a collection of documents, we want
+
+435
+00:19:26,826 --> 00:19:28,597
+to find the topic that corresponds to each
+
+436
+00:19:28,650 --> 00:19:30,762
+document. And that's what essentially
+
+437
+00:19:31,262 --> 00:19:33,199
+what— uh if you have read any of this
+
+438
+00:19:33,699 --> 00:19:34,548
+literature, you've probably heard about
+
+439
+00:19:35,048 --> 00:19:37,617
+latent variables. That means uh each
+
+440
+00:19:38,117 --> 00:19:39,761
+document corresponds to a topic, we just
+
+441
+00:19:40,261 --> 00:19:41,181
+don't know what it is yet. Latent just
+
+442
+00:19:41,681 --> 00:19:42,933
+means basically we don't know what it is
+
+443
+00:19:43,433 --> 00:19:45,327
+yet. So we want to find that latent
+
+444
+00:19:45,827 --> 00:19:47,014
+variable using a statistical inference
+
+445
+00:19:47,514 --> 00:19:50,610
+method, and then for each topic we want to
+
+446
+00:19:51,110 --> 00:19:56,110
+figure out how the— um um
+
+447
+00:19:56,900 --> 00:19:58,960
+oh sorry, also we want to know what's the
+
+448
+00:19:59,460 --> 00:20:01,428
+distribution over topics across the all
+
+449
+00:20:01,928 --> 00:20:05,167
+the documents, and for each topic We want
+
+450
+00:20:05,667 --> 00:20:06,982
+to know what that topic is. And remember,
+
+451
+00:20:07,482 --> 00:20:08,562
+we defined a topic to just be a
+
+452
+00:20:09,062 --> 00:20:12,178
+distribution over words. So, um, like a
+
+453
+00:20:12,678 --> 00:20:15,222
+weighted, n-sided die that each side of
+
+454
+00:20:15,722 --> 00:20:17,406
+the die corresponds to to a word. We want
+
+455
+00:20:17,440 --> 00:20:18,974
+to figure out what are the weights on that
+
+456
+00:20:19,474 --> 00:20:22,669
+die. All right. So there this has some
+
+457
+00:20:23,169 --> 00:20:24,333
+limitations, as we already said. We have a
+
+458
+00:20:24,833 --> 00:20:27,246
+single topic per document. That uh is a
+
+459
+00:20:27,746 --> 00:20:28,990
+big limitation. If you just think about
+
+460
+00:20:29,490 --> 00:20:32,327
+how, you know, books or reports,
+
+461
+00:20:32,360 --> 00:20:34,580
+anything, they tend to be about multiple
+
+462
+00:20:34,860 --> 00:20:38,380
+um topics. Uh as we already said, we're
+
+463
+00:20:38,880 --> 00:20:39,898
+assuming that the word order is
+
+464
+00:20:40,398 --> 00:20:43,639
+irrelevant. Um unfortunately, that's not
+
+465
+00:20:44,139 --> 00:20:45,010
+gonna get any better for the time being.
+
+466
+00:20:45,510 --> 00:20:46,756
+And it's also gonna assume that we know
+
+467
+00:20:47,256 --> 00:20:48,355
+the number of topics that we're looking
+
+468
+00:20:48,855 --> 00:20:50,764
+for. Um in this particular model, we're
+
+469
+00:20:51,264 --> 00:20:54,049
+making that a fixed assumption. All right,
+
+470
+00:20:54,549 --> 00:20:56,640
+so maybe we can deal with this first um
+
+471
+00:20:57,110 --> 00:20:58,585
+issue, which is a single topic per
+
+472
+00:20:59,085 --> 00:21:00,990
+document. What if we sample uh the topic
+
+473
+00:21:01,020 --> 00:21:04,800
+for each word? So I'm going to recycle
+
+474
+00:21:05,150 --> 00:21:07,300
+my topics variable that we already
+
+475
+00:21:07,800 --> 00:21:10,628
+generated, which are um uh distributions
+
+476
+00:21:11,128 --> 00:21:13,107
+over words for each topic. But now I want
+
+477
+00:21:13,607 --> 00:21:16,633
+to generate my document by- I want to
+
+478
+00:21:17,133 --> 00:21:20,227
+generate 10 documents. And for each
+
+479
+00:21:20,270 --> 00:21:21,587
+document, I'm going to generate its
+
+480
+00:21:22,087 --> 00:21:24,966
+length, which is doc length. I want to
+
+481
+00:21:25,466 --> 00:21:28,138
+generate the mixture proportion, which is
+
+482
+00:21:28,638 --> 00:21:31,328
+going to be uh how the topics are mixed
+
+483
+00:21:31,828 --> 00:21:33,526
+within the document. So I want my document
+
+484
+00:21:34,026 --> 00:21:37,403
+to be about uh a mixture of uh topics,
+
+485
+00:21:37,903 --> 00:21:38,870
+and this is gonna be a discrete
+
+486
+00:21:39,370 --> 00:21:41,380
+distribution over the topics, which is
+
+487
+00:21:41,880 --> 00:21:43,140
+two-dimensional. We have two topics, so
+
+488
+00:21:43,640 --> 00:21:45,690
+two-dimensional. And now for each word in
+
+489
+00:21:46,190 --> 00:21:48,510
+my document, I'm gonna have a two-step
+
+490
+00:21:49,010 --> 00:21:50,582
+process. The first step is I want to
+
+491
+00:21:51,082 --> 00:21:54,706
+generate a topic for my document. And so
+
+492
+00:21:55,206 --> 00:21:57,392
+that's just like uh uh an integer
+
+493
+00:21:57,892 --> 00:22:00,953
+corresponding to a topic. Um and we we
+
+494
+00:22:01,453 --> 00:22:03,647
+draw that from these known fixed two
+
+495
+00:22:04,147 --> 00:22:07,740
+topics we already have. And then for each
+
+496
+00:22:09,410 --> 00:22:11,637
+uh topic, I then need to draw a
+
+497
+00:22:12,137 --> 00:22:16,380
+corresponding word, all right? So to to
+
+498
+00:22:16,710 --> 00:22:18,580
+reiterate what's going on here, for each
+
+499
+00:22:18,590 --> 00:22:21,615
+document I need to decide how long the
+
+500
+00:22:22,115 --> 00:22:23,657
+document is. I sample that from a random
+
+501
+00:22:24,157 --> 00:22:25,950
+distribution. I need to decide how the
+
+502
+00:22:26,450 --> 00:22:28,255
+topics are distributed within the
+
+503
+00:22:28,755 --> 00:22:30,870
+document. And then for each of these
+
+504
+00:22:31,370 --> 00:22:33,759
+words, going up to the document length, I
+
+505
+00:22:34,259 --> 00:22:37,340
+need to generate a topic for the document-
+
+506
+00:22:37,440 --> 00:22:39,510
+I'm sorry, a topic for the word.
+
+507
+00:22:40,620 --> 00:22:43,350
+And that topic is simply a distribution
+
+508
+00:22:43,850 --> 00:22:45,278
+over words. That's what this word_dist is
+
+509
+00:22:45,778 --> 00:22:47,590
+gonna be. The reason for this being two
+
+510
+00:22:48,090 --> 00:22:51,132
+lines is random.choice can't sample from a
+
+511
+00:22:51,632 --> 00:22:53,292
+list of lists. It can only sample from a
+
+512
+00:22:53,792 --> 00:22:57,153
+list of integers, basically. Um, and so
+
+513
+00:22:57,653 --> 00:22:59,410
+then I need to choose a word from that
+
+514
+00:22:59,460 --> 00:23:01,222
+topic. And then so I'm going to append
+
+515
+00:23:01,722 --> 00:23:03,553
+that word to my document. So this right
+
+516
+00:23:04,053 --> 00:23:06,110
+here is what we call a generative process
+
+517
+00:23:06,120 --> 00:23:08,359
+for Latent Dirichlet Allocation. So when
+
+518
+00:23:08,859 --> 00:23:10,700
+we talk about LDA, we're saying we're
+
+519
+00:23:11,200 --> 00:23:12,726
+assuming that the documents we're looking
+
+520
+00:23:13,226 --> 00:23:14,496
+at are generated according to this
+
+521
+00:23:14,996 --> 00:23:18,789
+process. So we could run that and then
+
+522
+00:23:18,790 --> 00:23:22,699
+um get a bunch of documents. So document
+
+523
+00:23:23,199 --> 00:23:25,870
+number 1 has some words from topic sunny
+
+524
+00:23:26,370 --> 00:23:28,270
+and some words from topic cloudy. Uh
+
+525
+00:23:28,770 --> 00:23:30,790
+cloudy here is mostly, it appears, again,
+
+526
+00:23:31,290 --> 00:23:34,037
+about snakes. Um actually, we carried that
+
+527
+00:23:34,537 --> 00:23:35,690
+over from before, so that that still
+
+528
+00:23:36,190 --> 00:23:37,833
+remains true. And then topic sunny is
+
+529
+00:23:38,333 --> 00:23:41,748
+mostly about pandas and bar charts. Um,
+
+530
+00:23:42,248 --> 00:23:45,944
+but in each document, we see that
+
+531
+00:23:46,444 --> 00:23:48,020
+the document length can vary and also the
+
+532
+00:23:48,520 --> 00:23:49,860
+way the topics are distributed within that
+
+533
+00:23:50,360 --> 00:23:52,259
+document can vary. Some some documents
+
+534
+00:23:52,759 --> 00:23:55,167
+like 4 and 9 are only about one topic.
+
+535
+00:23:55,230 --> 00:23:57,120
+Everything else is about a mixture of
+
+536
+00:23:57,130 --> 00:24:01,414
+topics. Now, you can look at this and
+
+537
+00:24:01,914 --> 00:24:03,007
+say, "That doesn't really look like a
+
+538
+00:24:03,507 --> 00:24:05,356
+document." Well, one reason it might not
+
+539
+00:24:05,856 --> 00:24:06,670
+look like a document is because it's
+
+540
+00:24:07,170 --> 00:24:09,388
+emoji, not words. Well, we could replace
+
+541
+00:24:09,888 --> 00:24:11,211
+the emoji with words and then it'd be
+
+542
+00:24:11,711 --> 00:24:13,807
+something you could read. Um, the other
+
+543
+00:24:14,307 --> 00:24:17,720
+reason is I'm kind of grouping my
+
+544
+00:24:18,210 --> 00:24:21,042
+words or emojis into these two different
+
+545
+00:24:21,542 --> 00:24:24,004
+rows um as to how what topics they're
+
+546
+00:24:24,504 --> 00:24:25,362
+generated for. That doesn't really look
+
+547
+00:24:25,862 --> 00:24:28,932
+like sentences. Well, uh if
+
+548
+00:24:29,432 --> 00:24:30,565
+you made that observation, that's that's
+
+549
+00:24:31,065 --> 00:24:32,562
+really good observation because Latent
+
+550
+00:24:33,062 --> 00:24:34,750
+Dirichlet Allocation knows It knows
+
+551
+00:24:34,900 --> 00:24:36,786
+nothing at all about sentences. That's a
+
+552
+00:24:37,286 --> 00:24:38,573
+that's a meaningless concept for Latent
+
+553
+00:24:39,073 --> 00:24:42,160
+Dirichlet Allocation. On top of that, you
+
+554
+00:24:42,660 --> 00:24:44,070
+could shuffle the order of these around.
+
+555
+00:24:44,570 --> 00:24:45,332
+If you look back at how these things are
+
+556
+00:24:45,832 --> 00:24:47,442
+generated, they're generated independently
+
+557
+00:24:47,942 --> 00:24:48,500
+of one another, so you could like
+
+558
+00:24:49,000 --> 00:24:50,166
+parallelize that and they could come out
+
+559
+00:24:50,666 --> 00:24:53,390
+in any order whatsoever. And and again,
+
+560
+00:24:53,890 --> 00:24:55,064
+that's exactly true. Latent Dirichlet
+
+561
+00:24:55,564 --> 00:24:56,484
+Allocation doesn't know anything about the
+
+562
+00:24:56,984 --> 00:24:59,460
+order of these things. All right, so.
+
+563
+00:24:59,850 --> 00:25:02,133
+This is sort of a weird form in which to
+
+564
+00:25:02,633 --> 00:25:06,359
+write uh documents, but that uh hopefully
+
+565
+00:25:06,859 --> 00:25:08,737
+is indicative to you about about what
+
+566
+00:25:09,237 --> 00:25:11,250
+we're actually assuming or what this model
+
+567
+00:25:11,280 --> 00:25:14,833
+can even recognize. So there is one
+
+568
+00:25:15,333 --> 00:25:19,447
+really um subtle thing here that is ends
+
+569
+00:25:19,947 --> 00:25:21,164
+up being very powerful thing about Latent
+
+570
+00:25:21,664 --> 00:25:23,271
+Dirichlet Allocation. Probably a lot of
+
+571
+00:25:23,771 --> 00:25:25,322
+you have seen this, um that "buffalo,
+
+572
+00:25:25,822 --> 00:25:26,860
+buffalo, buffalo, buffalo, buffalo,
+
+573
+00:25:27,360 --> 00:25:28,801
+buffalo, buffalo, buffalo" is a
+
+574
+00:25:29,301 --> 00:25:30,540
+grammatically correct English sentence.
+
+575
+00:25:31,040 --> 00:25:34,254
+This is like a like a diagram, um, parse
+
+576
+00:25:34,754 --> 00:25:36,320
+tree of the sentence structure. Um, you
+
+577
+00:25:36,820 --> 00:25:37,924
+can look at- there's a Wikipedia page
+
+578
+00:25:38,424 --> 00:25:40,640
+about it under that name. Um,
+
+579
+00:25:41,990 --> 00:25:43,337
+something that's really subtle about
+
+580
+00:25:43,837 --> 00:25:48,080
+Latent Dirichlet Allocation after the the
+
+581
+00:25:48,390 --> 00:25:52,040
+um reservations I I just gave about some
+
+582
+00:25:52,540 --> 00:25:56,360
+of its limitations is that a word
+
+583
+00:25:56,860 --> 00:25:59,756
+in Latent Dirichlet Allocation doesn't
+
+584
+00:26:00,256 --> 00:26:02,150
+have a one-to-one correspondence with the
+
+585
+00:26:02,650 --> 00:26:06,050
+topic. So a given word such as buffalo
+
+586
+00:26:06,570 --> 00:26:08,860
+could be generated by multiple different
+
+587
+00:26:09,360 --> 00:26:12,723
+topics. So in theory, if you had
+
+588
+00:26:13,223 --> 00:26:14,894
+rich enough data, Latent Dirichlet
+
+589
+00:26:15,394 --> 00:26:16,722
+Allocation could look at this and
+
+590
+00:26:17,222 --> 00:26:20,898
+recognize that these are not
+
+591
+00:26:21,398 --> 00:26:22,627
+all the same word even though they look
+
+592
+00:26:23,127 --> 00:26:25,170
+exactly the same and and recognize that
+
+593
+00:26:25,670 --> 00:26:28,699
+they um come from different topics,
+
+594
+00:26:28,770 --> 00:26:31,330
+essentially, like that. So one of the uses
+
+595
+00:26:31,830 --> 00:26:32,806
+of the word buffalo in here is the city
+
+596
+00:26:33,306 --> 00:26:34,976
+Buffalo, another is the animal, and it
+
+597
+00:26:35,476 --> 00:26:36,342
+might be able to figure out that those are
+
+598
+00:26:36,842 --> 00:26:40,548
+are separate things. So um that's somewhat
+
+599
+00:26:41,048 --> 00:26:43,404
+of a subtle point, but it ends up being uh
+
+600
+00:26:43,904 --> 00:26:45,559
+an important point that that sets LDA
+
+601
+00:26:46,059 --> 00:26:48,904
+apart as um over maybe a more naive method
+
+602
+00:26:49,404 --> 00:26:49,960
+for finding topics.
+
+603
+00:26:52,590 --> 00:26:56,050
+Um, all right. So given that generative
+
+604
+00:26:56,080 --> 00:26:59,198
+process I just described, what we
+
+605
+00:26:59,698 --> 00:27:00,704
+then want to be able to do for Latent
+
+606
+00:27:01,204 --> 00:27:03,535
+Dirichlet Allocation inference is, given a
+
+607
+00:27:04,035 --> 00:27:07,610
+collection of documents- so we know the
+
+608
+00:27:08,110 --> 00:27:09,649
+words in the documents. Those are are are
+
+609
+00:27:10,149 --> 00:27:13,280
+known to us. We don't know what topics the
+
+610
+00:27:13,780 --> 00:27:15,240
+the words come from or what topics the
+
+611
+00:27:15,740 --> 00:27:18,580
+doc- or in each document. So our inference
+
+612
+00:27:19,080 --> 00:27:21,677
+step is, um, for each document and then
+
+613
+00:27:22,177 --> 00:27:24,902
+for each word in that document, we want to
+
+614
+00:27:25,402 --> 00:27:29,060
+find what topic generated that word. And
+
+615
+00:27:29,560 --> 00:27:31,520
+for each topic, how how are words
+
+616
+00:27:32,020 --> 00:27:34,540
+distributed across that docu- um,
+
+617
+00:27:36,220 --> 00:27:38,531
+sorry, for each document, how are the
+
+618
+00:27:39,031 --> 00:27:41,700
+topics distributed across the document?
+
+619
+00:27:42,200 --> 00:27:43,856
+So what topics do the words in the
+
+620
+00:27:44,356 --> 00:27:46,350
+document come from? And for each topic,
+
+621
+00:27:46,850 --> 00:27:49,219
+how are the words or terms distributed for
+
+622
+00:27:49,719 --> 00:27:54,590
+that topic? Um, so this
+
+623
+00:27:55,090 --> 00:27:57,522
+is the question of statistical inference
+
+624
+00:27:58,022 --> 00:28:01,070
+on Latent Dirichlet Allocation. Um, and so
+
+625
+00:28:01,570 --> 00:28:04,116
+if you go and look at LDA in something
+
+626
+00:28:04,616 --> 00:28:07,256
+like MALLET or gensim or the Python LDA
+
+627
+00:28:07,756 --> 00:28:09,476
+module, This is what that's trying to
+
+628
+00:28:09,976 --> 00:28:11,434
+accomplish, which is feed it some
+
+629
+00:28:11,934 --> 00:28:15,125
+documents, um, tell me what are the
+
+630
+00:28:15,625 --> 00:28:17,560
+parameters that generated those documents.
+
+631
+00:28:17,720 --> 00:28:20,809
+But the whole goal of what I'm trying to
+
+632
+00:28:21,309 --> 00:28:24,676
+um communicate here is when
+
+633
+00:28:25,176 --> 00:28:26,250
+you're getting those parameters out of the
+
+634
+00:28:26,750 --> 00:28:30,104
+model, you need
+
+635
+00:28:30,604 --> 00:28:32,280
+to be careful that you understand what
+
+636
+00:28:32,830 --> 00:28:34,744
+parameter- what what you're talking about
+
+637
+00:28:34,870 --> 00:28:38,626
+parameterizing, what what model, how do
+
+638
+00:28:39,126 --> 00:28:41,993
+you interpret those things? And what you
+
+639
+00:28:42,493 --> 00:28:43,820
+need to interpret them as are as
+
+640
+00:28:43,840 --> 00:28:46,910
+parameters to this generative model.
+
+641
+00:28:46,980 --> 00:28:49,448
+And so then when you try and make sense of
+
+642
+00:28:49,948 --> 00:28:51,350
+those and look at your data and ask
+
+643
+00:28:51,410 --> 00:28:53,300
+questions of of what those parameters
+
+644
+00:28:53,800 --> 00:28:56,050
+might mean for you in in taking action or
+
+645
+00:28:56,550 --> 00:28:58,580
+something like that, one thing you need to
+
+646
+00:28:59,080 --> 00:29:00,220
+be really careful about is that you're not
+
+647
+00:29:00,450 --> 00:29:01,834
+reading into them that they're doing
+
+648
+00:29:02,334 --> 00:29:03,620
+something that they're not doing. Because
+
+649
+00:29:03,640 --> 00:29:06,333
+um in some ways this is a very complex
+
+650
+00:29:06,350 --> 00:29:08,247
+thing, but in other ways, as you saw,
+
+651
+00:29:08,747 --> 00:29:10,995
+we're we're making a really, really naive
+
+652
+00:29:11,495 --> 00:29:13,377
+assumptions about where our documents come
+
+653
+00:29:13,877 --> 00:29:16,126
+from. We're really just flipping some
+
+654
+00:29:16,626 --> 00:29:19,300
+coins, some inside coins, and generating
+
+655
+00:29:19,800 --> 00:29:23,833
+generating documents. And uh um maybe
+
+656
+00:29:24,333 --> 00:29:25,900
+some people in here will will wonder if—
+
+657
+00:29:25,990 --> 00:29:28,192
+um my whole talk has been just generated
+
+658
+00:29:28,692 --> 00:29:30,561
+by flipping inside coins. But uh in
+
+659
+00:29:31,061 --> 00:29:32,970
+reality, that's not how we communicate as
+
+660
+00:29:33,470 --> 00:29:36,235
+humans. That we we think about— uh our our
+
+661
+00:29:36,735 --> 00:29:38,050
+language is a lot more complicated than
+
+662
+00:29:38,550 --> 00:29:41,370
+that. So while this is very complex on
+
+663
+00:29:41,870 --> 00:29:43,033
+some level, it's also an extremely
+
+664
+00:29:43,533 --> 00:29:47,507
+simplistic um look at language. All right.
+
+665
+00:29:47,560 --> 00:29:51,090
+So you can do this uh inference with um
+
+666
+00:29:51,480 --> 00:29:53,735
+mathematically with uh Gibbs sampling or
+
+667
+00:29:54,235 --> 00:29:55,774
+other MCMC methods or with variational
+
+668
+00:29:56,274 --> 00:29:57,072
+inference. And there are various
+
+669
+00:29:57,572 --> 00:29:59,440
+implementations of that available online.
+
+670
+00:30:00,150 --> 00:30:02,884
+So we dealt with the issue of a single
+
+671
+00:30:03,384 --> 00:30:06,920
+topic per document. Um, we didn't deal
+
+672
+00:30:07,420 --> 00:30:09,331
+with the fact that this leaves word order
+
+673
+00:30:09,831 --> 00:30:13,232
+as being irrelevant. Um, Hannah Wallach,
+
+674
+00:30:13,732 --> 00:30:16,191
+her dissertation was on this this very
+
+675
+00:30:16,200 --> 00:30:18,900
+topic. Um, you can look that up.
+
+676
+00:30:19,070 --> 00:30:22,884
+Uh, there's- in my opinion,
+
+677
+00:30:23,384 --> 00:30:24,316
+the theoretical work on a lot of this
+
+678
+00:30:24,816 --> 00:30:25,980
+stuff has progressed a lot faster than any
+
+679
+00:30:26,480 --> 00:30:27,790
+practical practical implementations have,
+
+680
+00:30:28,290 --> 00:30:29,510
+so I don't know a lot of practical
+
+681
+00:30:29,550 --> 00:30:32,099
+implementations implementing her ideas.
+
+682
+00:30:32,599 --> 00:30:33,923
+Um, it also assumes that we know the
+
+683
+00:30:34,423 --> 00:30:36,088
+number of topics. I didn't really dwell on
+
+684
+00:30:36,588 --> 00:30:38,390
+that a whole lot, but when you go to use
+
+685
+00:30:38,890 --> 00:30:40,133
+one of these libraries, you're saying- you
+
+686
+00:30:40,633 --> 00:30:41,566
+have to tell it ahead of time how many
+
+687
+00:30:42,066 --> 00:30:43,687
+topics it's looking for. That's a huge
+
+688
+00:30:44,187 --> 00:30:46,230
+assumption that you know, like in K-means.
+
+689
+00:30:46,730 --> 00:30:50,012
+Um, if you want
+
+690
+00:30:50,512 --> 00:30:51,840
+to extend the model beyond that, the main
+
+691
+00:30:52,340 --> 00:30:53,250
+way to do that is with something called a
+
+692
+00:30:53,750 --> 00:30:55,280
+hierarchical cool Dirichlet process. I
+
+693
+00:30:55,780 --> 00:30:58,496
+actually have an implementation of what's
+
+694
+00:30:58,996 --> 00:31:02,260
+called HDPLDA. Uh, on,
+
+695
+00:31:02,970 --> 00:31:05,460
+it's available through Conda, uh, it's on
+
+696
+00:31:05,960 --> 00:31:09,233
+GitHub. Um, if you're interested
+
+697
+00:31:09,733 --> 00:31:10,448
+in using that, you should come talk to me
+
+698
+00:31:10,948 --> 00:31:12,039
+first. It's just, it's a very
+
+699
+00:31:12,539 --> 00:31:15,928
+mathematically very difficult uh thing
+
+700
+00:31:16,428 --> 00:31:17,304
+to do. So it's something that makes a lot
+
+701
+00:31:17,804 --> 00:31:19,071
+of sense in theory that in reality ends up
+
+702
+00:31:19,090 --> 00:31:20,990
+being extremely hard to do. There are
+
+703
+00:31:21,490 --> 00:31:23,340
+other limitations of the uh of an LDA
+
+704
+00:31:23,840 --> 00:31:27,355
+model. Just today, um, I discovered
+
+705
+00:31:27,855 --> 00:31:29,780
+something I don't think I've seen before-
+
+706
+00:31:30,080 --> 00:31:33,420
+oh, bad markdown here. But um,
+
+707
+00:31:33,570 --> 00:31:37,073
+David Blei, who who has done a
+
+708
+00:31:37,573 --> 00:31:38,731
+lot of the foundational research on this
+
+709
+00:31:39,231 --> 00:31:43,174
+stuff, wrote uh an unusually excellent,
+
+710
+00:31:43,674 --> 00:31:46,980
+clear review of probabilistic topic models
+
+711
+00:31:47,480 --> 00:31:49,360
+for the Communications of the ACM in 2012.
+
+712
+00:31:51,510 --> 00:31:55,410
+If you're interested at all in using
+
+713
+00:31:55,910 --> 00:31:57,220
+LDA more after having heard this talk, I
+
+714
+00:31:57,720 --> 00:31:58,760
+would really go read his paper and think
+
+715
+00:31:59,260 --> 00:32:00,349
+about some of the limitations that he
+
+716
+00:32:00,849 --> 00:32:04,250
+talks about there. If you want to try
+
+717
+00:32:04,750 --> 00:32:07,802
+to do LDA in Python, Gensim is one that a
+
+718
+00:32:08,302 --> 00:32:09,060
+lot of people know about. I have not had
+
+719
+00:32:09,560 --> 00:32:11,206
+great success in actually using it, but
+
+720
+00:32:11,706 --> 00:32:14,930
+Alan Riddle, he's @ariddle on Twitter and
+
+721
+00:32:15,430 --> 00:32:18,307
+on GitHub, he has a a package called LDA
+
+722
+00:32:18,807 --> 00:32:20,449
+that is a Cython implementation, so it's
+
+723
+00:32:20,949 --> 00:32:23,754
+relatively fast. Um, it's really easy to
+
+724
+00:32:24,254 --> 00:32:26,280
+use, fairly low overhead, pip installable.
+
+725
+00:32:26,300 --> 00:32:28,723
+I really recommend that. I said in my
+
+726
+00:32:29,223 --> 00:32:30,415
+abstract I was gonna talk about um
+
+727
+00:32:30,915 --> 00:32:33,244
+visualization, which I'm not doing, but uh
+
+728
+00:32:33,370 --> 00:32:34,746
+also if you're doing this stuff you should
+
+729
+00:32:35,246 --> 00:32:37,956
+look at pyLDAvis by Ben Mabie,
+
+730
+00:32:38,456 --> 00:32:41,010
+also pip installable. Um.
+
+731
+00:32:42,530 --> 00:32:44,618
+Two other resources I would point you to
+
+732
+00:32:45,118 --> 00:32:47,475
+are- Edwin Chen has maybe something
+
+733
+00:32:47,975 --> 00:32:49,870
+analogous to this talk I'm giving on his
+
+734
+00:32:50,370 --> 00:32:51,802
+blog, Introduction to Latent Dirichlet
+
+735
+00:32:52,302 --> 00:32:54,140
+Allocation. It's a really helpful read.
+
+736
+00:32:54,770 --> 00:32:56,649
+Um, finally, if you're interested in the
+
+737
+00:32:57,149 --> 00:32:58,018
+math as to how you actually do the
+
+738
+00:32:58,518 --> 00:33:02,000
+inference, um, Finding Scientific
+
+739
+00:33:02,500 --> 00:33:05,024
+Topics by Thomas Griffiths and Mark
+
+740
+00:33:05,524 --> 00:33:07,839
+Stivers is a is a good resource to get
+
+741
+00:33:08,339 --> 00:33:09,931
+going on that. I have no idea how I'm
+
+742
+00:33:10,431 --> 00:33:12,134
+doing on time, but I will happily field
+
+743
+00:33:12,634 --> 00:33:15,340
+questions. It's almost 5.
+
+744
+00:33:29,250 --> 00:33:31,673
+Hey, thank you for the talk. Uh, other
+
+745
+00:33:32,173 --> 00:33:34,900
+than uh classifying documents into
+
+746
+00:33:35,290 --> 00:33:37,890
+clusters. What are some other practical
+
+747
+00:33:38,390 --> 00:33:40,409
+applications for topic modeling? Yeah,
+
+748
+00:33:40,909 --> 00:33:44,652
+um, so, um, well,
+
+749
+00:33:44,680 --> 00:33:46,085
+saying that, you're assuming that it's a
+
+750
+00:33:46,585 --> 00:33:48,254
+practical uh practical application is
+
+751
+00:33:48,754 --> 00:33:50,021
+clustering documents, which is debatable.
+
+752
+00:33:50,521 --> 00:33:53,591
+But um, people have extended this to apply
+
+753
+00:33:54,091 --> 00:33:55,371
+to images. I don't know a whole lot about
+
+754
+00:33:55,871 --> 00:33:56,865
+that, but that's a, I think, a really
+
+755
+00:33:57,365 --> 00:33:59,390
+interesting area uh of sort of finding
+
+756
+00:33:59,890 --> 00:34:01,607
+topics in images, which are sort of the
+
+757
+00:34:02,107 --> 00:34:04,900
+scenes that make up an image. Um, at least
+
+758
+00:34:05,400 --> 00:34:09,231
+all the um theoretical
+
+759
+00:34:09,731 --> 00:34:10,989
+research talks about how it's gonna be
+
+760
+00:34:11,489 --> 00:34:12,466
+useful in like genetics and various
+
+761
+00:34:12,966 --> 00:34:14,947
+things. I know literally nothing about
+
+762
+00:34:14,960 --> 00:34:16,652
+that, like just the whole realm of
+
+763
+00:34:17,152 --> 00:34:19,107
+genetics, but sort of finding patterns in
+
+764
+00:34:19,607 --> 00:34:21,880
+in DNA or various things like that. Um,
+
+765
+00:34:22,380 --> 00:34:25,322
+there's some people here who are actually
+
+766
+00:34:25,822 --> 00:34:28,542
+using LDA to find sort of cluster binary
+
+767
+00:34:29,042 --> 00:34:32,173
+files. Um, you guys here? Yeah,
+
+768
+00:34:32,230 --> 00:34:34,557
+in the back. Um, who I was talking to
+
+769
+00:34:35,057 --> 00:34:38,240
+yesterday, I mean, it's really um
+
+770
+00:34:38,870 --> 00:34:40,675
+something I never thought about, but sort
+
+771
+00:34:41,175 --> 00:34:43,430
+of for malware detection. Um, yeah, is
+
+772
+00:34:43,930 --> 00:34:46,177
+that helpful? And what about the the the
+
+773
+00:34:46,677 --> 00:34:48,400
+text, like the actual text examples?
+
+774
+00:34:49,670 --> 00:34:51,920
+Are are there in? What?
+
+775
+00:34:53,120 --> 00:34:55,170
+What is some other practical applications
+
+776
+00:34:55,670 --> 00:34:57,256
+for LDA in text analysis? Yeah, other
+
+777
+00:34:57,756 --> 00:34:59,250
+practical applications for LDA in text
+
+778
+00:34:59,300 --> 00:35:01,210
+analysis. So, um,
+
+779
+00:35:03,280 --> 00:35:06,330
+I'm not really an expert on that, uh, and
+
+780
+00:35:06,480 --> 00:35:09,918
+one thing that- one answer I could give to
+
+781
+00:35:10,418 --> 00:35:11,726
+you is one way you can look at this is
+
+782
+00:35:12,226 --> 00:35:14,130
+actually um a low- low-dimensional
+
+783
+00:35:14,630 --> 00:35:16,317
+representation of documents. If you just
+
+784
+00:35:16,817 --> 00:35:19,020
+think about how um Um,
+
+785
+00:35:20,050 --> 00:35:23,500
+if you think about your- how each-
+
+786
+00:35:24,210 --> 00:35:27,297
+um, how each document- what the
+
+787
+00:35:27,797 --> 00:35:29,059
+distribution of topics is for each
+
+788
+00:35:29,559 --> 00:35:33,100
+document. Um, so say you have 10 topics.
+
+789
+00:35:33,130 --> 00:35:35,070
+You have this, um,
+
+790
+00:35:36,050 --> 00:35:37,742
+essentially, unit vector or probability
+
+791
+00:35:38,242 --> 00:35:40,169
+vector describing the distribution of of
+
+792
+00:35:40,190 --> 00:35:42,980
+topics for each document. And so you you
+
+793
+00:35:43,480 --> 00:35:44,050
+can think of that as actually like
+
+794
+00:35:44,080 --> 00:35:45,810
+projecting your documents into into this
+
+795
+00:35:45,840 --> 00:35:48,429
+10-dimensional space. And you can actually
+
+796
+00:35:48,929 --> 00:35:54,176
+end up coming up with some- there's
+
+797
+00:35:54,676 --> 00:35:56,518
+some really potentially interesting things
+
+798
+00:35:57,018 --> 00:35:58,256
+of taking documents being these like
+
+799
+00:35:58,756 --> 00:36:00,448
+ragged arrays or like really somewhat
+
+800
+00:36:00,948 --> 00:36:01,712
+unstructured data into this
+
+801
+00:36:02,212 --> 00:36:03,960
+lower-dimensional space that hopefully
+
+802
+00:36:04,460 --> 00:36:06,284
+describes some sort of behavior of the
+
+803
+00:36:06,784 --> 00:36:07,540
+document. And then you can maybe think
+
+804
+00:36:08,040 --> 00:36:09,011
+about feeding that- that is like a
+
+805
+00:36:09,511 --> 00:36:11,410
+preprocessing step towards other
+
+806
+00:36:11,800 --> 00:36:14,450
+algorithms. Um,
+
+807
+00:36:15,240 --> 00:36:17,730
+yeah. Well,
+
+808
+00:36:18,600 --> 00:36:20,247
+yeah, I don't have a whole lot more to say
+
+809
+00:36:20,747 --> 00:36:22,610
+now. Someone had the microphone.
+
+810
+00:36:24,140 --> 00:36:26,657
+Is it possible to assume a correlation
+
+811
+00:36:27,157 --> 00:36:30,316
+between topics? So that's a really
+
+812
+00:36:30,816 --> 00:36:34,536
+good um observation that uh there's like
+
+813
+00:36:35,036 --> 00:36:36,437
+a whole lot of independence being assumed
+
+814
+00:36:36,937 --> 00:36:40,297
+in this model. Um, if you talk
+
+815
+00:36:40,330 --> 00:36:42,048
+to the people who sort of develop these
+
+816
+00:36:42,548 --> 00:36:45,262
+kind of um unsupervised Bayesian models,
+
+817
+00:36:45,762 --> 00:36:48,338
+they just love to talk about how extremely
+
+818
+00:36:48,838 --> 00:36:50,819
+easy it is to like extend the models or
+
+819
+00:36:51,319 --> 00:36:52,708
+embed them in more complex models or all
+
+820
+00:36:53,208 --> 00:36:54,293
+these different things. The problem is the
+
+821
+00:36:54,793 --> 00:36:56,644
+math for actually doing inference on the
+
+822
+00:36:57,144 --> 00:37:00,230
+models is obscenely difficult. And so-
+
+823
+00:37:03,960 --> 00:37:06,383
+Another way to look at that is like, in
+
+824
+00:37:06,883 --> 00:37:08,244
+some sense, you could describe any
+
+825
+00:37:08,744 --> 00:37:09,759
+generative- you could describe- make your
+
+826
+00:37:10,259 --> 00:37:12,900
+generative model arbitrarily complex,
+
+827
+00:37:12,970 --> 00:37:14,926
+right? The problem is how do you then
+
+828
+00:37:15,426 --> 00:37:17,710
+reverse that and and do inference on that?
+
+829
+00:37:17,794 --> 00:37:22,379
+And so I'm sure there are papers
+
+830
+00:37:22,879 --> 00:37:26,490
+talking about like um correlations between
+
+831
+00:37:26,990 --> 00:37:29,614
+your topics, but the people who are
+
+832
+00:37:30,114 --> 00:37:32,214
+developing that never provide any decent
+
+833
+00:37:32,714 --> 00:37:33,831
+implementations to actually do the
+
+834
+00:37:34,331 --> 00:37:37,186
+inference. So yes and no,
+
+835
+00:37:37,190 --> 00:37:40,793
+maybe, is the answer to that. This is this
+
+836
+00:37:41,293 --> 00:37:44,069
+is a really uh very frustrating thing if
+
+837
+00:37:44,569 --> 00:37:45,469
+like you've tried to work on that boundary
+
+838
+00:37:45,969 --> 00:37:48,964
+a little bit of theory and practice. Yes,
+
+839
+00:37:49,464 --> 00:37:50,590
+so I have a question about- so you can
+
+840
+00:37:51,090 --> 00:37:53,424
+apply the model to any kind of set of
+
+841
+00:37:53,924 --> 00:37:55,490
+documents, even though the documents can
+
+842
+00:37:55,640 --> 00:37:57,898
+have no topic structure. So how do you
+
+843
+00:37:58,398 --> 00:38:01,640
+know how well the model is working on any
+
+844
+00:38:02,140 --> 00:38:04,353
+set? Like, do you have any uh metrics?
+
+845
+00:38:04,370 --> 00:38:07,333
+Yeah. So how do you know how well the the
+
+846
+00:38:07,833 --> 00:38:08,970
+models are working? Um,
+
+847
+00:38:10,950 --> 00:38:14,274
+the best thing I know of is you look at
+
+848
+00:38:14,774 --> 00:38:16,366
+your topics and see if they appear to tell
+
+849
+00:38:16,866 --> 00:38:18,176
+you something meaningful that might be
+
+850
+00:38:18,676 --> 00:38:20,420
+relevant to your data. I I mean, I think
+
+851
+00:38:20,920 --> 00:38:24,763
+outside of the having some human
+
+852
+00:38:25,263 --> 00:38:28,280
+knowledge of the what might make sense.
+
+853
+00:38:28,340 --> 00:38:31,420
+Uh, that's a really hard hard
+
+854
+00:38:31,920 --> 00:38:33,370
+question. Um, and I mean, you could try to
+
+855
+00:38:33,380 --> 00:38:36,100
+come up with some various metrics just
+
+856
+00:38:36,600 --> 00:38:37,735
+like you could with like k-means, for
+
+857
+00:38:38,235 --> 00:38:40,791
+example, but it's somewhat analogously,
+
+858
+00:38:41,291 --> 00:38:43,910
+it's like it's— uh,
+
+859
+00:38:45,130 --> 00:38:46,893
+I guess ultimately how well it's working
+
+860
+00:38:47,393 --> 00:38:48,564
+is is a somewhat subjective thing. And so
+
+861
+00:38:49,064 --> 00:38:49,931
+you kind of have to evaluate it on those
+
+862
+00:38:50,431 --> 00:38:53,240
+terms, I think. But- Okay, we've run out
+
+863
+00:38:53,740 --> 00:38:56,380
+of time. Uh, you can just- applause.
+
+864
+00:38:57,730 --> 00:38:58,780
+Thank you.

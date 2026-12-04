@@ -1,0 +1,200 @@
+Timothy Hopper: Understanding Probabilistic Topic Models By Simulation
+Source: https://www.youtube.com/watch?v=_R66X_udxZQ
+
+Transcript: PyData NYC 2015
+
+Recording length: 39:13. Watch on YouTube (https://www.youtube.com/watch?v=_R66X_udxZQ) · Download edited transcript (text) (/transcripts/_R66X_udxZQ.txt) · Download automatic captions (SRT) (/transcripts/_R66X_udxZQ.srt)
+
+Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+
+At a glance
+
+- Build an intuition for latent Dirichlet allocation by simulating Gaussian mixtures, discrete clusters, and documents in Python.
+- In LDA, each document has a mixture of topics, and each topic is a probability distribution over words; inference works backward from observed documents.
+- The bag-of-words assumption and fixed topic count limit what the model can tell you. The closing questions discuss applications, topic correlations, and evaluating whether results are useful.
+
+What a topic model is
+
+00:05 Tim Hopper: Thank you, everyone, for coming. I'll get started and make myself a clock. We have 40 minutes, Christine? Is that right?
+
+00:15 Tim Hopper: My talk is Understanding Probabilistic Topic Models by Simulation. By probabilistic topic models, I mostly mean latent Dirichlet allocation. What is a topic model? I don't know if there's a single definition, but the idea is to use statistical methods to extract the topics discussed in a collection of documents.
+
+00:50 Tim Hopper: We'll see how latent Dirichlet allocation defines a topic. Broadly, though, we're summarizing a collection of documents based on what they discuss. I'm using topic and document in their everyday senses, rather than a specialized mathematical sense. If you look at Wikipedia, you get this definition of latent Dirichlet allocation.
+
+Learning the assumptions through simulation
+
+01:15 Tim Hopper: Like much of the mathematics on Wikipedia, it's not very useful unless you're familiar with the terms—perhaps not even then. You could also look at a statistical description of the generative model, like this one. If you spend a lot of time in that world, it can make sense, which is great. For most people without that statistical training, I don't think it's helpful.
+
+01:43 Tim Hopper: I would argue that plate models are even less helpful. I don't know anyone who benefits from them. If Andreas claps, I guess I'm right about that. You could also look at a likelihood function. Some people spend enough time with statistics to find that useful. But the analyst interested in analyzing documents isn't necessarily the person developing these statistical models, and for that analyst this isn't a helpful way to look at it. I've spent a lot of time trying to understand latent Dirichlet allocation, related models, and extensions. I've wrestled with poor explanations, watched tutorial videos, and read papers, often coming away confused.
+
+02:58 Tim Hopper: I'm trying to present LDA in a friendlier framework for people who understand Python or can read straightforward code. I'm assuming you know the basics of code, random number generation, and sampling from probability distributions. I won't explain how sampling works. I hope I'm not adding to the large body of confusing literature on these topics; there's already too much of that.
+
+03:43 Tim Hopper: We'll start with basic clustering and build toward latent Dirichlet allocation. One more thing: I won't explain how to do statistical inference on LDA. That's a separate problem. I'll explain the model, its assumptions, and how it represents data, rather than how to fit it to data.
+
+From clustering irises to a generative model
+
+04:17 Tim Hopper: If you came for inference, I don't mind if you leave. I think explaining that takes more than 40 minutes. Here are measurements from Fisher's iris data, covering two kinds of irises.
+
+04:38 Tim Hopper: If we didn't know which kind of iris each measurement came from, could we divide the data into two clusters in an unsupervised way? We could use the eyeball method: it looks like there are two modes, so draw a line between them and see whether that correctly clusters the data. Dividing one-dimensional data with a line is what we'd call a discriminative model. It separates the data into two classes.
+
+05:11 Tim Hopper: That doesn't tell us what distributions the data might have come from. I was going to say it makes no assumptions about the data's distribution, but that's probably not true. Here are the actual two classes Fisher collected. We can start thinking about a generative model: without knowing those classes, can we make assumptions about the distributions that might have generated the data? A Gaussian mixture model, available in PyMC or scikit-learn, assumes each cluster is generated from a Gaussian distribution.
+
+06:05 Tim Hopper: Inference asks which Gaussian distributions generated the clusters. We're modeling how the data was generated, rather than only trying to separate it. We can simulate that generative process in Python. That's central to this talk, and we'll build it up until we can simulate latent Dirichlet allocation.
+
+06:41 Tim Hopper: Assume the mixture proportions are 50/50: half the data goes into each cluster. We can also assume these means and standard deviations. Then we write Python code to sample 100 data points from those distributions.
+
+07:04 Tim Hopper: For each point, we effectively flip a coin to choose the iris type, then generate its sepal length from the corresponding normal distribution. SciPy lets us supply the mean and standard deviation. We append the result to a list.
+
+Sampling model parameters
+
+07:28 Tim Hopper: Plotting that gives data looking somewhat like the original. We're trying to replicate that dataset by generating observations from normal distributions. Moving to a Bayesian context, we often represent the mixture proportions, means, and standard deviations as distributions themselves rather than fixed values. We can model the mixture proportions—the fraction of points in each class—with a Dirichlet distribution. Think of it as a distribution over discrete probability distributions.
+
+08:17 Tim Hopper: In two dimensions, drawing from a Dirichlet distribution is like generating a weighted coin whose weight can vary. The sample specifies that weight. We also draw our mean and standard deviation from normal distributions. The for loop stays the same, but its parameters now come from Dirichlet and normal distributions instead of being hardcoded. The generated data looks different because the parameters differ.
+
+09:01 Tim Hopper: Running exactly the same code again gives different samples and a different-looking histogram. In a sense, you can think of the histogram itself as a sample from a distribution. Each run samples a new histogram.
+
+09:27 Tim Hopper: That's a generative model for clusters: data could be generated by this process into two Gaussian clusters. To fit the model to data, we reverse the process. We start with points whose cluster assignments are unknown. We want to find each point's cluster and potentially the parameters: mixture proportions, means, and standard deviations.
+
+10:07 Tim Hopper: How to do that is another whole talk, but that's how a generative model is used to fit data. You can do it with PyMC. I have a notebook walking through much of the math; look at that or talk to me if you're interested.
+
+Discrete clusters with emoji
+
+10:28 Tim Hopper: I say there's nothing inherently special about the normal distribution, which is an utter lie! For a generative model like this, though, we don't have to sample our observations from a normal distribution. We could use any distribution. Here I'll sample a snake, panda, or bar chart from a discrete distribution over three items. Imagine flipping a three-sided coin or rolling a three-sided die, in whatever dimension makes that feasible.
+
+11:09 Tim Hopper: There's a 30% chance of entering one cluster and a 70% chance of entering the other. [The following explanation clarifies the second proportion as 70%.] I have three clusters here, which I think is a mistake, because I'm discussing only two. For each data point, I first choose a cluster by flipping the biased coin.
+
+11:47 Tim Hopper: The coin has a 30/70 split. Then I draw a data point from the distribution corresponding to the chosen cluster. For the 30% outcome, I use the first distribution; for the 70% outcome, the second. You could say the third has zero probability of being chosen.
+
+12:10 Tim Hopper: I sample snake, panda, or bar chart from the chosen distribution. Running the code produces data like this: the first cluster has many snakes, a few pandas, and many bar charts; the second has a handful of snakes and otherwise pandas.
+
+12:38 Tim Hopper: About 30% of the points are in the first cluster and 70% in the second. Without those cluster assignments, could we work backward and infer them? We'll set inference aside. Again, we can take a Bayesian approach: instead of hardcoding the distributions, sample them from a Dirichlet distribution. Mixture proportions and cluster distributions are still vectors representing probabilities, but now we draw those vectors from the Dirichlet distribution.
+
+13:28 Tim Hopper: We can generate data again. This time the first cluster is tiny—one snake—and the second contains everything else. This model isn't especially useful on its own; it's an intermediate step between a Gaussian mixture model and latent Dirichlet allocation.
+
+The bag-of-words assumption
+
+13:49 Tim Hopper: Let me pause for the bag-of-words assumption. We're modeling discrete things that could be emoji or words. The order in which we generated them is irrelevant to this model. If we tried to infer the model, we could shuffle the snakes, pandas, and bar charts and it wouldn't care. That may make sense for emoji, but with words it starts to matter.
+
+14:39 Tim Hopper: This may look familiar: 'Beautiful is better than ugly. Explicit is better than implicit. Simple is better than complex.' It's the Zen of Python.
+
+14:49 Tim Hopper: The bag-of-words assumption treats that string as equivalent to: 'A, although, although, although, ambiguity, and, are, aren't.' That appears far less meaningful, but it's an assumption you're making with latent Dirichlet allocation. Hopefully I'll come back to that.
+
+Generating documents with one topic each
+
+15:18 Tim Hopper: That slide isn't where I thought I wanted it. Let's move from sampling two clusters of data to sampling documents, or what statisticians might call grouped data. We still have the three-term vocabulary of snakes, pandas, and bar charts. We also have a boring vocabulary because Matplotlib doesn't handle emoji very nicely yet.
+
+15:50 Tim Hopper: I'll create topics called sunny and cloudy. Each is a distribution over the vocabulary: a discrete distribution from which we draw a word. That's how latent Dirichlet allocation understands a topic. A topic is a distribution over words.
+
+16:23 Tim Hopper: Saying a document is about a topic means its words have probabilities of coming from that topic's distribution. Finally, the mixture proportion describes the fraction of documents about each topic: about 70% cloudy, with the rest sunny. [The source transcription repeats 70% for both topics; the two proportions must sum to one.]
+
+17:02 Tim Hopper: Within each topic is a distribution over words. Cloudy mostly involves snake, though the names don't necessarily have any natural connection. Sunny mostly involves bar charts and pandas. Again, I can describe a generative model using these topics.
+
+17:30 Tim Hopper: For each document, I flip a coin to choose its topic. Then I generate the document length from a Poisson distribution. For each word, I sample from that topic's distribution over words. Unfortunately, the line break on this slide is messed up.
+
+18:05 Tim Hopper: Drawing each word from the chosen topic gives us five cloudy documents, mostly snakes, and five sunny documents, mostly pandas and bar charts. We could call this a topic model. We could feed it documents using words instead of emoji and ask which topic each document is about and how words are distributed within each topic. It's not quite latent Dirichlet allocation yet. In LDA, we want documents to contain multiple topics, rather than the single topic per document we have here.
+
+19:16 Tim Hopper: Before moving to LDA, here's the inference problem for this simpler model. Given documents, we want to find the topic corresponding to each. If you've read this literature, you've probably heard about latent variables.
+
+19:35 Tim Hopper: Each document has a topic that we don't yet know. Latent basically means unknown. We want to find that variable through statistical inference, along with the distribution of topics across all documents and the definition of each topic. Remember, a topic is a distribution over words, like a weighted n-sided die whose sides correspond to words.
+
+20:17 Tim Hopper: We want to find the weights on that die. But the model has limitations, including the big one we've mentioned: one topic per document.
+
+20:28 Tim Hopper: Books, reports, and other documents usually discuss multiple topics. We also assume word order is irrelevant; unfortunately, that won't improve for now. Finally, we assume we know how many topics to look for. That number is fixed in this model.
+
+LDA: a topic for every word
+
+20:53 Tim Hopper: Can we address the single-topic limitation by sampling a topic for every word? I'll reuse the topics variable we generated earlier: word distributions for the topics. I want to generate ten documents. For each, I first generate its length, doc_length.
+
+21:24 Tim Hopper: Then I generate the mixture proportions describing how topics are mixed within that document. It's a discrete distribution over two topics, so it's two-dimensional. For every word, I now use a two-step process. First I choose a topic represented by an integer corresponding to one of the two fixed topics we already have. Then I draw a word from that topic. To recap, for each document I first decide its length by sampling from a distribution.
+
+22:24 Tim Hopper: I decide how the topics are distributed within it. Then, for each word up to that length, I choose a topic for the word. That topic is a distribution over words, represented by word_dist. This takes two lines because random.choice can't sample from a list of lists.
+
+22:51 Tim Hopper: It can basically sample from a list of integers. I then choose a word from the topic and append it to the document. This is a generative process for latent Dirichlet allocation. With LDA, we're assuming documents were generated according to this process.
+
+23:16 Tim Hopper: Running it generates documents like these. Document one has words from sunny and cloudy. We carried the topics over from before: cloudy is mostly snakes, and sunny is mostly pandas and bar charts.
+
+23:41 Tim Hopper: Document lengths and topic mixtures vary. Documents four and nine happen to contain only one topic; the others mix topics. You might say these don't look like documents. One reason is that they use emoji rather than words, which we could replace with readable words.
+
+24:12 Tim Hopper: Another reason is that I've grouped the words or emoji into two rows by their generating topic. They don't look like sentences. If you noticed that, good: sentences are a meaningless concept to latent Dirichlet allocation. You could also shuffle the word order.
+
+24:44 Tim Hopper: The words are generated independently of one another. You could parallelize that and produce them in any order. LDA knows nothing about their order. It's a strange way to write documents, but it illustrates our assumptions and what the model can recognize.
+
+One word can belong to different topics
+
+25:13 Tim Hopper: There's also a subtle, powerful property. Many of you may know the grammatically correct sentence 'buffalo, buffalo, buffalo, buffalo, buffalo, buffalo, buffalo, buffalo.' Here's its parse tree; there's a Wikipedia page under that name. Despite the limitations I've described, a word in LDA doesn't correspond one-to-one with a topic.
+
+26:02 Tim Hopper: A word such as buffalo could come from several topics. In theory, with sufficiently rich data, LDA could recognize different senses of the same-looking word and assign them to different topics. One use refers to Buffalo the city, another to the animal; it might distinguish those. That's a subtle but important property separating LDA from more naive topic-finding methods.
+
+Working backward: the inference problem
+
+26:52 Tim Hopper: For LDA inference, we start with a collection of documents. Their words are known, but their topics aren't. For every word in every document, we want to find which topic generated it.
+
+27:28 Tim Hopper: We also want each document's distribution over topics and each topic's distribution over words. That's the statistical inference problem. LDA implementations in MALLET, gensim, or Python's lda module take documents and try to find the parameters that generated them.
+
+28:17 Tim Hopper: My goal is to help you understand what those output parameters describe. They're parameters of this generative model. When interpreting them or deciding what action to take, be careful not to assume they're doing something they aren't. The model is complex in some respects, but it makes naive assumptions about documents. We're essentially generating them by flipping n-sided coins.
+
+29:20 Tim Hopper: Perhaps some of you wonder whether my whole talk was generated by flipping n-sided coins. In reality, human communication is much more complicated. This is complex on one level and an extremely simplistic treatment of language on another.
+
+Limitations and further reading
+
+29:47 Tim Hopper: You can perform inference mathematically with Gibbs sampling, other MCMC methods, or variational inference, and implementations are available online. We addressed the single-topic-per-document limitation, but word order remains irrelevant. Hannah Wallach's dissertation was on this topic.
+
+30:17 Tim Hopper: You can look it up. In my opinion, theory in this area has progressed much faster than practical implementations, and I don't know many implementations of her ideas. LDA also assumes we know the number of topics. I haven't emphasized that much, but these libraries require you to supply the topic count in advance. As with k-means, that's a huge assumption.
+
+30:46 Tim Hopper: To extend the model beyond that, the main approach is a hierarchical Dirichlet process. I have an implementation called HDPLDA on GitHub and available through Conda. Talk to me first if you're interested in using it: the mathematics is very difficult.
+
+31:16 Tim Hopper: It makes sense in theory but is extremely hard in practice. LDA has other limitations too. Just today, I discovered an unusually clear review by David Blei, who did much of the foundational research. It's a 2012 Communications of the ACM article on probabilistic topic models. There's some bad Markdown on the slide here.
+
+31:51 Tim Hopper: If this talk makes you want to use LDA, read that paper and think about its discussion of limitations. In Python, many people know gensim, though I haven't had great success with it. Allen Riddell, @ariddell on Twitter and GitHub, has a package called lda. It's a relatively fast Cython implementation, easy to use, with low overhead, and installable through pip. I recommend it.
+
+32:28 Tim Hopper: My abstract promised visualization, which I'm not covering, but look at Ben Mabey's pyLDAvis, also installable through pip. Two more resources: Edwin Chen's blog post Introduction to latent Dirichlet allocation takes an approach somewhat analogous to this talk and is a helpful read. For the mathematics of inference, Finding Scientific Topics by Thomas Griffiths and Mark Steyvers is a good starting point.
+
+33:08 Tim Hopper: I have no idea how I'm doing on time, but I'm happy to take questions. It's almost five.
+
+Questions: applications and evaluation
+
+33:29 Audience member: Thank you for the talk. Beyond clustering documents, what are some practical applications of topic modeling?
+
+33:39 Tim Hopper: You're assuming clustering documents is a practical application, which is debatable! People have extended this to images.
+
+33:54 Tim Hopper: I don't know much about that, but finding topics in images—sort of the scenes making up an image—seems interesting. The theoretical research also discusses genetics, such as finding patterns in DNA. I know literally nothing about genetics. Some people here are using LDA to cluster binary files. Are you here?
+
+34:31 Tim Hopper: There, in the back. I spoke with them yesterday about malware detection, which I'd never thought of. Is that helpful?
+
+34:44 Audience member: What about actual text examples?
+
+34:50 Audience member: What are other practical applications of LDA in text analysis?
+
+34:56 Tim Hopper: I'm not really an expert on that. One answer is to use each document's topic distribution as a low-dimensional representation of the document.
+
+35:30 Tim Hopper: Suppose you have ten topics. Each document has a probability vector describing its distribution over those topics. Think of that as projecting documents into a ten-dimensional space. You take relatively unstructured data, or ragged arrays, and represent it in a lower-dimensional space that hopefully describes some behavior of the documents. That could be a preprocessing step for other algorithms.
+
+36:13 Tim Hopper: I don't have much more to add. Someone else had the microphone.
+
+36:24 Audience member: Is it possible to assume a correlation between topics?
+
+36:29 Tim Hopper: That's a good observation: this model assumes a lot of independence.
+
+36:37 Tim Hopper: People developing unsupervised Bayesian models love discussing how easy it is to extend them or embed them in more complex models. The problem is the obscenely difficult mathematics of inference. You can make your generative model arbitrarily complex, but how do you reverse it? I'm sure papers discuss correlations between topics, but the developers never provide decent implementations for doing the inference.
+
+37:34 Tim Hopper: So the answer is yes and no, maybe. It's frustrating if you've worked at that boundary between theory and practice.
+
+37:48 Audience member: You can apply the model to any collection of documents, even if they have no topic structure. How do you know how well it works on a dataset? Do you have metrics?
+
+38:04 Tim Hopper: The best approach I know is to look at the topics and judge whether they say something meaningful and relevant to the data. Without human knowledge of what might make sense, that's a hard question.
+
+38:31 Tim Hopper: You could develop metrics, as with k-means, but ultimately how well it's working is somewhat subjective. I think you have to evaluate it on those terms.
+
+38:52 Moderator: We've run out of time. [Applause.]
+
+38:57 Tim Hopper: Thank you.
+
+Resources mentioned
+
+Links to projects and reading discussed in the talk:
+
+- Talk notebook and simulation code (https://github.com/tdhopper/pydata-nyc-2015)
+- David Blei: Probabilistic Topic Models (https://www.cs.columbia.edu/~blei/papers/Blei2012.pdf)
+- Griffiths and Steyvers: Finding Scientific Topics (https://doi.org/10.1073/pnas.0307752101)
+- lda: topic modeling with Gibbs sampling (https://github.com/lda-project/lda)
+- pyLDAvis: interactive topic-model visualization (https://github.com/bmabey/pyLDAvis)
