@@ -5,91 +5,85 @@ slug: orvideo
 aliases: [/blog/orvideo/]
 portfolio: true
 tags:
-description: Presentation from INFORMS 2012 on the value of sharing videos of technical content on Youtube
+description: Presentation from INFORMS on the value of sharing videos of technical content on YouTube
 Thumbnail: /projects/orvideo.png
-image: preso.png
 youtube: "0gfBH4mC_iU"
 ---
 
-[Transcript](#transcript)
+I presented [Bringing Operations Research into the 21st Century with Online Video](https://www.youtube.com/watch?v=0gfBH4mC_iU) at INFORMS.
 
-I presented at INFORMS 2012 on [Bringing Operations Research into the 21st Century with Online Video](https://www.youtube.com/watch?v=0gfBH4mC_iU). You can see the recording on [Youtube](https://www.youtube.com/watch?v=0gfBH4mC_iU).
-
-{{< youtube "0gfBH4mC_iU" >}}
-
-## Transcript
-
-**Recording length: 10:54.** [Watch on YouTube](https://www.youtube.com/watch?v=0gfBH4mC_iU)
-
-### At a glance
+## Summary
 
 - Online video makes operations research easier to explain, teach, and share beyond a single classroom.
 - Free lectures from Stanford, Yale, and VideoLectures.net offer material for independent study and technical learning.
 - Inexpensive cameras, phones, animations, and screencasting tools let researchers publish their own explanations.
 
-### Organizing a conference session online
+<details>
+<summary>Watch the talk (11 minutes)</summary>
+
+{{< youtube 0gfBH4mC_iU >}}
+
+</details>
+
+## Organizing a conference session online
 
 [00:00](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=0s) At the beginning of the semester, Bjarne put something on Twitter and said, 'Hey, is anybody interested in doing something about social media at INFORMS?' I've been on Twitter off and on for years, but it wasn't really until I discovered the operations research and more technical crowd that it became interesting to me. I had never met most of these people until today. A bunch of us chimed in and said we were interested. All this came together through what became a very tedious conversation on Twitter and then some emails.
 
-[00:34](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=34s) Then we actually wrote the abstracts collaboratively online using Google Docs. We were very organized—for those of you who didn't come in and see us at the beginning trying to get organized. We were very organized all through doing this online. For better or worse, whether or not people argue about the merits, things are coming together in a different way than they would have probably even a year ago. Definitely five years ago, you wouldn't have imagined something like this coming together in this way. I think that's really interesting, and more remains to be seen.
+We wrote the abstracts collaboratively in Google Docs. Things are coming together differently than they would have even a year ago. Five years ago, you wouldn't have imagined a session coming together this way. That's interesting, and more remains to be seen.
 
-### From awkward video downloads to everyday streaming
+## From awkward video downloads to everyday streaming
 
-[01:15](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=75s) I'm talking about online video. When I started college a few years ago, this was the height of online video. Some of you may remember eBaum's World, where my freshman and sophomore roommate spent all of his time. First you spent a couple hours getting your codecs installed, and then you could open videos, probably in Windows Media Player or something. It was really tedious, and all you saw were stupid crowd-surfing videos or whatever was going on there. It was difficult to do, and there just wasn't a lot of great stuff available.
+[01:15](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=75s) When I started college, online video meant sites like eBaum's World, where my freshman and sophomore roommate spent all his time. You'd spend hours installing codecs before you could open videos, probably in Windows Media Player. It was tedious, and much of the content was crowd-surfing videos or similar things. There wasn't a lot of great material available.
 
-[01:58](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=118s) Perhaps video when I started college was better than when some people started college, but it's gotten a lot easier than this. I didn't say any names. Video has changed dramatically to where we're at this point. I'm sure many of you watch Hulu. If any of you deal with students, you've certainly heard them talk about Hulu. Video has become ubiquitous on the internet. I think Netflix is supposed to be one of the biggest users of bandwidth on the internet: people watching video.
+It's become dramatically easier. Video is ubiquitous on the internet, with services like Hulu, which you may watch or hear students discussing. I think Netflix is one of the biggest consumers of internet bandwidth: people watching video.
 
-### Explaining operations research with video
+## Explaining operations research with video
 
-[02:32](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=152s) Not only are things available, but it's become a lot easier to do. I want to talk a little bit about what's available for us, and also how we can make things available for other people. This is my website—a little bit of self-promotion here. I'm a graduate student at North Carolina State. I'm sure all of you have spent more time than you wish explaining to your friends and family what operations research is. I've only been in operations research for a year and a half.
+[02:32](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=152s) Video is easier to find and easier to make. We can learn from what's available and publish material for others. I'm a graduate student at North Carolina State, and even after only a year and a half in operations research, I'm already frustrated by trying to explain it to friends and family.
 
-[03:04](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=184s) I'm already frustrated with it, but there's this great video. I don't know who made it or why. It's a professor at the University of San Francisco. Maybe he's here. I don't know.
+A professor at the University of San Francisco made a video explaining operations research. I don't know him, but I show it to people all the time. It explains the subject simply, with examples. This summer I worked for a warehouse automation company. I asked my boss what he tells people he does, because nobody knows what warehouse automation means.
 
-[03:15](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=195s) I don't know him, but I show his video to people all the time. It's a really simple explanation with some examples of what operations research is. This summer I worked for a company that does warehouse automation, an innovative thing. I asked my boss, 'What do you tell people that you do?' Nobody knows what warehouse automation means.
+He says, 'I just pull out my iPhone and show them a video of our system that's on YouTube that Wired magazine made.' He said the CEO does exactly the same thing: 'We don't even bother trying to explain. Just show them this video.' That's really cool, and it's so incredibly easy to do.
 
-[03:34](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=214s) He says, 'I just pull out my iPhone and show them a video of our system that's on YouTube that Wired magazine made.' He said the CEO does exactly the same thing: 'We don't even bother trying to explain. Just show them this video.' That's really cool, and it's so incredibly easy to do.
-
-### Free courses and technical lectures
+## Free courses and technical lectures
 
 [03:51](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=231s) If you don't know about this, you're missing out: Boyd's lectures on convex optimization. He's a professor at Stanford in electrical engineering and a phenomenal lecturer. I was watching some of these while I was taking my first-year linear and nonlinear programming classes last year.
 
-[04:13](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=253s) They're really fantastic videos, and the whole class is available online for free. You may have heard that Stanford is starting, for free for now anyway, to teach classes where you can get a certificate online. This semester they've started doing one in artificial intelligence, one in machine learning, and one in databases, and thousands of people are getting involved. This is the exact same type of material they're making available. If you're an undergraduate professor, maybe you teach math or statistics and students are interested in operations research.
+They're really fantastic videos, and the whole class is available online for free. You may have heard that Stanford is starting, for free for now anyway, to teach classes where you can get a certificate online. This semester they've started doing one in artificial intelligence, one in machine learning, and one in databases, and thousands of people are getting involved. This is the exact same type of material they're making available. If you're an undergraduate professor, maybe you teach math or statistics and students are interested in operations research.
 
-[04:47](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=287s) I hear people are using these Stanford videos for an independent study where the professor could say, 'You go watch these videos and we'll work on problems together,' or something. Great resources are available. Somebody mentioned these to me: game theory lectures from Yale. Ben Polak from Yale, which I haven't watched but I suspect are excellent.
+I hear people are using these Stanford videos for an independent study where the professor could say, 'You go watch these videos and we'll work on problems together,' or something. Great resources are available. Somebody mentioned these to me: game theory lectures from Yale. Ben Polak from Yale, which I haven't watched but I suspect are excellent.
 
-[05:11](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=311s) Several people recommended them when they heard I was doing this. Again, the whole course is available online for free. A great resource for students. Not every program has a game theory class. If you want to learn some game theory, it's really good.
+Several people recommended them when they heard I was doing this. Again, the whole course is available online for free. A great resource for students. Not every program has a game theory class. If you want to learn some game theory, it's really good.
 
-[05:26](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=326s) A website that's come on my radar in the past year is VideoLectures.net. I think they actually record videos themselves. They're more selective; it's different than YouTube. They go to a lot of summer courses—two-week, ten-day summer courses—record the lectures, and make them all available online.
+A website that's come on my radar in the past year is VideoLectures.net. I think they actually record videos themselves. They're more selective; it's different than YouTube. They go to a lot of summer courses—two-week, ten-day summer courses—record the lectures, and make them all available online.
 
-[05:45](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=345s) Here are lectures on stochastic differential equations. They have the slides and the video together, and you can choose any point in the slides down here. It's a really slick interface. If you're interested in machine learning, or need to brush up on your machine learning, there are 2,000 videos on machine learning. A lot of these overlap with things in operations research.
+VideoLectures.net combines slides and video in an interface that lets you jump to a point in a lecture using its slides. It has lectures on stochastic differential equations and 2,000 videos on machine learning if you want to learn or brush up. Much of that overlaps with operations research.
 
-### Recording and sharing your own work
+## Recording and sharing your own work
 
-[06:12](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=372s) Top-quality stuff. They consider this to be reviewed in that they don't just post anything, but really quality lectures, all available for free from your computer, from anywhere in the world. Fantastic material. But it's not just that things are available for us. It's so easy to put things online now.
+[06:12](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=372s) They review what they publish rather than posting anything. It's quality material, available free from a computer anywhere in the world. But we're not limited to watching: it's easy to put our own work online.
 
-[06:34](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=394s) Probably many of you have a Flip camera. Here we're recording with not very expensive equipment. If your school has a seminar series, and the speakers are okay with the information becoming available online, for not a lot of money you could start making things available. Share those with your students, have an archive if people can't come, or just share with the world to have that information available. It's really easy. I even came across this thing.
+Many of you may have a Flip camera; recording doesn't require expensive equipment. If your school has a seminar series and speakers agree to make it available online, you could start publishing it for little money. Share it with students, archive it for people who can't attend, or make it available to the world.
 
-[07:03](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=423s) If you have an iPhone, it's a tripod mount for your iPhone. There's software available for your iPhone to record videos. You can get external microphones for iPhones to improve the recording quality. What would have been thousands, tens of thousands, or hundreds of thousands of dollars in production a few years ago, we have the resources available now to start making this video available. I want to encourage people to think about that and how you can do it.
+You can get a tripod mount for an iPhone, software to record video, and external microphones to improve the sound. Production that might have cost thousands, tens of thousands, or hundreds of thousands of dollars a few years ago is now within reach. Think about how you could use those resources.
 
-[07:33](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=453s) Bjarne mentioned that YouTube has recently changed its restrictions. People used to have to chop up video into ten- or fifteen-minute segments and put it online. I just did this: if you give them your cell phone number, just to verify that they can track you down if you put, I guess, copyrighted content on YouTube, you can upload things of indefinite length.
+Bjarne mentioned that YouTube has recently changed its restrictions. People used to have to chop up video into ten- or fifteen-minute segments and put it online. I just did this: if you give them your cell phone number, just to verify that they can track you down if you put, I guess, copyrighted content on YouTube, you can upload things of indefinite length.
 
-[07:59](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=479s) YouTube now, over the past few years, has capabilities for high-definition video, which you've seen. They take a lot of different file formats. It's really easy to get resources available if you've never done it. If you follow me on Twitter, I'm @tdhopper. You'll be seeing that, but follow me.
+YouTube now supports high-definition video and accepts many file formats. If you've never tried publishing video, it's easy to make those resources available.
 
-### Mathematica animations and screencasts
+## Mathematica animations and screencasts
 
-[08:18](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=498s) You'll hear about my continued romance with Mathematica. I'm a huge Mathematica user, and in the past few years they've really increased their visualization tools. This is something I made for a class this semester. We were talking about simulated annealing in the context of something else. This is doing simulated annealing on the traveling salesman problem, and this is the improvement of the algorithm over time. I made this video and recorded running this algorithm. In a couple minutes I had it up on YouTube to share with people.
+[08:18](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=498s) I'm a huge Mathematica user, and its visualization tools have improved greatly in recent years. For a class this semester, I made a video of simulated annealing applied to the traveling salesman problem, showing how the solution improves as the algorithm runs. Within minutes, I had it on YouTube for others to watch.
 
-[08:56](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=536s) Mathematica and other software that you can do animations in let you really easily export resources now. In Mathematica, the command is Export, and you can get it in some sort of file that you can upload straight to YouTube. Again, it's so easy to make these things available. I teach and TA calculus, and I've made some animations for calculus students to try to give them a visualization of some things that we talk about in class.
+Mathematica and other software that you can do animations in let you really easily export resources now. In Mathematica, the command is Export, and you can get it in some sort of file that you can upload straight to YouTube. Again, it's so easy to make these things available. I teach and TA calculus, and I've made some animations for calculus students to try to give them a visualization of some things that we talk about in class.
 
-[09:24](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=564s) Really easy, and a lot of fun to do also. There's something called screencasting. You've probably seen a screencast even if you haven't used it. Even without a video camera, you can record what's going on on the screen of a computer and be talking to the computer: a lecture or something, which I'm actually doing right now. If it turns out well, I'll put it on YouTube.
+Screencasting lets you record a computer screen and your voice without a video camera. You can use it to record a lecture, as I'm doing for this talk.
 
-[09:52](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=592s) It's recording my slides on my computer and recording my voice. It's called screencasting, and there are a number of applications available for that. I have this application, Screeny, for Mac. It's super easy and cheap in the App Store. The really well-known applications are Camtasia and Jing, which are both by TechSmith.
+Several applications can record slides and narration. I use Screeny for Mac, which is easy and inexpensive in the App Store. Camtasia and Jing, both from TechSmith, are well-known alternatives.
 
-[10:15](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=615s) If you're interested in knowing more about those, I talked with a guy from TechSmith, and he sent me some examples of academic-type screencasting that people have done. If you want to talk to me, I'd be happy to send you those links. I think Camtasia can get kind of steep in price, but for $20 or something you could get started making screencasts: record a presentation on your computer and hear your voice. Great with students, great with collaboration across distances.
+If you're interested in knowing more about those, I talked with a guy from TechSmith, and he sent me some examples of academic-type screencasting that people have done. If you want to talk to me, I'd be happy to send you those links. I think Camtasia can get kind of steep in price, but for $20 or something you could get started making screencasts: record a presentation on your computer and hear your voice. Great with students, great with collaboration across distances.
 
-[10:47](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=647s) A lot of really good resources are available. That's a wrap.
-
-### Resources
+## Resources
 
 - [Stephen Boyd: Convex Optimization I (Stanford lectures)](https://see.stanford.edu/Course/EE364A)
 - [Ben Polak: Game Theory (Open Yale Courses)](https://oyc.yale.edu/economics/econ-159)
