@@ -1,0 +1,4395 @@
+1
+00:00:02,660 --> 00:00:04,889
+We are ready. Can you just shut that door?
+
+2
+00:00:05,389 --> 00:00:08,990
+Okay. Um. Thank you.
+
+3
+00:00:12,480 --> 00:00:14,704
+All right, um, I'm Tim Hopper. I'm a data
+
+4
+00:00:15,204 --> 00:00:17,870
+scientist at Cylance. Uh, I assume most of
+
+5
+00:00:18,370 --> 00:00:20,510
+you have at least heard of Cylance. We are
+
+6
+00:00:21,010 --> 00:00:23,150
+a next-generation antivirus,
+
+7
+00:00:23,630 --> 00:00:26,790
+anti-malware product. Uh,
+
+8
+00:00:27,020 --> 00:00:29,830
+unfortunately, after I submitted to apply
+
+9
+00:00:30,120 --> 00:00:31,772
+to speak here, this is the first security
+
+10
+00:00:32,272 --> 00:00:33,421
+conference I'm speaking at, actually the
+
+11
+00:00:33,450 --> 00:00:34,860
+first security conference I've been at.
+
+12
+00:00:35,180 --> 00:00:38,998
+Thank you. Um, I applied
+
+13
+00:00:39,498 --> 00:00:40,163
+and then I was like, oh, they they
+
+14
+00:00:40,663 --> 00:00:41,420
+probably won't be interested, so I bought
+
+15
+00:00:41,920 --> 00:00:43,043
+tickets to the Mandolin Orange concert in
+
+16
+00:00:43,543 --> 00:00:44,885
+Raleigh tonight, so I'm gonna have to jet
+
+17
+00:00:45,385 --> 00:00:47,750
+pretty soon after I talk, but um,
+
+18
+00:00:48,780 --> 00:00:51,058
+if you want to get a hold of me, I'm happy
+
+19
+00:00:51,090 --> 00:00:52,967
+for you to. Um, I'll stay around for maybe
+
+20
+00:00:53,467 --> 00:00:55,854
+an hour or so, but Um, I'm gonna have to
+
+21
+00:00:56,354 --> 00:00:59,989
+go pretty quick. Um, so my background
+
+22
+00:01:00,489 --> 00:01:02,234
+is in math and operations research, which
+
+23
+00:01:02,734 --> 00:01:06,424
+is kind of applied math. Um, not in
+
+24
+00:01:06,924 --> 00:01:10,029
+cybersecurity so much. I did a um a minor
+
+25
+00:01:10,529 --> 00:01:12,238
+in computer science in college, but I'm
+
+26
+00:01:12,738 --> 00:01:15,454
+relatively new to cybersecurity in my uh
+
+27
+00:01:15,954 --> 00:01:19,252
+life, but I've been doing it for, um, I
+
+28
+00:01:19,320 --> 00:01:21,353
+guess a little over 3 years now in the
+
+29
+00:01:21,853 --> 00:01:22,573
+data science space. I came into
+
+30
+00:01:23,073 --> 00:01:24,852
+cybersecurity through data science and
+
+31
+00:01:25,352 --> 00:01:27,540
+machine learning type applications. Um,
+
+32
+00:01:27,690 --> 00:01:30,070
+I've worked at uh Cadium,
+
+33
+00:01:30,630 --> 00:01:33,756
+um, and Distil Networks,
+
+34
+00:01:34,256 --> 00:01:36,780
+um, after that, which is a uh malicious
+
+35
+00:01:36,790 --> 00:01:39,700
+web bot mitigation company, and then uh
+
+36
+00:01:40,200 --> 00:01:43,112
+I'm now at Sylance. Uh, love western North
+
+37
+00:01:43,612 --> 00:01:44,930
+Carolina, grew up visiting my grandparents
+
+38
+00:01:44,940 --> 00:01:47,085
+here and uh dream of moving here one day.
+
+39
+00:01:47,585 --> 00:01:49,417
+I'm in Raleigh, uh, I work remotely for
+
+40
+00:01:49,917 --> 00:01:51,060
+Sylance, and I have pictures of the
+
+41
+00:01:51,560 --> 00:01:54,540
+mountains if you'd like to see that. Um,
+
+42
+00:01:55,040 --> 00:01:57,480
+so as I start, um,
+
+43
+00:01:58,880 --> 00:02:01,560
+there there's a distinction that I think
+
+44
+00:02:02,060 --> 00:02:03,580
+is is mostly useless here, which is
+
+45
+00:02:03,960 --> 00:02:05,160
+machine learning versus artificial
+
+46
+00:02:05,660 --> 00:02:07,360
+intelligence. In the last couple years,
+
+47
+00:02:07,570 --> 00:02:09,403
+um, artificial intelligence has had a
+
+48
+00:02:09,903 --> 00:02:12,400
+resurgence as a term, uh, largely through
+
+49
+00:02:12,900 --> 00:02:14,900
+marketing departments. It there's really
+
+50
+00:02:15,400 --> 00:02:18,380
+no uh significant distinction to be made.
+
+51
+00:02:18,860 --> 00:02:20,495
+And talking about applying artificial
+
+52
+00:02:20,995 --> 00:02:22,120
+intelligence versus machine learning. So
+
+53
+00:02:22,220 --> 00:02:24,659
+my talk is Challenges in Applying Machine
+
+54
+00:02:25,159 --> 00:02:28,210
+Learning to Cybersecurity. Um, you could
+
+55
+00:02:28,710 --> 00:02:29,990
+replace that with artificial intelligence,
+
+56
+00:02:30,502 --> 00:02:32,160
+uh, and it would be exactly the same,
+
+57
+00:02:32,440 --> 00:02:33,732
+except if you use the term artificial
+
+58
+00:02:34,232 --> 00:02:34,983
+intelligence, people might give you more
+
+59
+00:02:35,483 --> 00:02:37,990
+money, so, um, it's less challenging.
+
+60
+00:02:38,940 --> 00:02:41,490
+But, you know, we see these articles,
+
+61
+00:02:41,930 --> 00:02:45,350
+um, coming around, Uh,
+
+62
+00:02:45,750 --> 00:02:47,094
+and you know, as I was looking for
+
+63
+00:02:47,594 --> 00:02:49,071
+articles on kind of the hype of AI or
+
+64
+00:02:49,571 --> 00:02:50,380
+machine learning and cybersecurity, there
+
+65
+00:02:50,880 --> 00:02:52,404
+are a lot of articles you see also that
+
+66
+00:02:52,904 --> 00:02:54,240
+are, uh, I think, more reasonable
+
+67
+00:02:54,740 --> 00:02:56,813
+approaches, but you know, these these hype
+
+68
+00:02:57,313 --> 00:02:59,512
+articles, um, executives love to post on
+
+69
+00:03:00,012 --> 00:03:02,251
+LinkedIn and say things like, um, the
+
+70
+00:03:02,751 --> 00:03:04,476
+scalability and automation capability of
+
+71
+00:03:04,976 --> 00:03:06,320
+machine learning can efficiently analyze
+
+72
+00:03:06,820 --> 00:03:08,140
+large pools of data, correlate
+
+73
+00:03:09,170 --> 00:03:11,530
+simultaneous events, and learn to separate
+
+74
+00:03:12,030 --> 00:03:13,930
+atypical from typical behaviors, thus
+
+75
+00:03:14,430 --> 00:03:15,891
+enabling it to detect potential threats
+
+76
+00:03:16,391 --> 00:03:20,210
+even at an advanced level. And um
+
+77
+00:03:21,520 --> 00:03:23,930
+you know the title there being AI is the
+
+78
+00:03:23,980 --> 00:03:26,827
+future of cybersecurity. Uh and certainly
+
+79
+00:03:27,327 --> 00:03:30,258
+there there are a lot of um great and and
+
+80
+00:03:30,758 --> 00:03:34,910
+valuable applications of uh of
+
+81
+00:03:35,110 --> 00:03:36,590
+machine learning to cybersecurity, but it
+
+82
+00:03:37,860 --> 00:03:40,232
+It's not uh simply just a a a magic
+
+83
+00:03:40,732 --> 00:03:41,848
+bullet. I mean, this is actually a great
+
+84
+00:03:42,348 --> 00:03:44,195
+follow-up to Dan's talk just now, and
+
+85
+00:03:44,695 --> 00:03:47,917
+thinking about um automating threat
+
+86
+00:03:48,417 --> 00:03:52,139
+intelligence, and uh someone could
+
+87
+00:03:52,639 --> 00:03:54,450
+come along and say, well, you don't even
+
+88
+00:03:54,950 --> 00:03:55,863
+need to do all this automation effort,
+
+89
+00:03:56,363 --> 00:03:57,450
+you just need to do machine learning, you
+
+90
+00:03:57,950 --> 00:03:59,450
+just need to do artificial intelligence to
+
+91
+00:03:59,470 --> 00:04:02,529
+your threat intelligence um work. You
+
+92
+00:04:03,029 --> 00:04:05,814
+don't have to do all this, um, automation
+
+93
+00:04:06,314 --> 00:04:07,567
+but manual automation. That's, that's too
+
+94
+00:04:08,067 --> 00:04:10,610
+much. And, and the reality is that's just,
+
+95
+00:04:10,890 --> 00:04:12,687
+uh, the manual effort, the human effort
+
+96
+00:04:13,187 --> 00:04:14,627
+isn't just going away overnight. And
+
+97
+00:04:15,127 --> 00:04:17,461
+applying machine learning effectively is
+
+98
+00:04:17,961 --> 00:04:20,340
+an extraordinarily challenging and thus
+
+99
+00:04:20,470 --> 00:04:22,760
+very expensive, uh, thing to do.
+
+100
+00:04:27,320 --> 00:04:30,467
+Um. To to try to give a a little
+
+101
+00:04:30,967 --> 00:04:32,204
+bit of technical context, I'm not gonna go
+
+102
+00:04:32,704 --> 00:04:34,573
+in deep into what is machine learning
+
+103
+00:04:35,073 --> 00:04:37,187
+here, but in in this talk I'm largely
+
+104
+00:04:37,687 --> 00:04:39,930
+gonna be focused on this concept called
+
+105
+00:04:40,430 --> 00:04:42,627
+supervised learning, which probably many
+
+106
+00:04:43,127 --> 00:04:45,389
+of you have heard that term. Um machine
+
+107
+00:04:45,889 --> 00:04:48,280
+learning can can roughly be divided into
+
+108
+00:04:48,320 --> 00:04:50,771
+supervised and unsupervised learning
+
+109
+00:04:51,271 --> 00:04:52,560
+methods. And I'm focusing here on
+
+110
+00:04:53,060 --> 00:04:54,460
+supervised learning methods because If
+
+111
+00:04:54,960 --> 00:04:56,011
+supervised learning methods are hard to
+
+112
+00:04:56,511 --> 00:04:57,873
+apply to cybersecurity, unsupervised
+
+113
+00:04:58,373 --> 00:05:01,320
+methods are even harder. Um, so, you know,
+
+114
+00:05:01,820 --> 00:05:03,878
+the things that I'm suggesting would apply
+
+115
+00:05:04,378 --> 00:05:07,340
+even for, um, unsupervised methods. But
+
+116
+00:05:08,210 --> 00:05:11,396
+roughly, supervised learning is methods
+
+117
+00:05:11,450 --> 00:05:13,820
+for algorithmically learning patterns from
+
+118
+00:05:14,320 --> 00:05:17,733
+data- terrible grammar here- and making
+
+119
+00:05:18,233 --> 00:05:19,933
+predictions on unlabeled data. So you're
+
+120
+00:05:20,433 --> 00:05:22,956
+trying to learn patterns from data where
+
+121
+00:05:23,456 --> 00:05:24,539
+you have labels of something you're trying
+
+122
+00:05:25,039 --> 00:05:28,098
+to predict, that you can then apply the
+
+123
+00:05:28,598 --> 00:05:29,764
+the patterns you've learned to make
+
+124
+00:05:29,800 --> 00:05:31,940
+predictions on data that doesn't have
+
+125
+00:05:32,730 --> 00:05:35,190
+labels. Um,
+
+126
+00:05:36,480 --> 00:05:39,871
+so you you could think, in my my previous
+
+127
+00:05:40,371 --> 00:05:42,510
+company, in malicious web bot detection,
+
+128
+00:05:42,940 --> 00:05:46,793
+um we have uh essentially enriched NGINX
+
+129
+00:05:47,293 --> 00:05:49,790
+logs coming in, Customers making HTTP
+
+130
+00:05:50,290 --> 00:05:53,601
+requests, we get to see this uh HTTP
+
+131
+00:05:54,101 --> 00:05:57,950
+request, um, and we want
+
+132
+00:05:58,450 --> 00:06:02,450
+to make some prediction. Is is the uh user
+
+133
+00:06:02,600 --> 00:06:05,134
+or system behind that request malicious or
+
+134
+00:06:05,634 --> 00:06:07,560
+not? So you might go add a bunch of
+
+135
+00:06:07,580 --> 00:06:11,285
+labels, manually label data, um, and learn
+
+136
+00:06:11,785 --> 00:06:12,950
+patterns that you can predict in the
+
+137
+00:06:13,010 --> 00:06:15,890
+future. Or in the anti-malware case,
+
+138
+00:06:16,269 --> 00:06:17,600
+you know, you can collect a bunch of
+
+139
+00:06:18,460 --> 00:06:21,256
+binary files, label them as malicious or
+
+140
+00:06:21,756 --> 00:06:24,349
+not, and then you teach your machine
+
+141
+00:06:24,849 --> 00:06:26,340
+learning model, which is just some sort of
+
+142
+00:06:26,850 --> 00:06:29,120
+mathematical formulation, to detect
+
+143
+00:06:29,130 --> 00:06:32,973
+patterns in those um in those files
+
+144
+00:06:33,473 --> 00:06:34,957
+that correlate to malicious or not, and
+
+145
+00:06:35,457 --> 00:06:36,045
+then you can make predictions in the
+
+146
+00:06:36,150 --> 00:06:38,862
+future. So I'm gonna use the term model
+
+147
+00:06:39,362 --> 00:06:42,868
+pretty uh liberally, it can mean a number
+
+148
+00:06:43,368 --> 00:06:45,260
+of things, but it's really just a function
+
+149
+00:06:45,600 --> 00:06:47,354
+that we can train on some data to make
+
+150
+00:06:47,450 --> 00:06:50,599
+predictions about something. Um and
+
+151
+00:06:51,099 --> 00:06:54,639
+training means um finding parameters for
+
+152
+00:06:55,139 --> 00:06:57,570
+that function to to make specific
+
+153
+00:06:57,830 --> 00:06:59,291
+predictions for your example. So you can
+
+154
+00:06:59,791 --> 00:07:01,043
+think of the the model in the general
+
+155
+00:07:01,543 --> 00:07:03,701
+class um that has all these free
+
+156
+00:07:04,201 --> 00:07:05,440
+parameters that you can fit, and then you
+
+157
+00:07:05,770 --> 00:07:08,150
+are automatically learning or
+
+158
+00:07:08,650 --> 00:07:10,370
+mathematically updating your parameters
+
+159
+00:07:10,440 --> 00:07:11,982
+based on your data to make predictions in
+
+160
+00:07:12,482 --> 00:07:15,340
+the future. So that's um maybe a 3-minute
+
+161
+00:07:16,430 --> 00:07:18,310
+introduction to machine learning, just to,
+
+162
+00:07:18,540 --> 00:07:20,112
+if you don't have context, to give you a
+
+163
+00:07:20,612 --> 00:07:21,910
+little more context for the terminology in
+
+164
+00:07:22,410 --> 00:07:25,570
+the rest of the talk. So there are, these
+
+165
+00:07:26,070 --> 00:07:27,524
+are some applications I could think of of
+
+166
+00:07:28,024 --> 00:07:29,541
+machine learning in the cybersecurity
+
+167
+00:07:29,590 --> 00:07:33,413
+space. Um bot detection. Uh which
+
+168
+00:07:33,913 --> 00:07:35,964
+I was describing Distil Network provides.
+
+169
+00:07:36,464 --> 00:07:40,170
+I mean, this is um a huge space of
+
+170
+00:07:40,640 --> 00:07:43,040
+of companies trying to stop malicious
+
+171
+00:07:43,540 --> 00:07:45,573
+actors from stealing their data or
+
+172
+00:07:46,073 --> 00:07:49,740
+DDoSing, um or doing account
+
+173
+00:07:49,830 --> 00:07:52,490
+fraud, all kinds of things. It's a big
+
+174
+00:07:52,570 --> 00:07:55,292
+space. Uh it's almost impossible to to
+
+175
+00:07:55,792 --> 00:07:58,701
+strictly do manually. Um if for no other
+
+176
+00:07:59,201 --> 00:08:00,060
+reason, it happens in real time. You have
+
+177
+00:08:00,130 --> 00:08:03,020
+to be able to respond to your HTTP request
+
+178
+00:08:03,060 --> 00:08:06,570
+instantly. Uh intrusion detection,
+
+179
+00:08:06,970 --> 00:08:10,600
+um biometric authentication,
+
+180
+00:08:10,940 --> 00:08:14,030
+obviously a a a huge uh area these days.
+
+181
+00:08:14,530 --> 00:08:18,930
+Malware detection, uh like Cylance and um
+
+182
+00:08:19,080 --> 00:08:20,850
+and many others are providing these days
+
+183
+00:08:21,800 --> 00:08:23,790
+using machine learning. Automated
+
+184
+00:08:24,290 --> 00:08:28,096
+penetration testing, And and of course,
+
+185
+00:08:28,140 --> 00:08:30,230
+one of the most famous examples and really
+
+186
+00:08:30,730 --> 00:08:32,073
+one of the most successful examples here
+
+187
+00:08:32,573 --> 00:08:34,375
+is uh spam detection. I mean, we all
+
+188
+00:08:34,875 --> 00:08:38,148
+remember our email 15 years ago where we
+
+189
+00:08:38,648 --> 00:08:39,950
+just got tons of spam into our inbox, and
+
+190
+00:08:40,450 --> 00:08:42,664
+now if you use a major email provider, I
+
+191
+00:08:42,680 --> 00:08:44,430
+mean, you you almost never see spam
+
+192
+00:08:44,850 --> 00:08:48,619
+anymore. Um those are are machine
+
+193
+00:08:49,119 --> 00:08:50,906
+learning models, or or probably more
+
+194
+00:08:51,406 --> 00:08:52,350
+realistically, a whole combination of
+
+195
+00:08:52,850 --> 00:08:54,520
+models and probably even some human rules
+
+196
+00:08:55,020 --> 00:08:58,995
+and things, um, but spam detection is an
+
+197
+00:08:59,495 --> 00:09:02,840
+incredibly effective, uh, uh,
+
+198
+00:09:03,920 --> 00:09:07,080
+system. And I
+
+199
+00:09:07,580 --> 00:09:08,149
+think there are probably some reasons
+
+200
+00:09:08,649 --> 00:09:10,473
+actually why- about the particular problem
+
+201
+00:09:10,973 --> 00:09:12,120
+that are- make it easier than others that
+
+202
+00:09:12,620 --> 00:09:13,210
+make it so successful.
+
+203
+00:09:15,950 --> 00:09:19,017
+So if you've done any, um, study at all,
+
+204
+00:09:19,517 --> 00:09:20,832
+even, you know, casually into machine
+
+205
+00:09:21,332 --> 00:09:22,988
+learning, you've probably come across one
+
+206
+00:09:23,488 --> 00:09:25,840
+of the most famous sort of toy datasets,
+
+207
+00:09:26,410 --> 00:09:28,520
+uh and that's the Fisher's Iris data. So
+
+208
+00:09:28,590 --> 00:09:32,219
+Fisher was a geneticist 100 years ago or
+
+209
+00:09:32,719 --> 00:09:36,156
+so, and he um took 150 measurements from 3
+
+210
+00:09:36,656 --> 00:09:39,164
+different types of uh irises. So he he
+
+211
+00:09:39,664 --> 00:09:43,364
+measures um 4
+
+212
+00:09:43,864 --> 00:09:46,593
+different parts of the iris, uh which are
+
+213
+00:09:47,093 --> 00:09:49,013
+were the numbers on the chart there. And
+
+214
+00:09:49,513 --> 00:09:52,063
+then uh there's also the the the name of
+
+215
+00:09:52,563 --> 00:09:53,902
+the varieties of irises which are pictured
+
+216
+00:09:54,402 --> 00:09:58,090
+on the right. So a classic example of
+
+217
+00:09:58,596 --> 00:10:02,330
+uh doing machine learning, um or even,
+
+218
+00:10:03,073 --> 00:10:05,112
+you know, if you if you took statistics
+
+219
+00:10:05,170 --> 00:10:08,559
+classes before machine learning became all
+
+220
+00:10:09,059 --> 00:10:11,060
+the rage, you could you can do this with
+
+221
+00:10:11,270 --> 00:10:14,721
+um quote statistical methods which
+
+222
+00:10:15,221 --> 00:10:17,750
+are are the distinctions there are pretty
+
+223
+00:10:17,780 --> 00:10:20,112
+blurry also. Um, but, but the question
+
+224
+00:10:20,612 --> 00:10:23,152
+becomes, can you train a mathematical
+
+225
+00:10:23,652 --> 00:10:25,569
+model to receive these measurements as an
+
+226
+00:10:26,069 --> 00:10:28,740
+input and output the type of iris as the
+
+227
+00:10:28,830 --> 00:10:33,020
+prediction? And the data on the left,
+
+228
+00:10:33,520 --> 00:10:35,259
+this is 4-dimensional data. So the, the
+
+229
+00:10:35,510 --> 00:10:37,642
+charts on the left are an attempt to, um,
+
+230
+00:10:38,142 --> 00:10:40,232
+visualize the 4 dimensions in a
+
+231
+00:10:40,350 --> 00:10:43,790
+2-dimensional sphere by the the uh just
+
+232
+00:10:43,810 --> 00:10:46,100
+looking at pairs of dimensions together.
+
+233
+00:10:47,040 --> 00:10:51,360
+And so you can see um the
+
+234
+00:10:51,430 --> 00:10:54,579
+the in each of the dimensions, the data is
+
+235
+00:10:55,079 --> 00:10:56,995
+somewhat separated. The the colors are
+
+236
+00:10:57,495 --> 00:10:59,762
+somewhat separated from one another. And
+
+237
+00:11:00,262 --> 00:11:03,173
+so you could, even just with a pencil, go
+
+238
+00:11:03,673 --> 00:11:04,978
+and draw a line that says, well, I think
+
+239
+00:11:05,000 --> 00:11:07,340
+this line roughly uh divides these this
+
+240
+00:11:07,440 --> 00:11:10,590
+data. Um, and then
+
+241
+00:11:10,800 --> 00:11:13,883
+machine learning is essentially teaching
+
+242
+00:11:14,383 --> 00:11:16,324
+a computer to draw some sort of optimal
+
+243
+00:11:16,824 --> 00:11:20,203
+line in the higher-dimensional space. So
+
+244
+00:11:20,703 --> 00:11:21,839
+this is a really common example. It's very
+
+245
+00:11:22,339 --> 00:11:24,687
+popular. People say, oh, um, here's, um,
+
+246
+00:11:25,187 --> 00:11:27,110
+here's how machine learning works. And you
+
+247
+00:11:27,610 --> 00:11:29,443
+can go, um, you know, pip install
+
+248
+00:11:29,943 --> 00:11:31,840
+scikit-learn with Python and you could
+
+249
+00:11:32,440 --> 00:11:34,260
+train a whole bunch of different types of
+
+250
+00:11:34,620 --> 00:11:36,574
+machine learning models on this, measure
+
+251
+00:11:37,074 --> 00:11:38,960
+accuracy and say, okay, great, here's a
+
+252
+00:11:39,460 --> 00:11:40,300
+machine learning model, I can make
+
+253
+00:11:40,370 --> 00:11:43,806
+predictions and do all these things. Um,
+
+254
+00:11:44,306 --> 00:11:46,457
+but the reality is, um, even though
+
+255
+00:11:46,957 --> 00:11:48,110
+conceptually there's a lot of overlap
+
+256
+00:11:48,610 --> 00:11:51,557
+between this problem and cybersecurity
+
+257
+00:11:52,057 --> 00:11:52,955
+problems where you are really just
+
+258
+00:11:52,980 --> 00:11:54,520
+thinking of, um,
+
+259
+00:11:56,070 --> 00:11:57,292
+whatever data you're dealing with,
+
+260
+00:11:57,792 --> 00:11:59,005
+whether it be your web logs or your binary
+
+261
+00:11:59,060 --> 00:12:00,070
+files or something, you're just thinking
+
+262
+00:12:00,330 --> 00:12:03,560
+thinking of a mathematical representation,
+
+263
+00:12:04,270 --> 00:12:06,545
+a vector space representation essentially.
+
+264
+00:12:07,045 --> 00:12:08,204
+You're transforming your data into numbers
+
+265
+00:12:08,704 --> 00:12:10,683
+like these and saying, can I learn
+
+266
+00:12:10,710 --> 00:12:13,875
+patterns in those numbers? Um, so there
+
+267
+00:12:14,375 --> 00:12:16,060
+is that similarity, and yet the the
+
+268
+00:12:16,560 --> 00:12:20,220
+realities of a quote toy problem like this
+
+269
+00:12:20,300 --> 00:12:23,422
+and um using machine learning effectively
+
+270
+00:12:23,922 --> 00:12:27,340
+in a real-world production environment are
+
+271
+00:12:27,830 --> 00:12:30,168
+are just worlds apart in terms of what it
+
+272
+00:12:30,668 --> 00:12:34,504
+actually looks like. And my my desire
+
+273
+00:12:35,004 --> 00:12:40,000
+here is not to um uh
+
+274
+00:12:40,500 --> 00:12:42,055
+be like a gatekeeper for machine learning
+
+275
+00:12:42,555 --> 00:12:43,948
+and try to scare people off or discourage
+
+276
+00:12:44,448 --> 00:12:45,827
+you from going out and just you know take
+
+277
+00:12:46,327 --> 00:12:49,208
+an introductory Coursera class and look at
+
+278
+00:12:49,290 --> 00:12:51,576
+problems like these. Uh really, if
+
+279
+00:12:52,076 --> 00:12:56,100
+anything, my um desire is to encourage
+
+280
+00:12:56,600 --> 00:12:59,820
+you to be a skeptic as you hear companies'
+
+281
+00:13:01,050 --> 00:13:02,672
+marketing spiels about their machine
+
+282
+00:13:03,172 --> 00:13:04,841
+learning and artificial intelligence, and
+
+283
+00:13:05,341 --> 00:13:07,303
+and hopefully ask questions better, and
+
+284
+00:13:07,803 --> 00:13:09,505
+also just be able to evaluate the claims
+
+285
+00:13:10,005 --> 00:13:12,679
+that they're making. And to know that
+
+286
+00:13:13,179 --> 00:13:14,320
+Silence has solved all these problems and
+
+287
+00:13:14,820 --> 00:13:15,210
+our product is perfect.
+
+288
+00:13:18,730 --> 00:13:20,900
+Uh, if anybody's listening.
+
+289
+00:13:22,460 --> 00:13:23,330
+Um,
+
+290
+00:13:26,360 --> 00:13:28,320
+several aspects of this problem that that
+
+291
+00:13:28,820 --> 00:13:31,939
+distinguish it from uh many real-world
+
+292
+00:13:32,439 --> 00:13:33,940
+problems and then more specifically from
+
+293
+00:13:34,600 --> 00:13:36,317
+cybersecurity problems. One is we're
+
+294
+00:13:36,817 --> 00:13:38,113
+dealing with a static dataset here. So if
+
+295
+00:13:38,613 --> 00:13:39,953
+you're if you're doing machine learning
+
+296
+00:13:40,453 --> 00:13:42,230
+models on this, you have 150 data points.
+
+297
+00:13:44,210 --> 00:13:45,833
+You could go collect more data if you
+
+298
+00:13:46,333 --> 00:13:49,416
+wanted, um but if you're simply operating
+
+299
+00:13:49,916 --> 00:13:53,033
+on the toy example, uh it's just easier to
+
+300
+00:13:53,533 --> 00:13:54,808
+deal with data that you know and that you
+
+301
+00:13:55,308 --> 00:13:58,237
+know isn't growing. Similarly, it's it's
+
+302
+00:13:58,240 --> 00:13:59,900
+very low-dimensional problems. So we have
+
+303
+00:14:00,770 --> 00:14:04,409
+our 4 dimensions of data, and uh it's
+
+304
+00:14:04,909 --> 00:14:06,500
+just easier for us as humans to
+
+305
+00:14:07,000 --> 00:14:09,360
+conceptualize. It's easier for models to
+
+306
+00:14:09,930 --> 00:14:13,439
+um, find patterns in. Um, it turns
+
+307
+00:14:13,939 --> 00:14:15,100
+out it's actually- there are a lot of
+
+308
+00:14:15,800 --> 00:14:19,847
+things about low-dimensional data that
+
+309
+00:14:19,880 --> 00:14:23,166
+the analogies don't, um, extend into
+
+310
+00:14:23,666 --> 00:14:25,418
+higher dimensions. And that's a whole
+
+311
+00:14:25,918 --> 00:14:28,686
+nother talk on itself. But, uh, we can- we
+
+312
+00:14:29,186 --> 00:14:31,725
+can conceive things about 2, 3, 4
+
+313
+00:14:32,225 --> 00:14:34,222
+dimensions that if we think about hundreds
+
+314
+00:14:34,722 --> 00:14:38,712
+of dimensions, um the the uh
+
+315
+00:14:39,212 --> 00:14:40,572
+the things we might assume don't don't
+
+316
+00:14:40,670 --> 00:14:45,120
+apply. Um the data is mostly separable,
+
+317
+00:14:45,620 --> 00:14:47,240
+and by separable we mean if you, you know,
+
+318
+00:14:47,740 --> 00:14:48,433
+as I mentioned before, if you look at
+
+319
+00:14:48,933 --> 00:14:49,644
+those graphs, you could draw a line
+
+320
+00:14:50,144 --> 00:14:51,565
+between the colors and do that pretty
+
+321
+00:14:51,600 --> 00:14:54,030
+effectively. Um one of the challenges of
+
+322
+00:14:54,099 --> 00:14:56,584
+doing machine learning on more complex
+
+323
+00:14:56,670 --> 00:14:58,794
+problems is defining your features, which
+
+324
+00:14:59,294 --> 00:15:00,639
+is your numerical representation of your
+
+325
+00:15:01,139 --> 00:15:02,880
+data, in a way that makes it separable.
+
+326
+00:15:04,230 --> 00:15:06,455
+The data is pretty interpretable. I mean,
+
+327
+00:15:06,500 --> 00:15:09,630
+Fisher is- these are measurements straight
+
+328
+00:15:09,680 --> 00:15:12,724
+from your flowers. Um, interpretable data
+
+329
+00:15:13,224 --> 00:15:15,418
+makes it easier to interpret how your
+
+330
+00:15:15,918 --> 00:15:16,920
+models are operating and understand how
+
+331
+00:15:17,420 --> 00:15:18,152
+they're operating and understand when
+
+332
+00:15:18,652 --> 00:15:21,321
+they're when they're failing. Uh, if you
+
+333
+00:15:21,821 --> 00:15:24,333
+wanted to get more labels to your data,
+
+334
+00:15:24,833 --> 00:15:26,800
+if you you only have 150 data points here,
+
+335
+00:15:27,260 --> 00:15:29,100
+say you needed 1,000 data points, you
+
+336
+00:15:29,600 --> 00:15:31,104
+could pretty easily, if you can find
+
+337
+00:15:31,604 --> 00:15:33,572
+enough irises, you could pretty easily go
+
+338
+00:15:34,072 --> 00:15:35,930
+out and collect more measurements. And and
+
+339
+00:15:36,430 --> 00:15:39,050
+similarly, you if you knew,
+
+340
+00:15:39,760 --> 00:15:41,309
+I actually don't know how Fisher's
+
+341
+00:15:41,809 --> 00:15:43,607
+measurements work, but if you understood
+
+342
+00:15:44,107 --> 00:15:45,100
+how they worked, you could train someone
+
+343
+00:15:45,120 --> 00:15:47,510
+else to go make those same measurements
+
+344
+00:15:47,680 --> 00:15:51,130
+pretty effortlessly. Um that turns out to
+
+345
+00:15:51,260 --> 00:15:52,904
+to certainly not be the case in
+
+346
+00:15:53,404 --> 00:15:56,960
+cybersecurity. Uh, and finally,
+
+347
+00:15:58,390 --> 00:16:00,880
+this problem is somewhat stationary,
+
+348
+00:16:01,370 --> 00:16:03,314
+which is a a a technical term in the
+
+349
+00:16:03,814 --> 00:16:07,186
+statistics world, but when we think about
+
+350
+00:16:07,686 --> 00:16:10,414
+stationary, um, I mean, it's more like how
+
+351
+00:16:10,914 --> 00:16:12,780
+we just use it colloquially. It's that the
+
+352
+00:16:12,830 --> 00:16:16,950
+the the the um the
+
+353
+00:16:16,980 --> 00:16:20,133
+the the data isn't changing. If we added
+
+354
+00:16:20,633 --> 00:16:22,040
+more flowers or we had to do this in real
+
+355
+00:16:22,060 --> 00:16:24,472
+time, so say we're a iris processing
+
+356
+00:16:24,972 --> 00:16:26,119
+factory and we had a machine that could
+
+357
+00:16:26,619 --> 00:16:28,023
+take these measurements and we wanted to
+
+358
+00:16:28,523 --> 00:16:30,424
+know what types of irises they were, it's
+
+359
+00:16:30,924 --> 00:16:32,790
+reasonable to expect that the measurements
+
+360
+00:16:33,340 --> 00:16:35,767
+are not gonna be coming from a different
+
+361
+00:16:36,267 --> 00:16:38,042
+distribution of data over time. I mean,
+
+362
+00:16:38,542 --> 00:16:41,770
+maybe the flowers regionally vary
+
+363
+00:16:42,030 --> 00:16:45,380
+or even seasonally vary, but but we would
+
+364
+00:16:46,140 --> 00:16:47,872
+hopefully expect that an iris now and an
+
+365
+00:16:48,372 --> 00:16:49,477
+iris a few years from now of the same
+
+366
+00:16:49,977 --> 00:16:52,127
+variety is gonna have measurements that
+
+367
+00:16:52,627 --> 00:16:54,570
+are from the same type of distribution.
+
+368
+00:16:56,800 --> 00:17:00,663
+Um, so all
+
+369
+00:17:01,163 --> 00:17:03,680
+that to say, cybersecurity is not a bed of
+
+370
+00:17:03,710 --> 00:17:07,640
+irises. Um, the, the, the iris
+
+371
+00:17:07,870 --> 00:17:11,467
+problem as a toy example is helpful
+
+372
+00:17:11,967 --> 00:17:14,487
+in understanding some, uh, aspects of what
+
+373
+00:17:14,987 --> 00:17:17,240
+machine learning is, and yet it, it really
+
+374
+00:17:17,740 --> 00:17:20,475
+covers up, um, That's not that's not fair,
+
+375
+00:17:20,975 --> 00:17:23,806
+really. It it just is not um as complex as
+
+376
+00:17:24,306 --> 00:17:26,411
+the reality of of machine learning and uh
+
+377
+00:17:26,911 --> 00:17:29,979
+real-world problems. I I think covers up
+
+378
+00:17:30,479 --> 00:17:32,997
+is unfair because it's not— um Fisher
+
+379
+00:17:33,497 --> 00:17:35,709
+wasn't making any claims that his data was
+
+380
+00:17:35,739 --> 00:17:38,999
+uh applicable for those trying to apply
+
+381
+00:17:39,499 --> 00:17:40,899
+machine learning to cybersecurity 100
+
+382
+00:17:40,909 --> 00:17:44,389
+years ago. Uh you
+
+383
+00:17:44,889 --> 00:17:47,038
+might have heard about deep learning. One
+
+384
+00:17:47,538 --> 00:17:50,330
+of the the popular things today, um you
+
+385
+00:17:50,830 --> 00:17:52,110
+might come along and say, well, yeah,
+
+386
+00:17:52,610 --> 00:17:55,230
+this was true before, you know, 2009, but
+
+387
+00:17:55,730 --> 00:17:57,630
+now we have convolutional neural networks,
+
+388
+00:17:58,350 --> 00:18:00,030
+or now we have recurrent neural networks,
+
+389
+00:18:00,530 --> 00:18:03,890
+so this is it's actually easy now. Um
+
+390
+00:18:04,780 --> 00:18:08,210
+that's just patently false. Deep learning
+
+391
+00:18:08,780 --> 00:18:12,400
+is really extraordinary at solving uh
+
+392
+00:18:13,040 --> 00:18:16,554
+some problems very well, um and yet
+
+393
+00:18:17,054 --> 00:18:18,964
+most of the caveats I'm gonna give here
+
+394
+00:18:19,464 --> 00:18:22,750
+still completely apply. Um so
+
+395
+00:18:23,190 --> 00:18:26,680
+don't let people uh trick you into that.
+
+396
+00:18:29,510 --> 00:18:31,306
+And for the most part, deep learning is
+
+397
+00:18:31,806 --> 00:18:32,928
+not categorically different from the
+
+398
+00:18:32,980 --> 00:18:35,480
+things that people were doing prior to it.
+
+399
+00:18:35,980 --> 00:18:39,539
+It has some um It does have
+
+400
+00:18:40,039 --> 00:18:41,361
+some advancements, but it's not- it's not
+
+401
+00:18:41,861 --> 00:18:45,973
+just completely different. So 9 challenges
+
+402
+00:18:46,473 --> 00:18:47,704
+to applying machine learning to
+
+403
+00:18:48,204 --> 00:18:50,930
+cybersecurity in the next uh 25 minutes.
+
+404
+00:18:53,640 --> 00:18:57,072
+Um, one is defining the
+
+405
+00:18:57,100 --> 00:18:59,992
+problem. So we- we could think about um
+
+406
+00:19:00,492 --> 00:19:02,380
+all kinds of definitions to cybersecurity.
+
+407
+00:19:02,870 --> 00:19:04,896
+Um, here's just an arbitrary one.
+
+408
+00:19:05,396 --> 00:19:06,630
+Cybersecurity entails the safeguarding of
+
+409
+00:19:06,650 --> 00:19:08,350
+computer networks and information they
+
+410
+00:19:08,750 --> 00:19:10,664
+contained from penetration and from
+
+411
+00:19:11,164 --> 00:19:13,340
+malicious damage or uh disruption.
+
+412
+00:19:14,380 --> 00:19:16,910
+In Dan's talk this morning, he was saying
+
+413
+00:19:17,410 --> 00:19:21,220
+one of the the challenges that you need to
+
+414
+00:19:21,580 --> 00:19:23,630
+uh accomplish for effective threat
+
+415
+00:19:24,130 --> 00:19:26,037
+intelligence is to really understand what
+
+416
+00:19:26,040 --> 00:19:27,450
+problem it is that you're trying to solve.
+
+417
+00:19:28,150 --> 00:19:32,919
+And um in my relatively
+
+418
+00:19:33,419 --> 00:19:35,141
+limited experience with with cybersecurity
+
+419
+00:19:35,641 --> 00:19:36,510
+coming into this world in the last few
+
+420
+00:19:37,010 --> 00:19:40,580
+years, you realize that it's easy to say
+
+421
+00:19:41,080 --> 00:19:43,383
+terms like malicious or damage or
+
+422
+00:19:43,883 --> 00:19:46,722
+disruption, and yet to concretely define
+
+423
+00:19:47,222 --> 00:19:48,290
+what that means in a way that you could
+
+424
+00:19:48,790 --> 00:19:50,300
+teach a computer to recognize those things
+
+425
+00:19:50,320 --> 00:19:52,730
+can be significantly more challenging.
+
+426
+00:19:53,130 --> 00:19:57,124
+Uh, it's not it's not necessarily um black
+
+427
+00:19:57,140 --> 00:20:00,032
+or white how you define those things. Uh,
+
+428
+00:20:00,532 --> 00:20:04,212
+Charles Kettering, who was um head of
+
+429
+00:20:04,712 --> 00:20:07,049
+research at General Motors in the in the
+
+430
+00:20:07,549 --> 00:20:10,694
+very early days and uh is famous for for a
+
+431
+00:20:11,194 --> 00:20:13,260
+number of things in that space, uh has a
+
+432
+00:20:13,270 --> 00:20:16,450
+quote, "A problem well a
+
+433
+00:20:16,950 --> 00:20:19,800
+problem well stated is half solved." Um
+
+434
+00:20:20,800 --> 00:20:24,322
+and that that could not
+
+435
+00:20:24,822 --> 00:20:28,579
+be more true in in applying machine
+
+436
+00:20:29,079 --> 00:20:31,177
+learning to your cybersecurity problems,
+
+437
+00:20:31,240 --> 00:20:32,989
+that just getting to where we know what
+
+438
+00:20:33,910 --> 00:20:35,939
+what problem it is we're trying to solve
+
+439
+00:20:36,439 --> 00:20:39,150
+is at least half of the work in actually
+
+440
+00:20:39,650 --> 00:20:42,730
+solving the problem. So in the malicious
+
+441
+00:20:43,230 --> 00:20:47,088
+web bot space, um, well,
+
+442
+00:20:47,090 --> 00:20:50,530
+there's there's two immediate questions
+
+443
+00:20:51,030 --> 00:20:52,723
+you can ask. You have traffic coming to
+
+444
+00:20:53,223 --> 00:20:54,620
+your website, and you want to block
+
+445
+00:20:54,900 --> 00:20:56,339
+malicious bots, the first question you
+
+446
+00:20:56,839 --> 00:20:59,430
+have to ask is, what is a bot? I mean, a
+
+447
+00:20:59,470 --> 00:21:02,644
+bot could- could- does
+
+448
+00:21:03,144 --> 00:21:04,210
+it strictly mean a computer operating
+
+449
+00:21:04,710 --> 00:21:08,224
+independent of a human operator? All kinds
+
+450
+00:21:08,724 --> 00:21:10,870
+of difficulties there, and if you define
+
+451
+00:21:11,370 --> 00:21:12,590
+it, can you detect it is another question.
+
+452
+00:21:12,920 --> 00:21:15,030
+And then secondly, what is malicious-
+
+453
+00:21:15,350 --> 00:21:18,030
+what's a bot with malicious intent versus
+
+454
+00:21:18,530 --> 00:21:21,880
+a bot without malicious intent? In many
+
+455
+00:21:22,380 --> 00:21:26,734
+ways that depends on uh who the um who
+
+456
+00:21:27,234 --> 00:21:28,549
+the end user is as to how you're gonna
+
+457
+00:21:29,049 --> 00:21:32,615
+define that. Um also
+
+458
+00:21:33,115 --> 00:21:34,960
+you you could think of a sense in— um
+
+459
+00:21:36,230 --> 00:21:38,400
+something might have both malicious
+
+460
+00:21:38,540 --> 00:21:41,620
+purpose or intent and and not. I mean, um
+
+461
+00:21:42,740 --> 00:21:44,935
+yeah, I mean, you can get into ethical
+
+462
+00:21:45,435 --> 00:21:46,554
+questions there. And there are just all
+
+463
+00:21:47,054 --> 00:21:47,800
+all kinds of questions that have to be
+
+464
+00:21:48,300 --> 00:21:49,246
+answered before you're deciding how to do
+
+465
+00:21:49,746 --> 00:21:53,133
+this. In the malware
+
+466
+00:21:53,633 --> 00:21:56,716
+space, you know, what is uh malicious
+
+467
+00:21:57,216 --> 00:22:00,770
+software? Um, a temptation for a
+
+468
+00:22:01,270 --> 00:22:03,960
+company on blocking malware is to prevent
+
+469
+00:22:05,110 --> 00:22:07,020
+any system from running Auto-IT because
+
+470
+00:22:07,400 --> 00:22:09,556
+you can do all these dangerous things with
+
+471
+00:22:09,570 --> 00:22:12,460
+Auto-IT, and yet many people use it uh as
+
+472
+00:22:12,960 --> 00:22:13,913
+an important part of their toolkit in
+
+473
+00:22:14,413 --> 00:22:17,470
+running their um their companies.
+
+474
+00:22:17,750 --> 00:22:21,318
+Um, you know, it's an example of software
+
+475
+00:22:21,818 --> 00:22:25,030
+that has both good and and bad uses. Um,
+
+476
+00:22:25,940 --> 00:22:28,625
+and and can I can I necessarily know, you
+
+477
+00:22:28,670 --> 00:22:30,130
+know, I I want to try to come up with a
+
+478
+00:22:30,630 --> 00:22:32,248
+definition of malicious software, just
+
+479
+00:22:32,748 --> 00:22:34,296
+because I define it, can I actually know
+
+480
+00:22:34,796 --> 00:22:36,380
+it when I see the software? How do how do
+
+481
+00:22:36,880 --> 00:22:40,498
+I know that I can know that? Um, and and
+
+482
+00:22:40,998 --> 00:22:43,134
+then similarly, does the definition of
+
+483
+00:22:43,634 --> 00:22:46,141
+malicious stay constant over time? I mean,
+
+484
+00:22:46,641 --> 00:22:48,635
+you could, I mean, a somewhat simple
+
+485
+00:22:49,135 --> 00:22:50,086
+example is you could think of a piece of
+
+486
+00:22:50,586 --> 00:22:54,070
+malware from 20 years
+
+487
+00:22:54,570 --> 00:22:56,370
+ago or something that that can no longer
+
+488
+00:22:56,870 --> 00:22:58,842
+run on a system, or maybe it uh was
+
+489
+00:22:59,342 --> 00:23:02,290
+malware that operated on a system um that
+
+490
+00:23:02,790 --> 00:23:04,762
+we know has been patched to where the
+
+491
+00:23:05,262 --> 00:23:07,590
+malware can no longer um execute the
+
+492
+00:23:07,600 --> 00:23:10,423
+malicious functions. If it can't be, if it
+
+493
+00:23:10,923 --> 00:23:12,498
+can't do any damage, Do we still consider
+
+494
+00:23:12,998 --> 00:23:14,228
+it malicious? And you could think, you
+
+495
+00:23:14,728 --> 00:23:16,434
+know, that can get more complex uh
+
+496
+00:23:16,934 --> 00:23:20,070
+examples of that. But all that to say is
+
+497
+00:23:20,080 --> 00:23:23,117
+um nailing down what you actually mean
+
+498
+00:23:23,617 --> 00:23:26,347
+by the problem uh is very challenging.
+
+499
+00:23:26,847 --> 00:23:30,297
+And um going to a data
+
+500
+00:23:30,797 --> 00:23:33,661
+science team, potentially speaking from
+
+501
+00:23:34,161 --> 00:23:35,483
+experience here, going to a data science
+
+502
+00:23:35,510 --> 00:23:38,010
+team who aren't domain expertise,
+
+503
+00:23:38,560 --> 00:23:41,080
+aren't domain experts in your particular
+
+504
+00:23:41,580 --> 00:23:42,840
+realm of cybersecurity and telling them,
+
+505
+00:23:43,340 --> 00:23:45,373
+oh, go block this malicious thing, go
+
+506
+00:23:45,873 --> 00:23:47,960
+prevent this malicious thing, and then
+
+507
+00:23:48,460 --> 00:23:49,196
+just kind of hemming and hawing when
+
+508
+00:23:49,696 --> 00:23:50,404
+they're asking you what you mean by
+
+509
+00:23:50,904 --> 00:23:53,120
+malicious, what you mean by damaging,
+
+510
+00:23:54,070 --> 00:23:55,498
+that just doesn't work. I mean, there's no
+
+511
+00:23:55,998 --> 00:23:57,782
+magic magic thing in data science that
+
+512
+00:23:58,282 --> 00:23:59,740
+knows what what malicious means.
+
+513
+00:24:03,120 --> 00:24:06,236
+Um. Similar to that,
+
+514
+00:24:06,736 --> 00:24:10,647
+uh, supervised learning is is effectively
+
+515
+00:24:11,147 --> 00:24:13,610
+um pattern matching. I I I presented this
+
+516
+00:24:13,820 --> 00:24:16,505
+talk to my colleagues this week and my one
+
+517
+00:24:17,005 --> 00:24:18,130
+colleague's complaint was that there were
+
+518
+00:24:18,630 --> 00:24:22,097
+no uh dog GIFs, so um this is
+
+519
+00:24:22,597 --> 00:24:24,380
+the best I could do that that was somewhat
+
+520
+00:24:25,040 --> 00:24:28,430
+uh relevant, but um anyway.
+
+521
+00:24:29,530 --> 00:24:35,040
+Uh, doing machine learning requires
+
+522
+00:24:35,540 --> 00:24:39,120
+a a sufficiently large uh uh amount
+
+523
+00:24:39,620 --> 00:24:41,710
+of accurately coded examples. So you have
+
+524
+00:24:41,760 --> 00:24:43,878
+to- you're training a computer to
+
+525
+00:24:44,378 --> 00:24:46,460
+recognize patterns. It has to have some
+
+526
+00:24:46,960 --> 00:24:49,070
+kind of ground truth to recognize those
+
+527
+00:24:49,790 --> 00:24:52,390
+patterns from. And in most cases, it needs
+
+528
+00:24:52,580 --> 00:24:54,567
+ground truth from both what we call
+
+529
+00:24:55,067 --> 00:24:57,203
+positive and negative examples. So if
+
+530
+00:24:57,280 --> 00:24:58,864
+you're talking about malicious versus not,
+
+531
+00:24:59,364 --> 00:25:00,824
+you need a good number of examples of
+
+532
+00:25:01,324 --> 00:25:02,444
+malicious things and a good number of
+
+533
+00:25:02,944 --> 00:25:06,180
+examples of benign things. And this is
+
+534
+00:25:06,570 --> 00:25:08,403
+one of the biggest challenges for anyone
+
+535
+00:25:08,903 --> 00:25:11,529
+applying machine learning. I saw a
+
+536
+00:25:12,029 --> 00:25:15,162
+relevant tweet last night, um, quote,
+
+537
+00:25:15,280 --> 00:25:17,370
+"From every CEO ever, I thought AI meant
+
+538
+00:25:17,870 --> 00:25:18,920
+we didn't have to label data anymore." And
+
+539
+00:25:19,420 --> 00:25:21,772
+that's just just not the case. Um, having
+
+540
+00:25:22,272 --> 00:25:24,910
+data good labeled data is still essential
+
+541
+00:25:25,040 --> 00:25:28,339
+for, um, for doing machine
+
+542
+00:25:28,839 --> 00:25:30,162
+learning. And this is one of the areas
+
+543
+00:25:30,662 --> 00:25:32,265
+that in the, in the space of image
+
+544
+00:25:32,765 --> 00:25:34,440
+recognition, deep learning has really made
+
+545
+00:25:35,000 --> 00:25:37,900
+changes because it has essentially,
+
+546
+00:25:39,260 --> 00:25:43,806
+uh, in a, um, reduced the need- it's
+
+547
+00:25:44,306 --> 00:25:46,382
+allowed the models to learn more things
+
+548
+00:25:46,882 --> 00:25:50,130
+from unlabeled data and then um learn
+
+549
+00:25:50,780 --> 00:25:52,640
+faster when you then have labeled data.
+
+550
+00:25:53,090 --> 00:25:55,850
+But um that's deceived people into
+
+551
+00:25:55,890 --> 00:25:57,220
+thinking that we just don't need labeled
+
+552
+00:25:57,280 --> 00:26:01,400
+data anymore. Um so in
+
+553
+00:26:01,720 --> 00:26:03,630
+in the case of Cylance or anyone doing
+
+554
+00:26:04,130 --> 00:26:06,130
+machine learning in the anti-malware
+
+555
+00:26:06,150 --> 00:26:10,490
+space, we have um teams
+
+556
+00:26:10,990 --> 00:26:14,550
+of human experts who are looking,
+
+557
+00:26:14,730 --> 00:26:16,600
+who are executing files in sandboxes, who
+
+558
+00:26:17,100 --> 00:26:18,890
+are looking at, you know, uh decompiling
+
+559
+00:26:18,910 --> 00:26:21,513
+files, doing all this research into
+
+560
+00:26:22,013 --> 00:26:23,160
+whether or not things are malicious.
+
+561
+00:26:23,510 --> 00:26:25,953
+We're collecting um examples of
+
+562
+00:26:26,453 --> 00:26:30,000
+non-malicious software um to
+
+563
+00:26:30,500 --> 00:26:33,130
+just store as examples um so that we can
+
+564
+00:26:33,630 --> 00:26:34,660
+learn, we need to be able to learn the
+
+565
+00:26:34,670 --> 00:26:37,410
+patterns both in in in malware and in uh
+
+566
+00:26:37,910 --> 00:26:40,523
+non-malicious software. This is a huge
+
+567
+00:26:41,023 --> 00:26:45,470
+challenge. Um is very expensive, um and,
+
+568
+00:26:45,740 --> 00:26:48,910
+and just is, is absolutely essential.
+
+569
+00:26:49,620 --> 00:26:51,390
+And this- going back to the Iris example,
+
+570
+00:26:51,890 --> 00:26:53,412
+you're talking about how in the Iris, you
+
+571
+00:26:53,912 --> 00:26:56,088
+could really train someone to, um, label
+
+572
+00:26:56,588 --> 00:26:58,480
+Iris data by taking the measurements. Um,
+
+573
+00:26:58,920 --> 00:27:01,996
+this is- it just requires more advanced
+
+574
+00:27:02,050 --> 00:27:05,117
+skill set to train somewhere to say- train
+
+575
+00:27:05,617 --> 00:27:09,555
+someone to, um, distinguish between uh
+
+576
+00:27:10,055 --> 00:27:12,473
+examples in the security space, and more
+
+577
+00:27:12,973 --> 00:27:15,214
+advanced skill set means um more
+
+578
+00:27:15,714 --> 00:27:20,233
+expensive. Uh this
+
+579
+00:27:20,733 --> 00:27:21,630
+is what is definitely one of the hardest
+
+580
+00:27:21,680 --> 00:27:23,400
+problems in this in all of my examples.
+
+581
+00:27:25,630 --> 00:27:27,100
+Um challenge 3, what's the cost of
+
+582
+00:27:27,600 --> 00:27:29,449
+predicting incorrectly? Um so machine
+
+583
+00:27:29,949 --> 00:27:31,153
+learning models are never gonna be
+
+584
+00:27:31,653 --> 00:27:34,203
+completely right all the time. Um if you
+
+585
+00:27:34,703 --> 00:27:38,190
+want to Um, if you want to never
+
+586
+00:27:39,610 --> 00:27:41,398
+incorrectly say that something is
+
+587
+00:27:41,898 --> 00:27:43,777
+malicious with your machine learning
+
+588
+00:27:44,277 --> 00:27:45,300
+model, you're just, it's never gonna be
+
+589
+00:27:45,800 --> 00:27:47,360
+able to say anything at all. If you if
+
+590
+00:27:47,370 --> 00:27:49,590
+you're making predictions,
+
+591
+00:27:51,150 --> 00:27:53,130
+it's gonna be it's gonna be wrong at
+
+592
+00:27:53,150 --> 00:27:56,947
+times. So, um, from the
+
+593
+00:27:57,447 --> 00:27:58,620
+business perspective, you need to be able
+
+594
+00:27:59,120 --> 00:28:00,588
+to quantify or at least attempt to
+
+595
+00:28:01,088 --> 00:28:04,700
+quantify What are the implications of a
+
+596
+00:28:05,200 --> 00:28:06,622
+machine learning being wrong, machine
+
+597
+00:28:07,122 --> 00:28:08,132
+learning model being wrong, particularly
+
+598
+00:28:08,632 --> 00:28:10,790
+if it's making automated decisions? Um,
+
+599
+00:28:11,290 --> 00:28:13,523
+so again, using examples from spaces I've
+
+600
+00:28:14,023 --> 00:28:18,250
+worked in, in the malicious web bot space,
+
+601
+00:28:18,750 --> 00:28:20,161
+you know, your machine learning model's
+
+602
+00:28:20,661 --> 00:28:22,490
+wrong, suddenly on Black Friday it starts
+
+603
+00:28:22,610 --> 00:28:25,100
+blocking people from accessing your
+
+604
+00:28:25,660 --> 00:28:29,670
+website who are trying to buy um items
+
+605
+00:28:30,170 --> 00:28:31,655
+that you have on sale, and you're
+
+606
+00:28:32,155 --> 00:28:33,370
+immediately losing revenue because you're
+
+607
+00:28:33,420 --> 00:28:35,140
+blocking people from your website.
+
+608
+00:28:35,690 --> 00:28:38,880
+Similarly, in the bot blocking space, if
+
+609
+00:28:38,900 --> 00:28:41,107
+you block humans incorrectly, they're
+
+610
+00:28:41,607 --> 00:28:42,410
+gonna get mad at you and they might not
+
+611
+00:28:42,510 --> 00:28:45,332
+come back again. Or you might fail to
+
+612
+00:28:45,832 --> 00:28:50,150
+block a— um you know, there's an advanced
+
+613
+00:28:50,900 --> 00:28:53,515
+um botnet, you fail to block it, it DDoSes
+
+614
+00:28:54,015 --> 00:28:56,930
+your site, um that can be very costly,
+
+615
+00:28:56,970 --> 00:29:01,920
+and and um I
+
+616
+00:29:02,420 --> 00:29:05,847
+think in that those cases, uh well,
+
+617
+00:29:06,347 --> 00:29:08,010
+the loss of revenue is easier to quantify.
+
+618
+00:29:08,640 --> 00:29:11,790
+Um sometimes I think the cost of being
+
+619
+00:29:12,000 --> 00:29:14,560
+attacked might be harder to quantify.
+
+620
+00:29:15,900 --> 00:29:18,984
+Um in the in the malware space, you know,
+
+621
+00:29:19,484 --> 00:29:20,970
+obviously if we fail to block malware,
+
+622
+00:29:22,010 --> 00:29:24,913
+You know, our our customers get ransomware
+
+623
+00:29:25,413 --> 00:29:27,005
+on their computers, they blame us for not
+
+624
+00:29:27,505 --> 00:29:30,430
+blocking it. Um very costly to them, very
+
+625
+00:29:30,930 --> 00:29:33,860
+bad for our reputation. We block things um
+
+626
+00:29:34,810 --> 00:29:38,500
+incorrectly, and this is actually um a
+
+627
+00:29:39,520 --> 00:29:41,518
+important nuance, is if we block something
+
+628
+00:29:42,018 --> 00:29:43,064
+incorrectly, we might annoy people a
+
+629
+00:29:43,564 --> 00:29:46,130
+little bit, but in the uh malware space,
+
+630
+00:29:46,630 --> 00:29:47,619
+you can then go in and like whitelist
+
+631
+00:29:48,119 --> 00:29:49,700
+something. It doesn't have as detrimental
+
+632
+00:29:50,280 --> 00:29:52,010
+effects as like maybe blocking someone
+
+633
+00:29:52,060 --> 00:29:54,190
+from buying something on Black Friday.
+
+634
+00:29:55,410 --> 00:29:57,530
+And the the the nuance there is that there
+
+635
+00:29:58,030 --> 00:30:00,687
+can be a huge imbalance uh for a malware
+
+636
+00:30:01,187 --> 00:30:02,650
+provider. There's a big imbalance between
+
+637
+00:30:02,950 --> 00:30:06,628
+blocking something um incorrectly that's
+
+638
+00:30:07,128 --> 00:30:08,718
+not malicious or failing to block
+
+639
+00:30:08,790 --> 00:30:10,173
+something malicious. So failing to block
+
+640
+00:30:10,673 --> 00:30:12,105
+something malicious could have these huge
+
+641
+00:30:12,605 --> 00:30:15,241
+detrimental costs. Um blocking something
+
+642
+00:30:15,741 --> 00:30:17,133
+that's not malicious is mostly just
+
+643
+00:30:17,633 --> 00:30:18,620
+annoying, unless you do it too much and it
+
+644
+00:30:19,120 --> 00:30:21,140
+really damages your reputation. Um, and
+
+645
+00:30:21,640 --> 00:30:23,426
+why that nuance is important is, uh, as
+
+646
+00:30:23,926 --> 00:30:25,101
+you're training machine learning models,
+
+647
+00:30:25,601 --> 00:30:26,460
+so as you're fitting your model to your
+
+648
+00:30:26,960 --> 00:30:29,880
+data, most machine learning models, um,
+
+649
+00:30:30,290 --> 00:30:32,929
+if you just use the default settings, are
+
+650
+00:30:33,429 --> 00:30:35,933
+assuming that those two costs are exactly
+
+651
+00:30:36,433 --> 00:30:38,349
+equal, that the the cost of a
+
+652
+00:30:38,849 --> 00:30:40,329
+misclassification, a false positive or
+
+653
+00:30:40,410 --> 00:30:43,300
+false negative, are the terms used. Are
+
+654
+00:30:43,800 --> 00:30:46,360
+equal in cost. But the reality is probably
+
+655
+00:30:46,860 --> 00:30:48,880
+in most spaces that's not true.
+
+656
+00:30:50,450 --> 00:30:53,996
+Um, and then beyond that, the challenge
+
+657
+00:30:54,496 --> 00:30:56,560
+is how do you actually uh quantify those
+
+658
+00:30:56,670 --> 00:30:59,176
+costs or measure them um to evaluate your
+
+659
+00:30:59,676 --> 00:31:01,720
+models and evaluate whether or not they
+
+660
+00:31:01,770 --> 00:31:04,320
+can be used in uh production.
+
+661
+00:31:07,900 --> 00:31:10,203
+I'll I'll try to refrain from saying at
+
+662
+00:31:10,210 --> 00:31:11,450
+each point that this is one of the hardest
+
+663
+00:31:11,530 --> 00:31:13,827
+problems because these are all these are
+
+664
+00:31:14,327 --> 00:31:15,470
+all real challenging problems.
+
+665
+00:31:17,710 --> 00:31:20,840
+Um number 4, model predictions decay over
+
+666
+00:31:20,880 --> 00:31:24,792
+time. Um this is uh the
+
+667
+00:31:25,292 --> 00:31:27,470
+the technical term is model drift, that a
+
+668
+00:31:27,970 --> 00:31:29,857
+model machine learning models being used
+
+669
+00:31:30,357 --> 00:31:34,110
+in uh largely human systems and and
+
+670
+00:31:34,610 --> 00:31:38,459
+maybe you know other things um tend
+
+671
+00:31:38,959 --> 00:31:40,840
+to get worse over time unless you're
+
+672
+00:31:40,880 --> 00:31:43,880
+continually updating them. So one of the
+
+673
+00:31:43,920 --> 00:31:47,320
+the advantages of Cylance as a product or
+
+674
+00:31:47,860 --> 00:31:50,340
+um potentially other machine learning
+
+675
+00:31:50,880 --> 00:31:54,714
+driven uh antivirus, anti-malware tools is
+
+676
+00:31:54,780 --> 00:31:57,473
+is we can actually predict, we can block
+
+677
+00:31:57,973 --> 00:32:00,369
+malware in the future from models that we
+
+678
+00:32:00,400 --> 00:32:02,763
+train now because we're we're not looking
+
+679
+00:32:03,263 --> 00:32:05,451
+just at um databases of hashes, we're
+
+680
+00:32:05,951 --> 00:32:07,110
+looking at patterns inside malware, so we
+
+681
+00:32:07,120 --> 00:32:09,750
+can know, we can stop things in the future
+
+682
+00:32:10,110 --> 00:32:11,440
+without having seen them before. That's
+
+683
+00:32:11,510 --> 00:32:14,710
+one of our huge um selling points. And
+
+684
+00:32:15,210 --> 00:32:16,950
+yet, if we just stopped now and said,
+
+685
+00:32:17,450 --> 00:32:18,496
+well, we can do we can predict things in
+
+686
+00:32:18,996 --> 00:32:21,447
+the future, uh we can block malware that
+
+687
+00:32:21,947 --> 00:32:23,607
+has not even been written yet, just stop
+
+688
+00:32:24,107 --> 00:32:26,768
+now and rest on our laurels and drink a
+
+689
+00:32:27,268 --> 00:32:29,965
+lot of beer, um our our models are just
+
+690
+00:32:30,465 --> 00:32:32,001
+gonna get worse and worse. So there could
+
+691
+00:32:32,501 --> 00:32:33,380
+be all kinds of examples for that you
+
+692
+00:32:33,880 --> 00:32:35,422
+could think of, or reasons for that that
+
+693
+00:32:35,922 --> 00:32:38,250
+you could think of, one being, um,
+
+694
+00:32:39,451 --> 00:32:40,790
+you know, the malware authors are gonna
+
+695
+00:32:41,290 --> 00:32:44,090
+learn how to work around our tools, or
+
+696
+00:32:44,640 --> 00:32:47,614
+simply that the the the systems are
+
+697
+00:32:48,114 --> 00:32:48,814
+changing, the operating systems are
+
+698
+00:32:48,820 --> 00:32:50,588
+changing and updating, so maybe we're
+
+699
+00:32:51,088 --> 00:32:52,131
+looking at patterns that just aren't
+
+700
+00:32:52,631 --> 00:32:54,410
+applicable in the future. Um.
+
+701
+00:32:56,200 --> 00:32:57,750
+Yeah, so there could be other reasons
+
+702
+00:32:58,250 --> 00:33:00,710
+there as well, but if we just stop and use
+
+703
+00:33:01,210 --> 00:33:02,818
+these trained models, they're they're
+
+704
+00:33:03,318 --> 00:33:04,693
+gonna get worse and worse. So once you
+
+705
+00:33:05,193 --> 00:33:06,250
+start doing this, you have to stay on top
+
+706
+00:33:06,288 --> 00:33:10,202
+of it. Um, and this is not just in in the
+
+707
+00:33:10,702 --> 00:33:13,694
+uh cybersecurity space, but in any type of
+
+708
+00:33:13,750 --> 00:33:15,880
+machine learning uh models.
+
+709
+00:33:17,200 --> 00:33:20,090
+Um, dynamically updated models are rarely
+
+710
+00:33:20,590 --> 00:33:21,937
+used. If if someone tells you that their
+
+711
+00:33:22,437 --> 00:33:25,120
+machine learning model is uh learning all
+
+712
+00:33:25,620 --> 00:33:27,120
+the time as as new data comes in, they're
+
+713
+00:33:27,330 --> 00:33:29,670
+probably actually lying to you. Um,
+
+714
+00:33:30,650 --> 00:33:32,259
+that's what every marketing team wants to
+
+715
+00:33:32,759 --> 00:33:35,136
+say, and there are cases in which you can
+
+716
+00:33:35,636 --> 00:33:39,220
+do that, um, but the the challenges
+
+717
+00:33:39,230 --> 00:33:43,740
+of doing that are
+
+718
+00:33:45,290 --> 00:33:48,121
+typically insurmountable for for a number
+
+719
+00:33:48,621 --> 00:33:50,840
+of reasons. Um, sometimes just the
+
+720
+00:33:51,340 --> 00:33:52,490
+structure of the machine learning models
+
+721
+00:33:52,900 --> 00:33:54,697
+aren't conducive to what's called online
+
+722
+00:33:55,197 --> 00:33:55,991
+learning, which is that they're they're
+
+723
+00:33:56,491 --> 00:33:58,600
+learning from data as it comes in. Uh,
+
+724
+00:33:59,100 --> 00:34:00,858
+there's way too much risk in the models
+
+725
+00:34:00,880 --> 00:34:03,130
+being gamed. If you're doing that, you
+
+726
+00:34:03,150 --> 00:34:06,000
+could, um, you know, you you have a model
+
+727
+00:34:06,500 --> 00:34:09,484
+that's recognizing malware and and someone
+
+728
+00:34:09,984 --> 00:34:11,648
+does something to just throw tons of
+
+729
+00:34:12,148 --> 00:34:14,770
+examples at it that are forcing it to go
+
+730
+00:34:15,110 --> 00:34:17,030
+off course. Um,
+
+731
+00:34:18,880 --> 00:34:20,881
+not there, yeah, and just a number of
+
+732
+00:34:21,381 --> 00:34:22,238
+other reasons, but this is a really,
+
+733
+00:34:22,738 --> 00:34:23,827
+really, really hard thing to do. Everyone
+
+734
+00:34:24,327 --> 00:34:24,994
+wants you to think that they're doing
+
+735
+00:34:25,494 --> 00:34:28,810
+this, um, but uh it's it's
+
+736
+00:34:28,850 --> 00:34:31,290
+virtually impossible in many applications.
+
+737
+00:34:33,190 --> 00:34:35,510
+The exception being sometimes you can make
+
+738
+00:34:35,520 --> 00:34:38,770
+like some local adjustments, um,
+
+739
+00:34:39,870 --> 00:34:43,603
+something like uh you think of uh Face
+
+740
+00:34:44,103 --> 00:34:45,490
+ID on an iPhone or something. They have a
+
+741
+00:34:45,990 --> 00:34:47,470
+machine learning model that's making these
+
+742
+00:34:47,970 --> 00:34:52,130
+local adjustments to adapt to your face.
+
+743
+00:34:52,470 --> 00:34:54,921
+That is that is actually a a real-time
+
+744
+00:34:54,980 --> 00:34:59,077
+example, but it's— um there's
+
+745
+00:34:59,120 --> 00:35:03,678
+still like underlying— uh it's
+
+746
+00:35:04,178 --> 00:35:05,529
+it's making changes to small parts of the
+
+747
+00:35:06,029 --> 00:35:06,890
+model where there are underlying things
+
+748
+00:35:06,900 --> 00:35:08,790
+that are having to be static and then
+
+749
+00:35:09,290 --> 00:35:11,750
+updated in a in a more controlled
+
+750
+00:35:12,250 --> 00:35:14,690
+environment. Um,
+
+751
+00:35:21,110 --> 00:35:23,330
+adversarial actors have an incentive to
+
+752
+00:35:23,830 --> 00:35:26,004
+bypass your models. So this, um, someone
+
+753
+00:35:26,504 --> 00:35:29,016
+made this video, uh, when I was working in
+
+754
+00:35:29,516 --> 00:35:33,420
+the, um, bot mitigation space,
+
+755
+00:35:33,790 --> 00:35:35,509
+and, right, so it's this robot arm
+
+756
+00:35:36,009 --> 00:35:39,150
+clicking the "I am not a robot." box. Um,
+
+757
+00:35:41,440 --> 00:35:43,760
+and I mean, it's just, you know,
+
+758
+00:35:45,670 --> 00:35:47,560
+it's silly, but the,
+
+759
+00:35:49,100 --> 00:35:51,715
+there's so much reality behind this as to
+
+760
+00:35:52,215 --> 00:35:54,451
+what what is uh going on. And and that,
+
+761
+00:35:54,951 --> 00:35:56,745
+you know, so the the computer has cookies
+
+762
+00:35:57,245 --> 00:35:58,336
+that Google thinks is good, and so
+
+763
+00:35:58,390 --> 00:36:00,314
+there's, you know, it's not it's not quite
+
+764
+00:36:00,814 --> 00:36:04,544
+as simple as this. Um, but the Uh,
+
+765
+00:36:05,044 --> 00:36:08,948
+the reality is that if you are um trying
+
+766
+00:36:09,448 --> 00:36:10,654
+to stop someone from doing something that
+
+767
+00:36:11,154 --> 00:36:13,057
+they have an incentive to do, they're
+
+768
+00:36:13,557 --> 00:36:14,910
+gonna try to find ways around your model.
+
+769
+00:36:16,380 --> 00:36:18,640
+Um, and this is something that we spend a
+
+770
+00:36:19,140 --> 00:36:20,490
+lot of time on in the in the malware space
+
+771
+00:36:20,840 --> 00:36:25,009
+is making our models so that you can't
+
+772
+00:36:25,509 --> 00:36:28,280
+just uh, you know, add a bunch of junk
+
+773
+00:36:28,320 --> 00:36:30,579
+code You have some malware and then you
+
+774
+00:36:31,079 --> 00:36:32,130
+just add a bunch of junk code that doesn't
+
+775
+00:36:32,245 --> 00:36:34,090
+do anything or maybe doesn't even execute,
+
+776
+00:36:34,400 --> 00:36:37,157
+and all of a sudden your your PE file
+
+777
+00:36:37,657 --> 00:36:39,860
+looks different, and so then it the the
+
+778
+00:36:40,360 --> 00:36:42,979
+model fails to to classify it as
+
+779
+00:36:43,479 --> 00:36:45,119
+malicious, or or things like that. We we
+
+780
+00:36:45,619 --> 00:36:47,440
+spend a lot of time hardening our models
+
+781
+00:36:47,480 --> 00:36:52,781
+to prevent this. But um
+
+782
+00:36:53,281 --> 00:36:56,670
+malicious actors have a incentive
+
+783
+00:36:56,730 --> 00:36:58,014
+for whatever reason, financial or
+
+784
+00:36:58,514 --> 00:37:00,890
+otherwise, to get around your security
+
+785
+00:37:01,390 --> 00:37:03,955
+products, they're gonna they're gonna uh
+
+786
+00:37:04,455 --> 00:37:05,650
+continue to try to find ways around it.
+
+787
+00:37:06,560 --> 00:37:08,871
+And there's a subtler thing here, uh which
+
+788
+00:37:09,371 --> 00:37:11,750
+is that um repeated access to model
+
+789
+00:37:12,250 --> 00:37:14,409
+predictions allows adaptive behavior. Um
+
+790
+00:37:14,420 --> 00:37:17,607
+so if you have um your
+
+791
+00:37:18,107 --> 00:37:19,690
+machine learning model accessible in some
+
+792
+00:37:19,700 --> 00:37:22,200
+sort of oracle form, which unfortunately
+
+793
+00:37:22,353 --> 00:37:25,830
+an antivirus or anti-malware tool is, um
+
+794
+00:37:27,040 --> 00:37:28,460
+either in simplistic ways or actually
+
+795
+00:37:28,960 --> 00:37:29,798
+there are more kind of advanced
+
+796
+00:37:30,298 --> 00:37:33,820
+mathematical ways people can, um uh
+
+797
+00:37:35,220 --> 00:37:39,180
+um yeah,
+
+798
+00:37:39,240 --> 00:37:40,651
+that's a that's a great way of putting it.
+
+799
+00:37:41,151 --> 00:37:42,030
+They can model your model and they can
+
+800
+00:37:42,530 --> 00:37:45,297
+intelligently decide how they throw data
+
+801
+00:37:45,797 --> 00:37:47,840
+at your model to see what it predicts. To
+
+802
+00:37:48,340 --> 00:37:50,210
+then try to find out ways to to work
+
+803
+00:37:50,250 --> 00:37:53,202
+around it. Um this is basically
+
+804
+00:37:53,702 --> 00:37:56,953
+unavoidable in the any malware malware
+
+805
+00:37:57,453 --> 00:38:00,218
+space, but in other spaces, um you know
+
+806
+00:38:00,718 --> 00:38:01,905
+you might be able to limit access that
+
+807
+00:38:01,960 --> 00:38:05,640
+someone has to your model, um but you're
+
+808
+00:38:06,140 --> 00:38:09,333
+you're in in some sense giving away data
+
+809
+00:38:09,833 --> 00:38:11,410
+as you make your predictions visible.
+
+810
+00:38:14,840 --> 00:38:17,970
+Um, challenge 6, feedback loops.
+
+811
+00:38:18,580 --> 00:38:20,570
+Um, blocking malicious actors changes the
+
+812
+00:38:21,070 --> 00:38:23,124
+nature of your data. So the the bot
+
+813
+00:38:23,624 --> 00:38:25,326
+mitigation problem is a really good
+
+814
+00:38:25,826 --> 00:38:27,146
+example of this. So you have a bunch of
+
+815
+00:38:27,646 --> 00:38:29,305
+web log data that you manually somehow
+
+816
+00:38:29,805 --> 00:38:31,810
+magically classify as malicious or not,
+
+817
+00:38:32,310 --> 00:38:33,741
+and then you want to train a model to
+
+818
+00:38:34,241 --> 00:38:37,738
+recognize um future
+
+819
+00:38:38,238 --> 00:38:40,807
+logs as malicious actors or not. So then
+
+820
+00:38:41,307 --> 00:38:42,214
+you put your model into production, start
+
+821
+00:38:42,714 --> 00:38:43,567
+running it, and then you start blocking
+
+822
+00:38:44,067 --> 00:38:46,906
+all this malicious traffic, which is
+
+823
+00:38:47,406 --> 00:38:51,010
+changing your log data so you have um
+
+824
+00:38:51,250 --> 00:38:54,300
+less malicious traffic because you're— um
+
+825
+00:38:55,210 --> 00:38:57,716
+and a reason for that is, you know, in in
+
+826
+00:38:58,216 --> 00:38:59,662
+web log data, a malicious actor doesn't
+
+827
+00:39:00,162 --> 00:39:02,075
+just have one log line. They have hundreds
+
+828
+00:39:02,575 --> 00:39:03,720
+or thousands or millions of log lines.
+
+829
+00:39:03,780 --> 00:39:05,460
+And if you're able to effectively stop
+
+830
+00:39:05,960 --> 00:39:06,820
+them, they might just have one or two.
+
+831
+00:39:07,320 --> 00:39:08,749
+You see them a couple times. You block
+
+832
+00:39:08,780 --> 00:39:10,160
+them out of your network or from making
+
+833
+00:39:10,190 --> 00:39:12,900
+your- their HTTP requests and they're gone
+
+834
+00:39:12,950 --> 00:39:14,901
+from your data. Then your model drifts as
+
+835
+00:39:15,401 --> 00:39:16,938
+we talked about, your model decays over
+
+836
+00:39:16,960 --> 00:39:18,891
+time in quality, and so you need to go
+
+837
+00:39:19,391 --> 00:39:21,075
+retrain your model and you don't want to
+
+838
+00:39:21,575 --> 00:39:22,632
+retrain it on old data, you want to train
+
+839
+00:39:23,132 --> 00:39:24,921
+it on new data, but your new data is
+
+840
+00:39:25,000 --> 00:39:26,764
+biased against the malicious actors
+
+841
+00:39:26,800 --> 00:39:28,200
+because you're removing them from your
+
+842
+00:39:28,210 --> 00:39:31,883
+data. So you're then training a model
+
+843
+00:39:32,383 --> 00:39:36,280
+on um data that's biased from the
+
+844
+00:39:36,780 --> 00:39:38,493
+naturally occurring data that you would
+
+845
+00:39:38,993 --> 00:39:39,960
+have apart from your mitigation
+
+846
+00:39:40,460 --> 00:39:43,880
+strategies. Um, so this creates a feedback
+
+847
+00:39:44,380 --> 00:39:46,230
+loop that if you don't take into account,
+
+848
+00:39:46,690 --> 00:39:50,135
+um, you retrain your model and suddenly
+
+849
+00:39:50,635 --> 00:39:51,800
+you get worse predictions and you, you,
+
+850
+00:39:52,840 --> 00:39:56,050
+you, um, have to explain why.
+
+851
+00:39:57,730 --> 00:39:59,720
+There's a, a really amazing paper from
+
+852
+00:40:00,330 --> 00:40:01,709
+Google researchers called Machine
+
+853
+00:40:02,209 --> 00:40:03,690
+Learning: The High-Interest Credit Card of
+
+854
+00:40:03,750 --> 00:40:06,722
+technical debt. Uh, great title. And it's
+
+855
+00:40:07,222 --> 00:40:08,537
+just a great paper. If you're interested
+
+856
+00:40:09,037 --> 00:40:12,619
+in uh a production machine learning
+
+857
+00:40:13,119 --> 00:40:14,534
+system, or if you're doing it already and
+
+858
+00:40:15,034 --> 00:40:15,790
+you haven't read this paper, you really
+
+859
+00:40:16,290 --> 00:40:17,710
+should go read it. It's very approachable.
+
+860
+00:40:18,180 --> 00:40:21,951
+Um, it's not not highly technical. But
+
+861
+00:40:22,451 --> 00:40:23,720
+they talk about this feedback loop problem
+
+862
+00:40:24,380 --> 00:40:25,510
+and then just a number of the other
+
+863
+00:40:26,010 --> 00:40:28,422
+challenges of running a production machine
+
+864
+00:40:28,922 --> 00:40:31,362
+learning system. Uh, that that may scare
+
+865
+00:40:31,862 --> 00:40:33,820
+you off from uh from really doing that.
+
+866
+00:40:39,780 --> 00:40:42,250
+Challenge 7, data access. Um,
+
+867
+00:40:43,740 --> 00:40:45,317
+I'm gonna speed up a little bit so I so I
+
+868
+00:40:45,817 --> 00:40:48,103
+have some time for questions. Uh, by the
+
+869
+00:40:48,603 --> 00:40:49,562
+nature of security problems, we're dealing
+
+870
+00:40:50,062 --> 00:40:51,284
+with data that's restricted. Are you, as
+
+871
+00:40:51,784 --> 00:40:53,086
+the researcher, gonna be able to get
+
+872
+00:40:53,586 --> 00:40:55,242
+access to your data to learn patterns from
+
+873
+00:40:55,742 --> 00:40:56,983
+it? So that you can make predictions of
+
+874
+00:40:57,483 --> 00:41:00,510
+the future from the future. Similarly,
+
+875
+00:41:01,010 --> 00:41:04,070
+can you get access both to malicious and
+
+876
+00:41:04,570 --> 00:41:06,700
+benign class data? Some- in some examples,
+
+877
+00:41:07,100 --> 00:41:08,560
+you know, someone's happy to give you
+
+878
+00:41:09,060 --> 00:41:11,002
+their examples of malicious data, um, but
+
+879
+00:41:11,502 --> 00:41:12,950
+they can't share you- share with you any
+
+880
+00:41:13,450 --> 00:41:14,130
+benign data because it's like their
+
+881
+00:41:14,160 --> 00:41:15,900
+private business files or or whatever.
+
+882
+00:41:16,520 --> 00:41:18,970
+Um, somewhat,
+
+883
+00:41:19,170 --> 00:41:19,600
+uh,
+
+884
+00:41:22,000 --> 00:41:25,760
+Unexcitingly, GDPR is is uh
+
+885
+00:41:26,260 --> 00:41:29,441
+changing this also in that um you know if
+
+886
+00:41:29,941 --> 00:41:31,983
+if you have customers in Europe, they they
+
+887
+00:41:32,483 --> 00:41:35,295
+might be legally prohibited from allowing
+
+888
+00:41:35,795 --> 00:41:37,554
+you to take their data into the US to
+
+889
+00:41:38,054 --> 00:41:39,268
+train a machine learning model on it and
+
+890
+00:41:39,768 --> 00:41:40,900
+then send the machine learning model back
+
+891
+00:41:40,924 --> 00:41:43,867
+to Europe. Um we're hiring malware
+
+892
+00:41:44,367 --> 00:41:48,350
+analysts in Ireland um specifically
+
+893
+00:41:48,980 --> 00:41:51,497
+for to look at data that we're not uh able
+
+894
+00:41:51,997 --> 00:41:54,940
+to to bring to the US. It's just the
+
+895
+00:41:55,440 --> 00:41:58,358
+reality of the way it is, but it it it's
+
+896
+00:41:58,380 --> 00:42:00,560
+actually changing how people are gonna do
+
+897
+00:42:00,590 --> 00:42:02,731
+business. Um are you gonna be able to get
+
+898
+00:42:02,780 --> 00:42:03,770
+access to the data that you need?
+
+899
+00:42:10,070 --> 00:42:12,540
+Um challenge 8, model interpretability.
+
+900
+00:42:13,140 --> 00:42:16,932
+Um, many classes of machine
+
+901
+00:42:17,432 --> 00:42:18,588
+learning models are inherently difficult
+
+902
+00:42:19,088 --> 00:42:21,031
+to explain, and and by that we mean the
+
+903
+00:42:21,531 --> 00:42:23,007
+predictions that they make. If someone
+
+904
+00:42:23,507 --> 00:42:24,394
+comes and says to you, well, why did it
+
+905
+00:42:24,894 --> 00:42:25,717
+make that prediction on this piece of
+
+906
+00:42:25,740 --> 00:42:29,668
+data? Um, the even defining
+
+907
+00:42:30,168 --> 00:42:32,116
+the the what explainability means is a
+
+908
+00:42:32,130 --> 00:42:34,340
+challenging thing on its own. Um, but
+
+909
+00:42:34,850 --> 00:42:37,260
+assuming you have some definition, um,
+
+910
+00:42:38,280 --> 00:42:39,910
+Some machine learning models do such
+
+911
+00:42:40,410 --> 00:42:42,870
+convoluted things with your data that it's
+
+912
+00:42:42,890 --> 00:42:45,670
+very difficult to give any explanation
+
+913
+00:42:46,170 --> 00:42:48,423
+other than just like a literal showing
+
+914
+00:42:48,923 --> 00:42:49,971
+what it did, which is like, oh, well, we
+
+915
+00:42:50,471 --> 00:42:53,290
+just modified it or multiplied these
+
+916
+00:42:53,790 --> 00:42:57,210
+things by these decimals and did
+
+917
+00:42:57,710 --> 00:42:59,572
+these mathematical operations and then we
+
+918
+00:43:00,072 --> 00:43:01,430
+got a result, which is meaningless to
+
+919
+00:43:01,930 --> 00:43:03,076
+anyone who really is trying to understand
+
+920
+00:43:03,576 --> 00:43:08,143
+why that happened. Um, but if you provide
+
+921
+00:43:08,643 --> 00:43:10,077
+some sort of security product that your
+
+922
+00:43:10,577 --> 00:43:12,595
+CEO dogfoods, something's gonna happen
+
+923
+00:43:13,095 --> 00:43:17,220
+where your CEO sees something
+
+924
+00:43:17,720 --> 00:43:18,810
+get blocked or something not get blocked
+
+925
+00:43:18,860 --> 00:43:20,633
+or or or something along those lines that
+
+926
+00:43:21,133 --> 00:43:22,670
+he doesn't expect or she doesn't expect,
+
+927
+00:43:22,710 --> 00:43:23,948
+and they're gonna come to your data
+
+928
+00:43:24,448 --> 00:43:26,113
+science team on Monday morning and tell me
+
+929
+00:43:26,613 --> 00:43:29,620
+why did this thing happen, and you get to
+
+930
+00:43:30,120 --> 00:43:32,778
+be uh Mary Poppins the uh the neural
+
+931
+00:43:33,278 --> 00:43:35,167
+network and and just walk away and say, I
+
+932
+00:43:35,667 --> 00:43:38,290
+can't explain this. Um but analyst teams,
+
+933
+00:43:38,380 --> 00:43:40,260
+you know, your customer success teams,
+
+934
+00:43:40,660 --> 00:43:42,763
+your customers, potentially regulators in
+
+935
+00:43:43,263 --> 00:43:44,753
+some spaces, are gonna want to know
+
+936
+00:43:45,253 --> 00:43:50,180
+answers to these questions, um and if
+
+937
+00:43:50,190 --> 00:43:51,807
+you haven't put forethought into this,
+
+938
+00:43:51,880 --> 00:43:53,377
+it's gonna be very hard for you to provide
+
+939
+00:43:53,390 --> 00:43:59,040
+those answers. Um Yeah,
+
+940
+00:43:59,540 --> 00:44:00,516
+this is a- this is a huge question in
+
+941
+00:44:01,016 --> 00:44:03,136
+machine learning in general, um, that
+
+942
+00:44:03,150 --> 00:44:05,610
+people are wrestling with, but, um,
+
+943
+00:44:06,590 --> 00:44:08,450
+it comes up a lot in my work.
+
+944
+00:44:10,450 --> 00:44:13,296
+Yeah. There's more- more to be said there,
+
+945
+00:44:13,796 --> 00:44:15,040
+but I'll save that for another talk too.
+
+946
+00:44:16,580 --> 00:44:18,783
+Finally, this is my- my worst, uh, title
+
+947
+00:44:19,283 --> 00:44:20,937
+challenge, non-pareto model transitions.
+
+948
+00:44:21,437 --> 00:44:22,294
+And this is probably also one of the
+
+949
+00:44:22,794 --> 00:44:24,090
+harder things to conceptually understand,
+
+950
+00:44:24,270 --> 00:44:25,529
+if you haven't worked with machine
+
+951
+00:44:26,029 --> 00:44:29,631
+learning, um but um machine learning
+
+952
+00:44:30,131 --> 00:44:33,471
+models, as you update them, which we call
+
+953
+00:44:33,971 --> 00:44:38,045
+retraining, they can introduce regressions
+
+954
+00:44:38,545 --> 00:44:39,590
+in the classifications. And and this is
+
+955
+00:44:40,090 --> 00:44:41,370
+regressions not in the statistical sense,
+
+956
+00:44:41,380 --> 00:44:42,800
+but more in like the software testing
+
+957
+00:44:43,300 --> 00:44:46,680
+sense where your your model that once made
+
+958
+00:44:46,770 --> 00:44:49,260
+a correct prediction, if you update it,
+
+959
+00:44:49,340 --> 00:44:51,669
+in some examples, might suddenly start
+
+960
+00:44:52,169 --> 00:44:54,740
+making incorrect predictions. And even
+
+961
+00:44:55,240 --> 00:44:57,183
+worse, for some types of machine learning
+
+962
+00:44:57,683 --> 00:45:00,028
+models, because um most machine learning
+
+963
+00:45:00,528 --> 00:45:02,047
+these days is like a probabilistic type
+
+964
+00:45:02,070 --> 00:45:04,300
+methods, they're depending on on these
+
+965
+00:45:04,360 --> 00:45:07,224
+statistical algorithms for finding the the
+
+966
+00:45:07,724 --> 00:45:09,498
+parameters for training them. Um you could
+
+967
+00:45:09,998 --> 00:45:13,680
+have a machine learning model that you
+
+968
+00:45:14,180 --> 00:45:15,499
+train the exact same model on the exact
+
+969
+00:45:15,999 --> 00:45:18,717
+same data, And you, in some cases, even if
+
+970
+00:45:19,217 --> 00:45:20,450
+it's a very good model, in some cases you
+
+971
+00:45:20,950 --> 00:45:22,320
+could be getting different predictions
+
+972
+00:45:22,360 --> 00:45:24,169
+just because of the, the nature of the
+
+973
+00:45:24,220 --> 00:45:24,880
+probabilities.
+
+974
+00:45:27,240 --> 00:45:30,614
+Um, so this can introduce
+
+975
+00:45:31,114 --> 00:45:32,968
+security holes. We deal with this in, in
+
+976
+00:45:33,468 --> 00:45:34,782
+the malware space. You want to retrain
+
+977
+00:45:35,282 --> 00:45:36,860
+your model and you, um,
+
+978
+00:45:38,620 --> 00:45:40,697
+you've always, you know, your, your
+
+979
+00:45:41,197 --> 00:45:43,490
+model's always blocked some, known malware
+
+980
+00:45:43,990 --> 00:45:45,280
+thing and then you train your model and
+
+981
+00:45:45,320 --> 00:45:48,050
+for whatever reason, kind of going back to
+
+982
+00:45:48,550 --> 00:45:49,601
+explainability, it might be hard to
+
+983
+00:45:50,101 --> 00:45:52,760
+explain, it suddenly stops blocking the
+
+984
+00:45:53,260 --> 00:45:54,390
+model because it's- we're dealing with
+
+985
+00:45:54,434 --> 00:45:58,140
+probabilities. Uh, or it suddenly stops
+
+986
+00:45:58,640 --> 00:46:02,042
+blocking the malware. Or maybe, you know,
+
+987
+00:46:02,542 --> 00:46:04,652
+you release your new model and you're
+
+988
+00:46:05,152 --> 00:46:06,282
+blocking malware and all of a sudden your
+
+989
+00:46:06,782 --> 00:46:08,481
+new model is blocking Microsoft Word on
+
+990
+00:46:08,981 --> 00:46:12,270
+all your customers' computers. This isn't-
+
+991
+00:46:13,920 --> 00:46:16,700
+this is not like it's universally worse.
+
+992
+00:46:17,200 --> 00:46:18,650
+It's not like it's just getting everything
+
+993
+00:46:19,150 --> 00:46:22,130
+wrong. The reason for choosing non-pareto
+
+994
+00:46:22,770 --> 00:46:25,970
+as the term is it's it's it's just that
+
+995
+00:46:26,360 --> 00:46:29,253
+it's probably not gonna be better in every
+
+996
+00:46:29,753 --> 00:46:31,430
+possible instance. It's it's gonna be
+
+997
+00:46:31,930 --> 00:46:33,843
+better in a lot of instances, but in some
+
+998
+00:46:34,343 --> 00:46:34,941
+instances you're gonna have these
+
+999
+00:46:35,441 --> 00:46:37,149
+regressions where your model suddenly
+
+1000
+00:46:37,649 --> 00:46:39,580
+starts being incorrect. Um,
+
+1001
+00:46:44,030 --> 00:46:46,440
+there are ways that you can then deal with
+
+1002
+00:46:46,940 --> 00:46:49,860
+this, but however that is, the reality is
+
+1003
+00:46:50,360 --> 00:46:51,309
+that you just have to deal with it. You
+
+1004
+00:46:51,380 --> 00:46:53,870
+can't you can't just let this happen in in
+
+1005
+00:46:54,540 --> 00:46:56,280
+in many applications. Probably there's
+
+1006
+00:46:56,300 --> 00:46:57,500
+some when you can get away with that.
+
+1007
+00:47:02,280 --> 00:47:05,497
+So, um, in conclusion,
+
+1008
+00:47:05,997 --> 00:47:09,719
+9 ways that um machine
+
+1009
+00:47:10,219 --> 00:47:11,485
+learning is challenging to apply to
+
+1010
+00:47:11,985 --> 00:47:14,309
+cybersecurity problem. Uh 1, just defining
+
+1011
+00:47:14,809 --> 00:47:16,650
+the problem. 2, getting labels on your
+
+1012
+00:47:17,150 --> 00:47:19,032
+data, having your data being labeled as
+
+1013
+00:47:19,532 --> 00:47:21,873
+malicious or not, or or whatever your uh
+
+1014
+00:47:22,373 --> 00:47:25,530
+taxonomy is. 3, what's the cost of being
+
+1015
+00:47:26,030 --> 00:47:28,416
+wrong? Can you even quantify it? Uh, and
+
+1016
+00:47:28,916 --> 00:47:30,200
+if you can quantify it, how expensive is
+
+1017
+00:47:30,700 --> 00:47:32,529
+it gonna be to quantify? Then can you fit
+
+1018
+00:47:33,029 --> 00:47:34,596
+it into your your models once you've done
+
+1019
+00:47:35,096 --> 00:47:38,912
+that? 4, models decay over time. Uh, in in
+
+1020
+00:47:39,412 --> 00:47:42,046
+the real world, you have to deal with
+
+1021
+00:47:42,880 --> 00:47:45,704
+models getting worse as they as as the
+
+1022
+00:47:46,204 --> 00:47:49,059
+world around them changes. 5, adversarial
+
+1023
+00:47:49,559 --> 00:47:51,472
+actors have an incentive to work around
+
+1024
+00:47:51,972 --> 00:47:54,670
+your um models.
+
+1025
+00:47:56,970 --> 00:47:59,645
+Uh, 6, biased feedback loops are gonna
+
+1026
+00:48:00,145 --> 00:48:03,436
+change your uh retraining, your updating
+
+1027
+00:48:03,936 --> 00:48:06,299
+of your models unless you control uh for
+
+1028
+00:48:06,799 --> 00:48:07,975
+the feedback that you're getting, uh
+
+1029
+00:48:08,475 --> 00:48:11,461
+recognizing that as you act on your your
+
+1030
+00:48:11,480 --> 00:48:13,164
+data, you're changing the the nature of
+
+1031
+00:48:13,664 --> 00:48:16,570
+the data. 7, can you even get access to
+
+1032
+00:48:17,070 --> 00:48:19,253
+the data that you need? Um. Can you get it
+
+1033
+00:48:19,753 --> 00:48:21,695
+out of Europe? Will your customers allow
+
+1034
+00:48:22,195 --> 00:48:22,869
+you to have it? Do you have to work on
+
+1035
+00:48:23,369 --> 00:48:26,415
+their system? Can you put it in AWS? All
+
+1036
+00:48:26,915 --> 00:48:28,976
+these questions. 8, model
+
+1037
+00:48:29,476 --> 00:48:31,012
+interpretability. Once you get a machine
+
+1038
+00:48:31,512 --> 00:48:32,133
+learning model and it starts making
+
+1039
+00:48:32,633 --> 00:48:34,569
+predictions, are you gonna be able to tell
+
+1040
+00:48:34,650 --> 00:48:35,910
+why those predictions were made and what
+
+1041
+00:48:35,950 --> 00:48:38,030
+they mean? And 9, model instability.
+
+1042
+00:48:39,400 --> 00:48:42,980
+Um, your models as they transition might
+
+1043
+00:48:43,560 --> 00:48:47,310
+uh suddenly make bad predictions that
+
+1044
+00:48:47,930 --> 00:48:49,520
+that are gonna cause you trouble.
+
+1045
+00:48:51,680 --> 00:48:53,287
+Uh I'm happy to take questions. I don't
+
+1046
+00:48:53,787 --> 00:48:57,053
+know on the time. Uh we got maybe 1 or 2
+
+1047
+00:48:57,070 --> 00:48:59,476
+minutes. All right. Yeah. Probably take 1
+
+1048
+00:49:04,470 --> 00:49:06,998
+In terms of the decay and instability, do
+
+1049
+00:49:07,498 --> 00:49:08,340
+you think there's any potential using
+
+1050
+00:49:08,443 --> 00:49:10,961
+machine learning for like harvesting to
+
+1051
+00:49:11,461 --> 00:49:13,595
+find cool stuff and then shuttling what it
+
+1052
+00:49:14,095 --> 00:49:16,051
+learned over into, say, a new product or a
+
+1053
+00:49:16,551 --> 00:49:17,945
+classic expert system or something like
+
+1054
+00:49:18,084 --> 00:49:21,550
+that, where the good things you
+
+1055
+00:49:21,620 --> 00:49:23,677
+learn can persist and won't degrade into
+
+1056
+00:49:24,177 --> 00:49:26,500
+the model? Yeah, so the question is, can
+
+1057
+00:49:27,000 --> 00:49:29,616
+you, like, use machine learning to to
+
+1058
+00:49:30,116 --> 00:49:31,712
+detect interesting things and then maybe
+
+1059
+00:49:32,212 --> 00:49:33,720
+somewhat manually put those into an expert
+
+1060
+00:49:33,760 --> 00:49:35,820
+system or something like that? Yeah, so
+
+1061
+00:49:36,320 --> 00:49:37,918
+there's a lot of possibility for that
+
+1062
+00:49:38,418 --> 00:49:41,659
+depending on the application. Um, uh,
+
+1063
+00:49:41,730 --> 00:49:43,260
+you could certainly do that like a manual
+
+1064
+00:49:43,760 --> 00:49:44,657
+review. You train your machine learning
+
+1065
+00:49:45,157 --> 00:49:46,532
+model and then it's detecting things that
+
+1066
+00:49:47,032 --> 00:49:49,890
+you're you're manually evaluating. Um,
+
+1067
+00:49:50,510 --> 00:49:52,500
+that completely is application dependent.
+
+1068
+00:49:52,980 --> 00:49:55,217
+Um, but there's there's certainly a lot of
+
+1069
+00:49:55,717 --> 00:49:58,247
+opportunity for, in many problem spaces
+
+1070
+00:49:58,290 --> 00:50:00,764
+for, um, kind of the human-machine
+
+1071
+00:50:01,264 --> 00:50:06,010
+learning model interaction to Uh,
+
+1072
+00:50:06,500 --> 00:50:08,076
+yeah, I mean, you know, it's basically
+
+1073
+00:50:08,576 --> 00:50:10,422
+like Google, right? Google is a machine
+
+1074
+00:50:10,922 --> 00:50:13,150
+learning product that's just, it's just um
+
+1075
+00:50:14,150 --> 00:50:15,883
+ordering your search, it's doing the the
+
+1076
+00:50:16,383 --> 00:50:17,120
+search and then ordering the search
+
+1077
+00:50:17,130 --> 00:50:18,990
+results, right? So it's putting the things
+
+1078
+00:50:19,490 --> 00:50:19,930
+at the top that you think might be
+
+1079
+00:50:19,960 --> 00:50:21,680
+interesting. There are a lot of analogies
+
+1080
+00:50:21,780 --> 00:50:24,030
+to using analysts and and products,
+
+1081
+00:50:24,440 --> 00:50:25,490
+machine learning products together.
+
+1082
+00:50:29,179 --> 00:50:30,840
+All right. We're gonna wrap it up there.
+
+1083
+00:50:31,200 --> 00:50:32,863
+Um, I'll be around for a little while. If
+
+1084
+00:50:33,363 --> 00:50:34,075
+people have more questions, I'm happy to
+
+1085
+00:50:34,120 --> 00:50:35,520
+talk. Thank you.
+
+1086
+00:50:38,670 --> 00:50:42,200
+Again, a coin and
+
+1087
+00:50:42,700 --> 00:50:45,920
+a local product here, beer. I'm excited.
+
+1088
+00:50:45,930 --> 00:50:47,467
+If you still haven't gotten your T-shirt
+
+1089
+00:50:47,967 --> 00:50:49,150
+and you have the survey, go get your
+
+1090
+00:50:49,190 --> 00:50:51,450
+T-shirt. And then after that, we're gonna
+
+1091
+00:50:51,490 --> 00:50:53,440
+start giving out T-shirts for the people
+
+1092
+00:50:53,490 --> 00:50:56,252
+that did not do the survey. We're also
+
+1093
+00:50:56,752 --> 00:50:58,003
+gonna be doing today, we're gonna be doing
+
+1094
+00:50:58,503 --> 00:50:59,930
+a silent auction, and in a bit we're gonna
+
+1095
+00:51:00,430 --> 00:51:02,281
+start collecting for that. The top prize
+
+1096
+00:51:02,781 --> 00:51:05,024
+on the silent auction today is from Chris
+
+1097
+00:51:05,524 --> 00:51:08,380
+Nickerson, uh, Lars Consulting is going to
+
+1098
+00:51:08,880 --> 00:51:12,390
+donate a free pen test to anyone
+
+1099
+00:51:12,540 --> 00:51:14,470
+that has passed the PCI audit.

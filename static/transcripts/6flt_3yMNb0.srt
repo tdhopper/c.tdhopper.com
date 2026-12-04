@@ -1,0 +1,1975 @@
+1
+00:00:00,580 --> 00:00:02,350
+All right, good morning. I'm Tim Hopper.
+
+2
+00:00:02,850 --> 00:00:04,189
+I'm a staff software engineer at Varo
+
+3
+00:00:04,689 --> 00:00:06,683
+Bank. Uh, I, I'm speaking to you from my
+
+4
+00:00:07,183 --> 00:00:08,063
+home office in Raleigh, North Carolina.
+
+5
+00:00:08,563 --> 00:00:09,798
+I've worked remotely out of Raleigh for,
+
+6
+00:00:10,298 --> 00:00:13,550
+um, the last almost 10 years now. Um,
+
+7
+00:00:13,940 --> 00:00:16,450
+I hope this talk doesn't disappoint anyone
+
+8
+00:00:16,950 --> 00:00:17,937
+to find out that it's actually not about
+
+9
+00:00:18,437 --> 00:00:19,323
+linear algebra and it's not about Python
+
+10
+00:00:19,823 --> 00:00:22,662
+dependencies. In particular, if you're too
+
+11
+00:00:23,162 --> 00:00:23,707
+disappointed, you can head over to
+
+12
+00:00:24,207 --> 00:00:25,354
+normconf.com and watch some of the
+
+13
+00:00:25,854 --> 00:00:27,050
+lightning talks for the next half hour.
+
+14
+00:00:27,470 --> 00:00:29,625
+Um, but if you're only a little bit
+
+15
+00:00:30,125 --> 00:00:30,950
+disappointed and you want to talk about
+
+16
+00:00:30,990 --> 00:00:33,154
+those things, I'd be happy to talk to you
+
+17
+00:00:33,654 --> 00:00:34,400
+about them after the talk because they're
+
+18
+00:00:34,900 --> 00:00:35,970
+they're two uh favorite topics of mine.
+
+19
+00:00:36,900 --> 00:00:39,497
+Um, what this talk is, is something I've
+
+20
+00:00:39,997 --> 00:00:41,720
+kind of had in the back of my mind for for
+
+21
+00:00:42,220 --> 00:00:44,480
+years, is a reflection on the evolution of
+
+22
+00:00:44,980 --> 00:00:47,160
+my own interest in my career and how the
+
+23
+00:00:47,660 --> 00:00:50,280
+two relate and don't relate. Um, in some
+
+24
+00:00:50,780 --> 00:00:52,427
+ways it's a a working out of how I
+
+25
+00:00:52,927 --> 00:00:54,312
+followed my passion, and my passion being
+
+26
+00:00:54,812 --> 00:00:56,750
+really a love for math. Uh, and it led me
+
+27
+00:00:56,790 --> 00:00:59,930
+to data science and machine learning and
+
+28
+00:01:00,290 --> 00:01:03,133
+uh kind of sent me out out the other side
+
+29
+00:01:03,633 --> 00:01:06,720
+of the door, um uh doing work outside of
+
+30
+00:01:07,220 --> 00:01:08,650
+my passions. Um, I think it's it's
+
+31
+00:01:08,660 --> 00:01:10,560
+possibly an overly introspective discourse
+
+32
+00:01:11,300 --> 00:01:13,213
+on how I got into data science out of my
+
+33
+00:01:13,713 --> 00:01:16,193
+love for math. And uh now 10 years into
+
+34
+00:01:16,693 --> 00:01:18,615
+it, I do basically no math in in my my
+
+35
+00:01:19,115 --> 00:01:21,507
+job. Uh and I think there are others like
+
+36
+00:01:22,007 --> 00:01:24,680
+me. I've talked to others like me. Um, so
+
+37
+00:01:25,180 --> 00:01:27,112
+this is a talk for you, and uh hopefully
+
+38
+00:01:27,612 --> 00:01:30,245
+others who don't totally get it uh will
+
+39
+00:01:30,745 --> 00:01:34,974
+benefit from it as well. Um, so this
+
+40
+00:01:35,474 --> 00:01:38,064
+is what my wife thinks I do, uh hunched
+
+41
+00:01:38,564 --> 00:01:39,520
+over my desk in my home office,
+
+42
+00:01:40,170 --> 00:01:41,810
+occasionally mumbling things about pip and
+
+43
+00:01:42,310 --> 00:01:44,220
+Conda, um which she knows nothing about.
+
+44
+00:01:44,830 --> 00:01:47,587
+Um, my mom, on the other hand, she tells
+
+45
+00:01:47,610 --> 00:01:49,257
+people I'm a super geek, and she doesn't
+
+46
+00:01:49,757 --> 00:01:51,415
+know what I do. Uh, she she just thinks I
+
+47
+00:01:51,915 --> 00:01:54,670
+work magic with computers. Uh,
+
+48
+00:01:55,640 --> 00:01:58,070
+the uh, my CEO,
+
+49
+00:01:58,390 --> 00:02:00,813
+maybe a little too similar to my mom in
+
+50
+00:02:01,313 --> 00:02:02,950
+ways, thinks I'm like Minority Report,
+
+51
+00:02:03,143 --> 00:02:05,515
+perfect uh precognition machine making
+
+52
+00:02:05,530 --> 00:02:08,363
+predictions about the future. Um, my
+
+53
+00:02:08,863 --> 00:02:11,384
+manager, a little closer to home, uh knows
+
+54
+00:02:11,884 --> 00:02:12,768
+me a little better. This is what he thinks
+
+55
+00:02:13,268 --> 00:02:16,664
+I do. Um, what I thought I would
+
+56
+00:02:17,164 --> 00:02:19,662
+do as a grad student uh studying machine
+
+57
+00:02:20,162 --> 00:02:24,080
+learning um 10, 12 years ago was
+
+58
+00:02:24,580 --> 00:02:26,022
+spend a lot of time choosing kernels for
+
+59
+00:02:26,522 --> 00:02:28,159
+support vector machines. Uh this is
+
+60
+00:02:28,659 --> 00:02:31,646
+actually a plot I made in Mathematica uh
+
+61
+00:02:32,146 --> 00:02:33,207
+for a paper I wrote on support vector
+
+62
+00:02:33,707 --> 00:02:37,070
+machines as a grad student. Um and I I can
+
+63
+00:02:37,080 --> 00:02:39,460
+pretty confidently say I have never needed
+
+64
+00:02:39,960 --> 00:02:40,941
+to choose a kernel for a support vector
+
+65
+00:02:41,441 --> 00:02:45,220
+machine. Um on Twitter, of course,
+
+66
+00:02:45,530 --> 00:02:47,503
+uh this is what I I want people to think I
+
+67
+00:02:48,003 --> 00:02:50,872
+do. Work on deep learning and uh you know
+
+68
+00:02:51,372 --> 00:02:52,296
+large language models and that kind of
+
+69
+00:02:52,300 --> 00:02:55,450
+thing. But of course, what I actually do
+
+70
+00:02:55,950 --> 00:02:58,440
+as a staff software engineer is uh search
+
+71
+00:02:58,620 --> 00:03:01,290
+Stack Overflow for how to solve my um
+
+72
+00:03:02,260 --> 00:03:04,650
+Python dependency issues, like installing
+
+73
+00:03:05,150 --> 00:03:08,383
+TensorFlow on an M1 Mac. Uh if
+
+74
+00:03:08,883 --> 00:03:09,980
+I was a little higher tech, I would
+
+75
+00:03:10,140 --> 00:03:12,569
+include the the clip that's famous in in
+
+76
+00:03:13,069 --> 00:03:14,580
+so many uh you know movies, like, yep,
+
+77
+00:03:14,630 --> 00:03:16,238
+that's me. You probably wonder how I got
+
+78
+00:03:16,738 --> 00:03:18,593
+here. Uh and that's what I wonder too,
+
+79
+00:03:19,093 --> 00:03:22,370
+some days, uh how I got Uh here, where uh
+
+80
+00:03:22,490 --> 00:03:24,830
+my biggest contributions are often uh you
+
+81
+00:03:25,330 --> 00:03:26,081
+know figuring out how to get pip to work
+
+82
+00:03:26,581 --> 00:03:28,642
+the way we want it to work. So I'm a staff
+
+83
+00:03:29,142 --> 00:03:32,575
+software engineer at Varo Bank. Um we're a
+
+84
+00:03:33,075 --> 00:03:36,160
+consumer bank, uh phone-based bank,
+
+85
+00:03:36,420 --> 00:03:38,534
+uh trying to make banking accessible to
+
+86
+00:03:39,034 --> 00:03:41,342
+all. Um I help build and maintain our
+
+87
+00:03:41,842 --> 00:03:44,500
+feature platform for the data science team
+
+88
+00:03:44,700 --> 00:03:45,938
+to make machine learning features
+
+89
+00:03:46,438 --> 00:03:49,509
+available for model training in and in
+
+90
+00:03:50,009 --> 00:03:52,320
+batch and real-time inference. Um so I
+
+91
+00:03:52,830 --> 00:03:55,961
+also make it so defining new features is
+
+92
+00:03:56,461 --> 00:03:57,408
+very accessible to our data science and
+
+93
+00:03:57,908 --> 00:03:59,890
+analysts. So they have the data they need
+
+94
+00:04:00,070 --> 00:04:01,430
+when they need it and where they need it
+
+95
+00:04:01,930 --> 00:04:04,672
+and uh reliably consistent data uh across
+
+96
+00:04:04,700 --> 00:04:07,250
+the the machine learning lifecycle. I've
+
+97
+00:04:07,750 --> 00:04:09,400
+spent really, I guess, the last 5 years or
+
+98
+00:04:09,900 --> 00:04:12,080
+so uh more and more oriented towards
+
+99
+00:04:12,580 --> 00:04:13,750
+helping provide tools and platforms that
+
+100
+00:04:14,250 --> 00:04:14,950
+data scientists need to develop
+
+101
+00:04:15,630 --> 00:04:18,000
+productionized machine learning. Um,
+
+102
+00:04:19,140 --> 00:04:21,102
+I'm I'm actually really glad I get to be
+
+103
+00:04:21,602 --> 00:04:23,860
+involved on on the more higher level and
+
+104
+00:04:24,360 --> 00:04:27,056
+and system level uh design of things. Uh
+
+105
+00:04:27,556 --> 00:04:28,485
+but I think in many ways, a lot of my
+
+106
+00:04:28,985 --> 00:04:31,080
+contributions over my career has been
+
+107
+00:04:31,520 --> 00:04:33,491
+trying to to master the Python language
+
+108
+00:04:33,991 --> 00:04:35,101
+and its ecosystem and use that knowledge
+
+109
+00:04:35,601 --> 00:04:37,886
+to assist my team and my companies that
+
+110
+00:04:38,386 --> 00:04:39,960
+I've worked at. Um so I've spent a lot of
+
+111
+00:04:40,460 --> 00:04:41,040
+time just teaching people how to use
+
+112
+00:04:41,050 --> 00:04:44,129
+Python more effectively. Encouraging uh
+
+113
+00:04:44,629 --> 00:04:46,175
+better software engineering practices, uh
+
+114
+00:04:46,675 --> 00:04:48,660
+a lot of debugging people's pip issues, a
+
+115
+00:04:49,160 --> 00:04:51,300
+lot of Googling boto exceptions, um that
+
+116
+00:04:51,800 --> 00:04:55,158
+kind of thing. Uh and I I enjoy that, and
+
+117
+00:04:55,658 --> 00:04:57,441
+uh it's satisfying work, um but it's not
+
+118
+00:04:57,941 --> 00:04:59,510
+work that I expected to find myself doing.
+
+119
+00:04:59,750 --> 00:05:01,854
+Um so I want to talk uh back up a little
+
+120
+00:05:02,354 --> 00:05:05,697
+bit and talk about how I got here, um
+
+121
+00:05:06,197 --> 00:05:07,763
+because it's not really where I thought I
+
+122
+00:05:08,263 --> 00:05:11,324
+would end up. So I really do love math.
+
+123
+00:05:11,824 --> 00:05:14,190
+I loved uh linear algebra from the get-go.
+
+124
+00:05:14,320 --> 00:05:16,600
+Uh I I think I was the maybe that person
+
+125
+00:05:17,100 --> 00:05:18,238
+sitting next to Jesse in uh in linear
+
+126
+00:05:18,738 --> 00:05:20,130
+algebra. Like it came pretty natural to
+
+127
+00:05:20,630 --> 00:05:22,080
+me. I've loved algorithms and just
+
+128
+00:05:22,580 --> 00:05:23,530
+algorithmic thinking and mathematical
+
+129
+00:05:24,030 --> 00:05:26,369
+models. Um and this goes back for me at
+
+130
+00:05:26,869 --> 00:05:27,800
+least as far as Bill Clinton's first
+
+131
+00:05:27,840 --> 00:05:30,180
+presidency, um president term in the
+
+132
+00:05:30,200 --> 00:05:33,334
+presidency. Uh in 1993, my parents sent
+
+133
+00:05:33,834 --> 00:05:35,187
+out this Christmas letter when I was 8
+
+134
+00:05:35,687 --> 00:05:37,789
+years old. And talking about me, my mom
+
+135
+00:05:38,289 --> 00:05:39,997
+said, he hates handwriting, but since he
+
+136
+00:05:40,497 --> 00:05:41,730
+learned phonics last year, he peruses the
+
+137
+00:05:42,230 --> 00:05:44,323
+World Book for fun. Um, math is
+
+138
+00:05:44,823 --> 00:05:47,658
+entertainment for him. Uh, Chris Albin,
+
+139
+00:05:47,710 --> 00:05:49,460
+don't don't be offended that I I use the
+
+140
+00:05:49,960 --> 00:05:51,000
+World Book. We didn't have Wikipedia back
+
+141
+00:05:51,070 --> 00:05:54,140
+then. Um, but I I loved math at 8 years
+
+142
+00:05:54,640 --> 00:05:56,640
+old. Uh, I think there's indication I love
+
+143
+00:05:57,140 --> 00:05:59,333
+math at even younger than that. Um, I
+
+144
+00:05:59,833 --> 00:06:02,290
+wasn't like, you know, uh Terry Tao of
+
+145
+00:06:02,790 --> 00:06:05,201
+Calculus Genius at 4, but um just always
+
+146
+00:06:05,701 --> 00:06:08,035
+enjoyed math um for as long as I can
+
+147
+00:06:08,535 --> 00:06:12,470
+remember. Um perhaps unsurprisingly,
+
+148
+00:06:12,620 --> 00:06:15,854
+that led me to study math as an
+
+149
+00:06:16,354 --> 00:06:19,724
+undergrad. Um I I went to Grove
+
+150
+00:06:20,224 --> 00:06:21,357
+City College in Western Pennsylvania. I
+
+151
+00:06:21,857 --> 00:06:24,090
+actually started as a as a physics major.
+
+152
+00:06:24,590 --> 00:06:27,030
+I think I had some kind of uh starry-eyed
+
+153
+00:06:27,150 --> 00:06:28,820
+dream of becoming a physics professor.
+
+154
+00:06:30,080 --> 00:06:32,660
+For whatever reason. But pretty quickly,
+
+155
+00:06:33,160 --> 00:06:34,220
+I actually changed to computer science.
+
+156
+00:06:35,580 --> 00:06:37,550
+As I realized I was enjoying some of that
+
+157
+00:06:37,700 --> 00:06:40,490
+work, and I didn't particularly enjoy the
+
+158
+00:06:40,990 --> 00:06:42,997
+lab side of physics. I enjoyed the the
+
+159
+00:06:43,497 --> 00:06:45,905
+math side of physics, unsurprisingly. So I
+
+160
+00:06:46,405 --> 00:06:47,074
+thought maybe computer science would be
+
+161
+00:06:47,574 --> 00:06:51,508
+for me. Um, but pretty quickly, as a
+
+162
+00:06:52,008 --> 00:06:55,657
+computer science student, uh, I I think my
+
+163
+00:06:56,157 --> 00:06:57,287
+sophomore year, I was taking a theory of
+
+164
+00:06:57,300 --> 00:07:00,264
+computation class. And which is, you know,
+
+165
+00:07:00,764 --> 00:07:02,150
+basically a math class about computation.
+
+166
+00:07:02,770 --> 00:07:05,790
+Um, and I was looking around the classroom
+
+167
+00:07:06,290 --> 00:07:07,252
+and realized I was the only person
+
+168
+00:07:07,752 --> 00:07:09,562
+actually enjoying it and and really
+
+169
+00:07:10,062 --> 00:07:13,374
+soaking it up. Um, and most of my peers in
+
+170
+00:07:13,874 --> 00:07:14,707
+computer science just wanted to be
+
+171
+00:07:14,740 --> 00:07:16,654
+programming, and I wasn't actually
+
+172
+00:07:17,154 --> 00:07:19,059
+particularly interested- I'm that
+
+173
+00:07:19,559 --> 00:07:21,310
+interested in programming. Uh, it kind of
+
+174
+00:07:21,610 --> 00:07:23,998
+seemed like a a tool to support the the
+
+175
+00:07:24,000 --> 00:07:26,154
+greater cause of of studying this
+
+176
+00:07:26,654 --> 00:07:28,762
+interesting, more abstract discipline of
+
+177
+00:07:29,262 --> 00:07:31,560
+computer science. But I I wasn't really
+
+178
+00:07:32,060 --> 00:07:35,232
+wanting to be a programmer. Um, so I I
+
+179
+00:07:35,732 --> 00:07:37,226
+finally realized math was for me and
+
+180
+00:07:37,726 --> 00:07:38,930
+changed at the end of my sophomore year to
+
+181
+00:07:39,430 --> 00:07:41,578
+be a math major. It was as an undergrad,
+
+182
+00:07:42,078 --> 00:07:43,750
+I took my two first two semesters of
+
+183
+00:07:44,250 --> 00:07:45,881
+linear algebra, introduction to linear
+
+184
+00:07:46,381 --> 00:07:48,940
+algebra, and then um later, um,
+
+185
+00:07:50,310 --> 00:07:52,915
+uh numerical linear algebra. And I
+
+186
+00:07:53,415 --> 00:07:54,730
+graduated in 2008 with highest honors in
+
+187
+00:07:55,230 --> 00:07:55,860
+math. Um,
+
+188
+00:07:57,850 --> 00:08:01,470
+and uh while I was an undergrad,
+
+189
+00:08:01,800 --> 00:08:03,717
+I came across this article. I don't I have
+
+190
+00:08:04,217 --> 00:08:05,330
+no recollection of how I came across it.
+
+191
+00:08:05,663 --> 00:08:08,433
+Um, but it was in Business Week, and I I
+
+192
+00:08:08,933 --> 00:08:11,717
+found it online still, 2006. And I
+
+193
+00:08:12,217 --> 00:08:15,680
+remember this quote um from the article
+
+194
+00:08:15,891 --> 00:08:18,600
+says James R. Schatz,
+
+195
+00:08:19,220 --> 00:08:20,762
+Chief of Mathematical Research Group at
+
+196
+00:08:21,262 --> 00:08:22,310
+the National Security Agency. There has
+
+197
+00:08:22,810 --> 00:08:23,621
+never been a better time to be a
+
+198
+00:08:24,121 --> 00:08:26,001
+mathematician. Um, and I remember that
+
+199
+00:08:26,501 --> 00:08:27,863
+quote, and I found that very compelling.
+
+200
+00:08:28,363 --> 00:08:30,661
+Um, and I was like, well, I could be a
+
+201
+00:08:31,161 --> 00:08:32,210
+mathematician. This is great. Never been a
+
+202
+00:08:32,710 --> 00:08:34,666
+better time. Um, the article goes on
+
+203
+00:08:35,166 --> 00:08:37,970
+actually to to really uh start to describe
+
+204
+00:08:38,750 --> 00:08:41,503
+what people started to call data science 4
+
+205
+00:08:42,003 --> 00:08:44,450
+or 5 years later. Um, says from fledgling
+
+206
+00:08:44,950 --> 00:08:46,320
+fledglings like INFORMS to tech
+
+207
+00:08:46,380 --> 00:08:49,350
+powerhouses like such as IBM, companies
+
+208
+00:08:49,850 --> 00:08:51,432
+are hitching mathematics to business in
+
+209
+00:08:51,932 --> 00:08:53,410
+ways that would have seemed fanciful even
+
+210
+00:08:53,700 --> 00:08:57,380
+a few years ago. Over the past decade, a
+
+211
+00:08:57,880 --> 00:08:59,533
+sizable chunk of humanity has moved its
+
+212
+00:09:00,033 --> 00:09:02,897
+work, play, chat, and shopping online. We
+
+213
+00:09:03,397 --> 00:09:06,230
+feed network networks gobs of digital data
+
+214
+00:09:06,360 --> 00:09:07,980
+that once would have languished on scraps
+
+215
+00:09:08,480 --> 00:09:09,914
+of paper or vanished as forgotten
+
+216
+00:09:10,414 --> 00:09:12,898
+conversations. Even with the most powerful
+
+217
+00:09:13,398 --> 00:09:14,740
+computers and abundant cheap storage,
+
+218
+00:09:14,800 --> 00:09:17,213
+companies can't sort out their swelling
+
+219
+00:09:17,713 --> 00:09:20,063
+oceans of data much less build businesses
+
+220
+00:09:20,563 --> 00:09:22,025
+on them without enlisting skilled
+
+221
+00:09:22,525 --> 00:09:24,090
+mathematicians and computer scientists.
+
+222
+00:09:25,100 --> 00:09:27,440
+And I think that's actually a pretty great
+
+223
+00:09:27,570 --> 00:09:29,960
+description of what would start to develop
+
+224
+00:09:30,440 --> 00:09:32,680
+as data science over the last 15 years.
+
+225
+00:09:33,890 --> 00:09:37,250
+Uh, but um, in hindsight, I think uh the
+
+226
+00:09:37,260 --> 00:09:39,970
+choice of the term mathematician there is
+
+227
+00:09:40,470 --> 00:09:43,780
+was maybe really uh uh a little bit skewed
+
+228
+00:09:43,870 --> 00:09:46,514
+and not quite accurate. Um,
+
+229
+00:09:47,014 --> 00:09:48,327
+but for me at the time, I was like, this
+
+230
+00:09:48,827 --> 00:09:51,424
+sounds great. I love math. And um a job
+
+231
+00:09:51,924 --> 00:09:52,870
+that uses math would be perfect for me.
+
+232
+00:09:55,310 --> 00:09:57,410
+Um so after my undergrad,
+
+233
+00:09:58,180 --> 00:10:00,478
+uh I actually entered the University of
+
+234
+00:10:00,978 --> 00:10:02,556
+Virginia as a PhD student in the history
+
+235
+00:10:03,056 --> 00:10:04,841
+of mathematics, which is certainly a talk
+
+236
+00:10:04,870 --> 00:10:08,250
+for another time, uh not for today. Um but
+
+237
+00:10:08,760 --> 00:10:10,899
+um that that was a program in the math
+
+238
+00:10:10,930 --> 00:10:12,570
+department. I took my second semester of
+
+239
+00:10:13,070 --> 00:10:14,370
+linear algebra or my third semester of
+
+240
+00:10:14,380 --> 00:10:15,901
+linear algebra there, advanced linear
+
+241
+00:10:16,401 --> 00:10:19,647
+algebra. Um, but I fairly quickly realized
+
+242
+00:10:20,147 --> 00:10:21,504
+that this program was really only setting
+
+243
+00:10:22,004 --> 00:10:24,276
+me up for a career in academia, and that
+
+244
+00:10:24,776 --> 00:10:26,690
+career path was increasingly unattractive
+
+245
+00:10:26,710 --> 00:10:29,685
+to me, which is probably a talk for also
+
+246
+00:10:30,185 --> 00:10:32,930
+another time. Um, I started to understand
+
+247
+00:10:33,180 --> 00:10:36,511
+that my math skills on their own probably
+
+248
+00:10:37,011 --> 00:10:38,473
+weren't gonna be much valuable value to
+
+249
+00:10:38,973 --> 00:10:41,700
+anybody, um, outside of, you know,
+
+250
+00:10:41,730 --> 00:10:43,180
+teaching and instruction, which, you know,
+
+251
+00:10:43,680 --> 00:10:44,968
+even then You need more than just math
+
+252
+00:10:45,468 --> 00:10:47,680
+skills. Um, but math skills at that time
+
+253
+00:10:48,180 --> 00:10:51,220
+were really all that I had. I had done a
+
+254
+00:10:51,720 --> 00:10:53,355
+little programming in high school. Uh, I
+
+255
+00:10:53,855 --> 00:10:56,238
+taught myself PHP to to make uh Lord of
+
+256
+00:10:56,738 --> 00:10:59,470
+the Rings fan sites. And uh before that,
+
+257
+00:10:59,970 --> 00:11:01,702
+I had done some TI-BASIC, which I don't
+
+258
+00:11:02,202 --> 00:11:03,520
+think there's a NormConf talk on TI-BASIC,
+
+259
+00:11:03,580 --> 00:11:05,496
+but there really should be uh next time
+
+260
+00:11:05,996 --> 00:11:09,200
+around. Uh I'm sure many of us uh cut
+
+261
+00:11:09,700 --> 00:11:10,730
+our teeth on TI-BASIC on our graphing
+
+262
+00:11:10,790 --> 00:11:14,186
+calculators. Um, and I'd done a little
+
+263
+00:11:14,686 --> 00:11:16,962
+programming in college, but I wasn't
+
+264
+00:11:17,462 --> 00:11:18,770
+programming at all at this time as a grad
+
+265
+00:11:19,270 --> 00:11:21,016
+student, uh and getting a job in software
+
+266
+00:11:21,516 --> 00:11:24,297
+wasn't really an option for me. So um I I
+
+267
+00:11:24,797 --> 00:11:26,958
+was kind of realizing I was somewhat
+
+268
+00:11:27,458 --> 00:11:28,830
+skillless despite uh you know having a
+
+269
+00:11:29,330 --> 00:11:31,610
+degree in math and being good at math. Um
+
+270
+00:11:32,110 --> 00:11:34,457
+nobody really is hiring for that for the
+
+271
+00:11:34,957 --> 00:11:38,450
+most part. Um I discovered uh
+
+272
+00:11:38,950 --> 00:11:40,121
+at some point the discipline of operations
+
+273
+00:11:40,621 --> 00:11:42,208
+research. And it seemed like a great
+
+274
+00:11:42,708 --> 00:11:44,698
+opportunity to merge interest in math,
+
+275
+00:11:45,198 --> 00:11:47,840
+real-world problems, and computation. Um,
+
+276
+00:11:47,910 --> 00:11:50,989
+and I found myself as a PhD student again
+
+277
+00:11:51,489 --> 00:11:53,720
+at North Carolina State University, um,
+
+278
+00:11:54,220 --> 00:11:56,320
+where I spent 2 and a half years. Um,
+
+279
+00:11:57,340 --> 00:12:00,520
+and it was in this era, which is 2010
+
+280
+00:12:01,020 --> 00:12:04,125
+to 2012, um, that data science was really
+
+281
+00:12:04,140 --> 00:12:06,080
+blowing up on Twitter. And I was spending
+
+282
+00:12:06,170 --> 00:12:08,527
+uh more time on Twitter than I should have
+
+283
+00:12:08,530 --> 00:12:11,430
+instead of on my my homework. And seeing
+
+284
+00:12:11,930 --> 00:12:13,923
+people like, you know, early- the early
+
+285
+00:12:14,423 --> 00:12:16,751
+data science crowd, Hilary Mason, Drew
+
+286
+00:12:16,770 --> 00:12:18,217
+Conway, these people talking about this
+
+287
+00:12:18,260 --> 00:12:19,642
+thing called data science, it sounded
+
+288
+00:12:20,142 --> 00:12:23,081
+really cool to me, uh and a way to use
+
+289
+00:12:23,581 --> 00:12:25,111
+math, uh much like I was interested in
+
+290
+00:12:25,611 --> 00:12:26,881
+operations research, to use math and
+
+291
+00:12:26,950 --> 00:12:29,590
+computation to solve these real problems.
+
+292
+00:12:29,800 --> 00:12:31,730
+And it seemed like a pretty obvious career
+
+293
+00:12:32,230 --> 00:12:35,363
+path to me at the time. Um, so um,
+
+294
+00:12:35,863 --> 00:12:38,314
+I ended up uh losing my PhD advisor and
+
+295
+00:12:38,814 --> 00:12:40,792
+dropping out. Uh with a master's. But in
+
+296
+00:12:41,292 --> 00:12:42,847
+the interim, I was able to kind of start
+
+297
+00:12:43,347 --> 00:12:44,872
+to orient myself towards learning machine
+
+298
+00:12:45,372 --> 00:12:47,537
+learning on the side, uh as well as in my
+
+299
+00:12:48,037 --> 00:12:50,639
+coursework. And um I was teaching myself R
+
+300
+00:12:51,139 --> 00:12:53,628
+and Python in that era. Uh it's also where
+
+301
+00:12:54,128 --> 00:12:57,080
+I took my uh last two uh linear algebra
+
+302
+00:12:57,580 --> 00:13:00,151
+classes, um another numerical linear
+
+303
+00:13:00,651 --> 00:13:02,188
+algebra class and then an applied linear
+
+304
+00:13:02,688 --> 00:13:06,600
+algebra class. Uh so that leads me
+
+305
+00:13:07,100 --> 00:13:10,213
+up to Uh, actually, step one step back in
+
+306
+00:13:10,713 --> 00:13:12,830
+the middle of that time in grad school,
+
+307
+00:13:13,330 --> 00:13:16,800
+um, I was able to talk
+
+308
+00:13:17,300 --> 00:13:18,995
+my way into an internship at uh Kiva
+
+309
+00:13:19,495 --> 00:13:21,850
+Systems, which is now uh Amazon Robotics,
+
+310
+00:13:21,860 --> 00:13:24,484
+which uh James, the MC here, and I share
+
+311
+00:13:24,984 --> 00:13:25,730
+in common. He worked there a few years
+
+312
+00:13:25,800 --> 00:13:27,607
+after I did. Um, but I was in the
+
+313
+00:13:28,107 --> 00:13:29,623
+algorithms research group, which was just
+
+314
+00:13:30,123 --> 00:13:33,356
+uh mostly one guy at the time. Um, and I
+
+315
+00:13:33,856 --> 00:13:36,210
+thought I had really um you know, hit,
+
+316
+00:13:36,400 --> 00:13:38,785
+hit what was gonna be the, the glory land
+
+317
+00:13:39,285 --> 00:13:41,850
+for me, getting to do um kind of this more
+
+318
+00:13:41,890 --> 00:13:45,376
+pure algorithms work, uh focus more on,
+
+319
+00:13:45,420 --> 00:13:46,786
+on thinking about these optimization
+
+320
+00:13:47,286 --> 00:13:50,585
+problems, uh and working on optimizing
+
+321
+00:13:51,085 --> 00:13:54,247
+warehouse robots. Um and my boss there was
+
+322
+00:13:54,747 --> 00:13:57,197
+a PhD uh where he studied vehicle routing
+
+323
+00:13:57,200 --> 00:14:00,850
+problems at UCLA. And as a starry-eyed
+
+324
+00:14:01,350 --> 00:14:02,178
+grad student who wasn't that interested in
+
+325
+00:14:02,678 --> 00:14:04,264
+software, I was discouraged to find out He
+
+326
+00:14:04,764 --> 00:14:06,450
+was spending a lot of his time on the
+
+327
+00:14:06,950 --> 00:14:08,274
+lowly work of getting Java code ready for
+
+328
+00:14:08,350 --> 00:14:10,090
+production, instead of doing what I
+
+329
+00:14:10,590 --> 00:14:11,427
+thought was the pure work of algorithms
+
+330
+00:14:11,927 --> 00:14:14,409
+research. Uh, and I committed myself that
+
+331
+00:14:14,909 --> 00:14:15,773
+I was never gonna fall down the route of
+
+332
+00:14:16,273 --> 00:14:17,221
+just becoming a software developer. I was
+
+333
+00:14:17,260 --> 00:14:19,300
+gonna, I was gonna do math in my career.
+
+334
+00:14:19,990 --> 00:14:23,207
+Um, and from there,
+
+335
+00:14:23,707 --> 00:14:26,077
+I I left grad school. Um, I thought I
+
+336
+00:14:26,577 --> 00:14:28,360
+really found the uh the perfect job for me
+
+337
+00:14:28,860 --> 00:14:30,530
+in 2015. A friend asked me to come work
+
+338
+00:14:31,030 --> 00:14:32,978
+with him on a DARPA project, um building
+
+339
+00:14:33,478 --> 00:14:35,685
+an open source implementation of inference
+
+340
+00:14:36,185 --> 00:14:38,435
+for not Bayesian nonparametric models, uh
+
+341
+00:14:38,935 --> 00:14:40,271
+which involved a lot of uh really
+
+342
+00:14:40,771 --> 00:14:43,110
+interesting statistics and math, uh and a
+
+343
+00:14:43,610 --> 00:14:44,479
+lot of things I knew nothing about that I
+
+344
+00:14:44,979 --> 00:14:46,049
+had to go read papers and learn and and
+
+345
+00:14:46,549 --> 00:14:48,369
+derive equations. And uh it was really
+
+346
+00:14:48,869 --> 00:14:52,566
+fun. And um then that um 2 to 3 year
+
+347
+00:14:53,066 --> 00:14:55,999
+project um died suddenly after some staff
+
+348
+00:14:56,499 --> 00:14:59,260
+change at DARPA. Uh, and I was back on the
+
+349
+00:14:59,760 --> 00:15:01,778
+job market again. Um, and after that, I
+
+350
+00:15:01,820 --> 00:15:03,852
+had some kind of a realization that
+
+351
+00:15:03,870 --> 00:15:07,160
+there's not this enormous market for um
+
+352
+00:15:07,630 --> 00:15:10,032
+algorithm implementers who get to do more
+
+353
+00:15:10,532 --> 00:15:12,080
+of that kind of pure work of understanding
+
+354
+00:15:12,580 --> 00:15:13,660
+the algorithm and and implementing it,
+
+355
+00:15:14,100 --> 00:15:18,980
+uh, if only for the reason because um you
+
+356
+00:15:19,240 --> 00:15:21,215
+uh implement an algorithm one time and you
+
+357
+00:15:21,715 --> 00:15:23,148
+have a good implementation, you get to use
+
+358
+00:15:23,648 --> 00:15:25,460
+it over and over and over again, as we all
+
+359
+00:15:25,960 --> 00:15:28,807
+use you know, scikit and PyTorch and and
+
+360
+00:15:29,307 --> 00:15:31,379
+TensorFlow and whatever over again. And
+
+361
+00:15:31,879 --> 00:15:32,919
+sometimes we use Fortran implementations
+
+362
+00:15:33,419 --> 00:15:37,271
+that were uh written 40 years ago. Um so
+
+363
+00:15:37,771 --> 00:15:39,462
+after that, I shifted back towards more
+
+364
+00:15:39,962 --> 00:15:43,530
+traditional data science roles. Um and I
+
+365
+00:15:43,570 --> 00:15:45,225
+decided if I couldn't be responsible for
+
+366
+00:15:45,725 --> 00:15:46,492
+the underlying algorithms, I could at
+
+367
+00:15:46,992 --> 00:15:48,990
+least work on the math modeling side. Um
+
+368
+00:15:49,210 --> 00:15:52,158
+but even then, I learned that in in many
+
+369
+00:15:52,658 --> 00:15:54,720
+companies, I think especially smaller
+
+370
+00:15:55,180 --> 00:15:56,820
+companies that where I've been a part of,
+
+371
+00:15:57,440 --> 00:15:59,760
+the engineering barriers to making
+
+372
+00:16:00,260 --> 00:16:01,420
+effective use of data science models was
+
+373
+00:16:01,920 --> 00:16:04,629
+often momentous. And models often- and the
+
+374
+00:16:05,129 --> 00:16:05,766
+math modeling was one of the least
+
+375
+00:16:06,266 --> 00:16:07,800
+important parts uh because there were so
+
+376
+00:16:08,300 --> 00:16:08,949
+many barriers to getting things into
+
+377
+00:16:09,020 --> 00:16:11,400
+production. And so you had challenges like
+
+378
+00:16:11,550 --> 00:16:13,344
+getting good data, political and
+
+379
+00:16:13,844 --> 00:16:15,595
+organizational tensions, and these
+
+380
+00:16:16,095 --> 00:16:17,716
+engineering challenges. Uh so at some
+
+381
+00:16:18,216 --> 00:16:20,130
+point, I decided I was gonna Uh, I was so
+
+382
+00:16:20,630 --> 00:16:22,770
+frustrated with the engineering deficits
+
+383
+00:16:23,000 --> 00:16:24,574
+that I was gonna solve these engineering
+
+384
+00:16:25,074 --> 00:16:26,885
+problems uh before going back and trying
+
+385
+00:16:27,385 --> 00:16:28,405
+to solve what I thought were interesting
+
+386
+00:16:28,905 --> 00:16:29,970
+kind of data and math modeling problems.
+
+387
+00:16:30,760 --> 00:16:33,239
+Um, I decided, I guess, at this point that
+
+388
+00:16:33,739 --> 00:16:35,119
+I'd become what we now call a machine
+
+389
+00:16:35,619 --> 00:16:37,810
+learning engineer, um, because I wanted to
+
+390
+00:16:38,310 --> 00:16:39,211
+be a data scientist who doesn't have to
+
+391
+00:16:39,711 --> 00:16:41,970
+fight with Python dependency issues, and
+
+392
+00:16:42,470 --> 00:16:43,287
+who could instead spend all my time
+
+393
+00:16:43,787 --> 00:16:45,062
+thinking about the nuances of support
+
+394
+00:16:45,070 --> 00:16:47,352
+vector machine kernels. And deep learning
+
+395
+00:16:47,852 --> 00:16:50,213
+architectures. And so I'd be the change I
+
+396
+00:16:50,713 --> 00:16:53,570
+wanted to see in my companies uh by doing
+
+397
+00:16:54,070 --> 00:16:55,964
+the engineering required, what I kind of
+
+398
+00:16:56,464 --> 00:16:58,179
+saw as the dirty work uh to allow the data
+
+399
+00:16:58,679 --> 00:16:59,960
+scientists to do uh the what I think,
+
+400
+00:17:00,750 --> 00:17:02,462
+what I thought anyway, is the interesting
+
+401
+00:17:02,962 --> 00:17:06,470
+work. But at the same time, I've I've
+
+402
+00:17:06,970 --> 00:17:08,167
+started to learn that there really
+
+403
+00:17:08,667 --> 00:17:10,230
+actually is something quite enjoyable
+
+404
+00:17:10,730 --> 00:17:12,030
+about writing great software, getting that
+
+405
+00:17:12,530 --> 00:17:14,220
+software ready for production, Um,
+
+406
+00:17:15,700 --> 00:17:18,648
+and uh, and it's, if you're willing,
+
+407
+00:17:19,148 --> 00:17:20,420
+it's something that's fun to be a part of.
+
+408
+00:17:20,590 --> 00:17:23,910
+And so as a, as a software developer, not
+
+409
+00:17:24,060 --> 00:17:26,516
+doing, you know, mathy things necessarily,
+
+410
+00:17:27,016 --> 00:17:28,407
+I still get to originate these ideas in my
+
+411
+00:17:28,907 --> 00:17:29,945
+head and write them out with my
+
+412
+00:17:30,445 --> 00:17:33,720
+fingertips. And um, unlike doing
+
+413
+00:17:34,220 --> 00:17:36,710
+maybe just pure math work, you could maybe
+
+414
+00:17:37,210 --> 00:17:38,296
+see that scale to work for millions of
+
+415
+00:17:38,300 --> 00:17:40,830
+people uh or more and provide value for a
+
+416
+00:17:40,840 --> 00:17:43,441
+company and its customers. And it's just
+
+417
+00:17:43,941 --> 00:17:46,414
+fun to do something useful. Um, whereas,
+
+418
+00:17:46,914 --> 00:17:50,425
+you know, as much as I enjoy even the the
+
+419
+00:17:50,925 --> 00:17:52,119
+pure side of math and proof and various
+
+420
+00:17:52,619 --> 00:17:55,230
+things, and getting to see something that
+
+421
+00:17:55,480 --> 00:17:57,978
+uh can be used, engaged by others, is very
+
+422
+00:17:58,478 --> 00:18:00,910
+satisfying. Um,
+
+423
+00:18:05,060 --> 00:18:08,210
+I don't regret uh at all studying math.
+
+424
+00:18:08,600 --> 00:18:11,150
+Uh, I'm actually really glad I did. Um,
+
+425
+00:18:11,152 --> 00:18:14,140
+you know, I I I in many ways followed my
+
+426
+00:18:14,160 --> 00:18:15,581
+passions, which I don't think is always
+
+427
+00:18:16,081 --> 00:18:17,823
+great advice. I didn't really have a plan
+
+428
+00:18:18,323 --> 00:18:20,843
+as I went into studying math, um, but it
+
+429
+00:18:21,343 --> 00:18:23,330
+was just the route forward uh for me, and
+
+430
+00:18:23,830 --> 00:18:26,112
+it's worked out in many ways. But as I
+
+431
+00:18:26,612 --> 00:18:27,663
+think back on this quote, there's never
+
+432
+00:18:28,163 --> 00:18:29,816
+been a a better time to to be a
+
+433
+00:18:30,316 --> 00:18:34,154
+mathematician. Um, my uh
+
+434
+00:18:34,654 --> 00:18:37,407
+distrust for the NSA is probably uh on
+
+435
+00:18:37,907 --> 00:18:39,322
+that quote, as well as more other things
+
+436
+00:18:39,822 --> 00:18:41,954
+these days than it was at the time. But I
+
+437
+00:18:42,454 --> 00:18:45,263
+think that was a misleading quote. And I
+
+438
+00:18:45,763 --> 00:18:49,208
+think, um, you know, not not to disparage
+
+439
+00:18:49,708 --> 00:18:51,360
+many mathematicians that I know, um, but
+
+440
+00:18:51,880 --> 00:18:55,680
+uh, there's never been a uh
+
+441
+00:18:56,180 --> 00:18:58,660
+better time to be uh competent in math,
+
+442
+00:18:58,700 --> 00:19:00,950
+good at math, um, but uh being a
+
+443
+00:19:01,450 --> 00:19:03,450
+mathematician on its own uh I think
+
+444
+00:19:03,460 --> 00:19:06,438
+usually it's a pretty poor career path uh
+
+445
+00:19:06,490 --> 00:19:08,840
+for people. Uh and I I tell most people
+
+446
+00:19:09,340 --> 00:19:10,445
+today, people come and ask me about this,
+
+447
+00:19:10,945 --> 00:19:11,929
+I think math skills without programming
+
+448
+00:19:12,429 --> 00:19:14,749
+skills in 2022 are gonna be all but
+
+449
+00:19:15,249 --> 00:19:19,094
+worthless, uh unless you are uh
+
+450
+00:19:19,594 --> 00:19:22,306
+becoming uh an instructor. But even then,
+
+451
+00:19:22,806 --> 00:19:24,923
+I think uh probably a lot of people uh in
+
+452
+00:19:25,423 --> 00:19:26,879
+various uh teaching capacities are gonna
+
+453
+00:19:27,379 --> 00:19:29,003
+want those programming skills as well as
+
+454
+00:19:29,060 --> 00:19:31,057
+they might uh you know have opportunities
+
+455
+00:19:31,070 --> 00:19:32,930
+to teach things like data science courses.
+
+456
+00:19:33,930 --> 00:19:36,831
+I was overconfident and perhaps oversold
+
+457
+00:19:37,331 --> 00:19:38,769
+the value of being good at math uh for
+
+458
+00:19:39,269 --> 00:19:41,990
+most of my day-to-day work. Um I I can
+
+459
+00:19:42,490 --> 00:19:43,810
+think back to- these are 3 of the the
+
+460
+00:19:43,863 --> 00:19:46,050
+linear algebra texts I had over the years.
+
+461
+00:19:46,280 --> 00:19:49,313
+Uh I I reference very few of the ideas
+
+462
+00:19:49,813 --> 00:19:51,860
+that I ever uh learned in those things.
+
+463
+00:19:52,100 --> 00:19:56,140
+Um but sometimes uh
+
+464
+00:19:57,000 --> 00:19:59,560
+uh when the when the need comes, it's it's
+
+465
+00:20:00,060 --> 00:20:01,364
+great to have those little pieces of
+
+466
+00:20:01,864 --> 00:20:03,773
+knowledge. At the same time, I've started
+
+467
+00:20:04,273 --> 00:20:06,473
+to learn that um software provides many of
+
+468
+00:20:06,973 --> 00:20:08,230
+the same joys we can get in mathematics:
+
+469
+00:20:08,630 --> 00:20:11,700
+uh problem solving, abstractions, uh
+
+470
+00:20:12,200 --> 00:20:13,560
+worlds generated just by logic,
+
+471
+00:20:14,060 --> 00:20:16,531
+reproducibility, uh really endless areas
+
+472
+00:20:17,031 --> 00:20:19,160
+of study. Um and I think probably this is
+
+473
+00:20:19,660 --> 00:20:20,703
+was obvious to a lot of people, but it
+
+474
+00:20:21,203 --> 00:20:23,080
+wasn't as obvious to me. Uh, for me, the
+
+475
+00:20:23,580 --> 00:20:24,471
+joy and beauty of software was often
+
+476
+00:20:24,971 --> 00:20:26,665
+hidden behind the frustrations and
+
+477
+00:20:27,165 --> 00:20:29,849
+challenges- frustrations and challenges of
+
+478
+00:20:29,890 --> 00:20:32,543
+things like PIPs, resolution, impossible
+
+479
+00:20:33,043 --> 00:20:35,454
+exception. Uh, but I've learned to uh
+
+480
+00:20:35,954 --> 00:20:39,001
+uncover those uh beauty and that joy of uh
+
+481
+00:20:39,501 --> 00:20:41,265
+getting to create things with software uh
+
+482
+00:20:41,290 --> 00:20:43,390
+the way that uh in math you can create
+
+483
+00:20:43,410 --> 00:20:46,428
+things with ideas. So my career has been a
+
+484
+00:20:46,928 --> 00:20:48,800
+crazy, unpredictable road, uh and I
+
+485
+00:20:49,300 --> 00:20:50,420
+suspect it's gonna continue to be that.
+
+486
+00:20:50,650 --> 00:20:52,805
+Um, I've spent a lot of time solving
+
+487
+00:20:53,305 --> 00:20:55,870
+Python dependency issues and uh a lot less
+
+488
+00:20:56,370 --> 00:20:57,839
+time than I thought thinking about support
+
+489
+00:20:58,339 --> 00:21:00,057
+vector machine kernels. Um but it's turned
+
+490
+00:21:00,557 --> 00:21:03,319
+out all right. Uh and I I you know after
+
+491
+00:21:03,819 --> 00:21:05,614
+this talk, if I think other people have
+
+492
+00:21:06,114 --> 00:21:08,190
+sympathized with some of these ideas, um
+
+493
+00:21:08,280 --> 00:21:10,115
+if people want to talk about this, I'd be
+
+494
+00:21:10,615 --> 00:21:11,240
+uh happy to do that.

@@ -1,0 +1,3723 @@
+1
+00:00:00,297 --> 00:00:01,990
+If you have a lot of experience or or even
+
+2
+00:00:02,020 --> 00:00:04,732
+some experience with um sort of packaging
+
+3
+00:00:05,232 --> 00:00:06,920
+in Python or or using Git and GitHub or
+
+4
+00:00:07,420 --> 00:00:08,742
+just basic ways of sharing and
+
+5
+00:00:09,242 --> 00:00:10,467
+distributing code, this really isn't
+
+6
+00:00:10,590 --> 00:00:13,410
+directed at you. Um but I think a lot of
+
+7
+00:00:13,440 --> 00:00:16,689
+people are doing really interesting things
+
+8
+00:00:16,710 --> 00:00:18,843
+with Python and and writing scripts to do
+
+9
+00:00:19,343 --> 00:00:21,370
+various like mathematical or scientific
+
+10
+00:00:21,480 --> 00:00:23,220
+computation or data science type things,
+
+11
+00:00:23,743 --> 00:00:26,159
+um but they really don't know how to share
+
+12
+00:00:26,659 --> 00:00:28,690
+that code beyond their own computer. And
+
+13
+00:00:29,190 --> 00:00:30,752
+the reason I think that is because that's
+
+14
+00:00:31,252 --> 00:00:32,994
+where I was very much when I was in grad
+
+15
+00:00:33,494 --> 00:00:35,374
+school, which wasn't that long ago, and
+
+16
+00:00:35,874 --> 00:00:37,170
+and a lot of my fellow grad students were
+
+17
+00:00:37,670 --> 00:00:41,620
+like that. And I wish I had had uh more um
+
+18
+00:00:42,700 --> 00:00:45,322
+motivation and direction to share things
+
+19
+00:00:45,822 --> 00:00:46,630
+that I was working on. And so that's
+
+20
+00:00:46,740 --> 00:00:49,370
+that's why I'm here and what I'd like to
+
+21
+00:00:49,461 --> 00:00:53,369
+uh talk to you all about. Um So
+
+22
+00:00:53,869 --> 00:00:54,851
+just a little bit of my personal history.
+
+23
+00:00:55,351 --> 00:00:57,544
+If you don't count TI-BASIC, I I learned
+
+24
+00:00:58,044 --> 00:00:59,964
+to program reading this book in high
+
+25
+00:01:00,060 --> 00:01:03,358
+school uh to um build
+
+26
+00:01:03,858 --> 00:01:07,400
+Lord of the Rings fan sites with uh PHP um
+
+27
+00:01:07,650 --> 00:01:11,907
+and MySQL. And um probably
+
+28
+00:01:12,407 --> 00:01:14,060
+for everyone's benefit, none of that code
+
+29
+00:01:14,098 --> 00:01:16,123
+exists at all today. And and back then
+
+30
+00:01:16,623 --> 00:01:18,483
+there really wasn't— this was pre-GitHub—
+
+31
+00:01:18,983 --> 00:01:20,160
+there weren't really easy ways to even
+
+32
+00:01:20,200 --> 00:01:22,679
+share code with people, but Um, you know,
+
+33
+00:01:23,179 --> 00:01:24,651
+everything I did there lived on my own
+
+34
+00:01:25,151 --> 00:01:27,094
+machine and no one ever saw that. Uh, in
+
+35
+00:01:27,594 --> 00:01:28,741
+college I did a lot of interesting things.
+
+36
+00:01:29,241 --> 00:01:30,898
+I studied math and computer science. Um,
+
+37
+00:01:30,960 --> 00:01:34,390
+and all the interesting projects, at least
+
+38
+00:01:34,890 --> 00:01:36,010
+the ones that still live on from college,
+
+39
+00:01:36,210 --> 00:01:39,170
+only exist in this uh folder in my Dropbox
+
+40
+00:01:39,670 --> 00:01:42,090
+uh on my computer and no one no one's ever
+
+41
+00:01:42,590 --> 00:01:45,804
+seen the the C++ that's pasted in Word
+
+42
+00:01:46,304 --> 00:01:49,229
+documents. Um. Which is also probably a
+
+43
+00:01:49,729 --> 00:01:51,211
+good thing. But you know, so I I remember
+
+44
+00:01:51,711 --> 00:01:52,958
+doing this really interesting, um
+
+45
+00:01:53,458 --> 00:01:55,328
+interesting to me, report on approximation
+
+46
+00:01:55,828 --> 00:01:56,913
+methods for the traveling salesman
+
+47
+00:01:56,960 --> 00:02:00,399
+problem, um that if if I were doing
+
+48
+00:02:00,899 --> 00:02:01,697
+it again today, I would really like to be
+
+49
+00:02:02,197 --> 00:02:02,792
+able to share with the world because I
+
+50
+00:02:03,292 --> 00:02:03,988
+think more people would be interested in
+
+51
+00:02:04,488 --> 00:02:07,980
+it than just my professor. Um so this was
+
+52
+00:02:08,480 --> 00:02:09,960
+the first thing I ever put on grad on
+
+53
+00:02:10,460 --> 00:02:12,391
+GitHub when I was in grad school at NC
+
+54
+00:02:12,891 --> 00:02:15,767
+State. It's a Mathematica notebook on
+
+55
+00:02:16,267 --> 00:02:19,000
+simulated annealing. Tragically, GitHub
+
+56
+00:02:19,500 --> 00:02:22,224
+doesn't render Mathematica notebooks. But
+
+57
+00:02:22,724 --> 00:02:25,240
+as you look at this, you also notice
+
+58
+00:02:25,740 --> 00:02:27,231
+there's like- other than this description
+
+59
+00:02:27,731 --> 00:02:28,810
+in the math in the GitHub description
+
+60
+00:02:29,310 --> 00:02:30,720
+thing, class project to visualize
+
+61
+00:02:31,220 --> 00:02:32,987
+simulated annealing, there's nothing here
+
+62
+00:02:33,487 --> 00:02:34,811
+about how to run this, what dependencies
+
+63
+00:02:35,311 --> 00:02:37,734
+it might have, you know, what it might be
+
+64
+00:02:37,750 --> 00:02:39,253
+good for, how others might use it, how
+
+65
+00:02:39,753 --> 00:02:40,837
+others might even start to just look at
+
+66
+00:02:41,337 --> 00:02:42,554
+it. Because if you click on these Uh,
+
+67
+00:02:43,054 --> 00:02:45,560
+it's it's Mathematica notebooks are uh
+
+68
+00:02:46,290 --> 00:02:48,050
+less readable than like Jupyter Notebook
+
+69
+00:02:48,140 --> 00:02:50,780
+files, so it it it's essentially useless
+
+70
+00:02:50,840 --> 00:02:52,670
+to to anyone. Um,
+
+71
+00:02:54,080 --> 00:02:57,370
+and really the whole premise of
+
+72
+00:02:57,870 --> 00:02:58,954
+my talk here is that this doesn't really
+
+73
+00:02:59,454 --> 00:03:01,146
+have to be the case, and and it doesn't
+
+74
+00:03:01,646 --> 00:03:04,010
+need to be the case for you. Um, and and
+
+75
+00:03:04,510 --> 00:03:05,653
+the other side of that is this was
+
+76
+00:03:06,153 --> 00:03:07,157
+actually a pretty interesting thing. Like
+
+77
+00:03:07,657 --> 00:03:09,498
+so I implemented simulated annealing from
+
+78
+00:03:09,998 --> 00:03:12,680
+scratch, which isn't that hard, but um you
+
+79
+00:03:13,180 --> 00:03:13,891
+know it's it's neat to walk through. And
+
+80
+00:03:14,391 --> 00:03:15,406
+Mathematica has really powerful ways of
+
+81
+00:03:15,440 --> 00:03:17,480
+doing visualizations. And if I had taken
+
+82
+00:03:17,980 --> 00:03:18,699
+the time to figure out how to turn this
+
+83
+00:03:19,199 --> 00:03:21,527
+into HTML and like render GIFs, which is
+
+84
+00:03:22,027 --> 00:03:23,671
+really easy to do with Mathematica, this
+
+85
+00:03:24,171 --> 00:03:25,078
+could have been like a really cool thing
+
+86
+00:03:25,578 --> 00:03:27,128
+on my website for people to see. Instead,
+
+87
+00:03:27,628 --> 00:03:30,280
+it's this uh um GitHub project that has
+
+88
+00:03:30,780 --> 00:03:34,453
+one star, which you see is my star. Uh no
+
+89
+00:03:34,953 --> 00:03:35,816
+one's forked it, you know, no one's
+
+90
+00:03:36,316 --> 00:03:37,757
+watching it, you know, it. Probably no one
+
+91
+00:03:38,257 --> 00:03:39,430
+has ever looked at actually opened these
+
+92
+00:03:39,460 --> 00:03:42,460
+notebooks. Um, so,
+
+93
+00:03:43,670 --> 00:03:45,561
+uh, today, you know, I'm still figuring
+
+94
+00:03:46,061 --> 00:03:48,363
+all this out, but maybe arguably one of my
+
+95
+00:03:48,863 --> 00:03:51,270
+more successful projects is this uh little
+
+96
+00:03:51,770 --> 00:03:54,950
+tool for helping you deploy um a Python
+
+97
+00:03:54,970 --> 00:03:58,070
+bot to AWS Lambda, uh which allows you to
+
+98
+00:03:58,370 --> 00:04:00,535
+basically- I'm sorry, a Twitter bot using
+
+99
+00:04:00,580 --> 00:04:02,920
+Python to AWS Lambda, which allows you to
+
+100
+00:04:03,250 --> 00:04:05,014
+to have a Twitter bot that doesn't need a
+
+101
+00:04:05,514 --> 00:04:08,880
+server to run on. Um, and a small number
+
+102
+00:04:09,380 --> 00:04:11,060
+of people have found it very happy- have
+
+103
+00:04:11,560 --> 00:04:13,753
+been very happy using it and have found it
+
+104
+00:04:14,253 --> 00:04:18,090
+very useful. Um, and in in
+
+105
+00:04:18,750 --> 00:04:21,532
+uh some part, that's just because I I've
+
+106
+00:04:22,032 --> 00:04:23,540
+learned how to do this better, and people
+
+107
+00:04:24,040 --> 00:04:26,228
+are uh benefiting from the things I've
+
+108
+00:04:26,728 --> 00:04:28,220
+learned of how to how to share projects.
+
+109
+00:04:28,950 --> 00:04:30,462
+If anyone wants to see these slides, by
+
+110
+00:04:30,962 --> 00:04:31,590
+the way, the link in the bottom left
+
+111
+00:04:31,690 --> 00:04:34,400
+corner— these are on Google Slides— you
+
+112
+00:04:34,420 --> 00:04:36,155
+can pull this right up. I'm gonna have a
+
+113
+00:04:36,655 --> 00:04:38,296
+bunch of links here coming up, and so even
+
+114
+00:04:38,796 --> 00:04:40,550
+later you might want to pull that up.
+
+115
+00:04:40,860 --> 00:04:44,883
+bit.ly/pydata2016. So this
+
+116
+00:04:45,383 --> 00:04:46,607
+is again my premise is I suspect if
+
+117
+00:04:47,107 --> 00:04:49,107
+anyone's here at PyData, you also do
+
+118
+00:04:49,607 --> 00:04:50,644
+interesting things. You've done some sort
+
+119
+00:04:51,144 --> 00:04:52,741
+of interesting data analysis. Maybe even
+
+120
+00:04:53,241 --> 00:04:55,354
+you've just done sort of a a toy problem,
+
+121
+00:04:55,854 --> 00:04:57,640
+but you've done visualizations that
+
+122
+00:04:57,930 --> 00:04:59,461
+differently from someone how someone else
+
+123
+00:04:59,961 --> 00:05:01,522
+has done it, or uh you have your own
+
+124
+00:05:02,022 --> 00:05:04,070
+special domain that you work in, and uh
+
+125
+00:05:04,570 --> 00:05:06,003
+there's some open dataset that you've
+
+126
+00:05:06,503 --> 00:05:07,370
+looked at that people aren't really
+
+127
+00:05:08,430 --> 00:05:10,878
+looking at in a more public way, and um
+
+128
+00:05:11,378 --> 00:05:13,539
+you're you're potentially doing all that
+
+129
+00:05:14,039 --> 00:05:14,964
+on your computer and maybe telling your
+
+130
+00:05:15,464 --> 00:05:16,784
+classmate or coworker about it, but no
+
+131
+00:05:17,284 --> 00:05:18,713
+one's really getting to see it. So if you
+
+132
+00:05:19,213 --> 00:05:20,870
+take away one thing from this talk, My
+
+133
+00:05:21,370 --> 00:05:24,429
+desire would be for you to have uh some
+
+134
+00:05:24,929 --> 00:05:26,270
+more confidence to take the kinds of
+
+135
+00:05:26,280 --> 00:05:28,110
+things that you probably do in your free
+
+136
+00:05:28,610 --> 00:05:29,748
+time, because because they're the things I
+
+137
+00:05:30,248 --> 00:05:32,220
+do in my free time, and share those with
+
+138
+00:05:32,250 --> 00:05:34,177
+the broader audience. Um and the rest of
+
+139
+00:05:34,677 --> 00:05:36,042
+this talk is just trying to give you a
+
+140
+00:05:36,542 --> 00:05:38,391
+little bit of what I've learned uh of
+
+141
+00:05:38,520 --> 00:05:40,070
+things that are valuable to make that
+
+142
+00:05:40,110 --> 00:05:43,381
+happen. Um I'm not gonna go into a
+
+143
+00:05:43,881 --> 00:05:45,710
+lot of the technical details. Largely,
+
+144
+00:05:46,210 --> 00:05:47,360
+the takeaways here are gonna be things
+
+145
+00:05:47,860 --> 00:05:48,820
+that you can go and learn further in your
+
+146
+00:05:48,880 --> 00:05:50,299
+free time, and I've tried to provide some
+
+147
+00:05:50,300 --> 00:05:52,200
+links to help you with that.
+
+148
+00:05:53,630 --> 00:05:55,360
+The first thing is the reality is you just
+
+149
+00:05:55,860 --> 00:05:57,780
+need to learn how to use Git. And Git is a
+
+150
+00:05:58,280 --> 00:06:00,320
+difficult thing to use, um but but you
+
+151
+00:06:00,820 --> 00:06:02,275
+really need to know how to use it. And I
+
+152
+00:06:02,775 --> 00:06:04,807
+procrastinated for a long time for doing
+
+153
+00:06:05,307 --> 00:06:08,684
+that, um but it it's how um software is
+
+154
+00:06:09,184 --> 00:06:12,747
+exchanged these days. Um so
+
+155
+00:06:13,247 --> 00:06:14,880
+even in your personal projects, you should
+
+156
+00:06:15,380 --> 00:06:17,633
+try to think about learning to use Git in
+
+157
+00:06:18,133 --> 00:06:20,597
+a in a way that in the future, you know,
+
+158
+00:06:21,097 --> 00:06:21,937
+if you're not using it with other people
+
+159
+00:06:22,437 --> 00:06:24,150
+right now, start to learn about how you
+
+160
+00:06:24,650 --> 00:06:25,610
+could use it in a way that you could
+
+161
+00:06:26,110 --> 00:06:27,190
+eventually work well with other people.
+
+162
+00:06:27,605 --> 00:06:29,130
+Um, because it's really easy to use it in
+
+163
+00:06:29,630 --> 00:06:31,250
+a very sloppy way on your own, um, that
+
+164
+00:06:31,270 --> 00:06:34,245
+isn't gonna um work well when you need to
+
+165
+00:06:34,745 --> 00:06:36,810
+use it with the team. Code School has um
+
+166
+00:06:37,960 --> 00:06:40,160
+some tutorials. The the first one is free
+
+167
+00:06:40,560 --> 00:06:42,210
+that you can walk through on how to use
+
+168
+00:06:42,220 --> 00:06:43,950
+Git. It's an interactive tutorial on their
+
+169
+00:06:44,450 --> 00:06:45,926
+website. I think these other ones you have
+
+170
+00:06:45,970 --> 00:06:48,204
+to pay for, but um just that is a really
+
+171
+00:06:48,704 --> 00:06:52,221
+good start. Uh this GIF is
+
+172
+00:06:52,721 --> 00:06:55,210
+relevant to anyone who's ever used Git,
+
+173
+00:06:55,378 --> 00:06:59,090
+no doubt. Uh and a great TV show. But uh
+
+174
+00:07:00,430 --> 00:07:02,528
+something that confused me way longer than
+
+175
+00:07:03,028 --> 00:07:03,943
+I I would really like to admit is
+
+176
+00:07:04,443 --> 00:07:05,460
+understanding the difference between Git
+
+177
+00:07:05,530 --> 00:07:08,595
+and GitHub. Um and so understanding that
+
+178
+00:07:09,095 --> 00:07:10,889
+is gonna be also really important for you
+
+179
+00:07:11,389 --> 00:07:14,529
+and um That that could be a whole
+
+180
+00:07:15,029 --> 00:07:17,672
+talk on itself, but GitHub also has a a
+
+181
+00:07:18,172 --> 00:07:21,110
+nice page on uh how to use GitHub. Um but
+
+182
+00:07:21,190 --> 00:07:23,244
+but basically GitHub is built on top of
+
+183
+00:07:23,280 --> 00:07:26,186
+Git, and it's a a remote repository for
+
+184
+00:07:26,686 --> 00:07:30,132
+managing uh your source code. Um but Git
+
+185
+00:07:30,160 --> 00:07:33,034
+could could communicate with um all kinds
+
+186
+00:07:33,534 --> 00:07:35,634
+of different um remote repositories like
+
+187
+00:07:35,690 --> 00:07:38,356
+Bitbucket or lots of other things. Even
+
+188
+00:07:38,856 --> 00:07:41,012
+Heroku, if you deploy a website to Heroku,
+
+189
+00:07:41,512 --> 00:07:43,720
+basically functions in that way. But
+
+190
+00:07:43,990 --> 00:07:46,580
+GitHub is what people use, um and and you
+
+191
+00:07:47,080 --> 00:07:49,595
+really just need to know about it. Um to
+
+192
+00:07:50,095 --> 00:07:51,268
+go back to the the title of this talk,
+
+193
+00:07:51,768 --> 00:07:53,600
+making your GitHub the best resume it can
+
+194
+00:07:54,100 --> 00:07:56,226
+be, that was a little bit designed to draw
+
+195
+00:07:56,726 --> 00:07:57,972
+you in here. There's a lot of controversy
+
+196
+00:07:58,472 --> 00:07:59,540
+over that idea of your like your GitHub as
+
+197
+00:07:59,580 --> 00:08:01,673
+a as a resume. If you look at my GitHub,
+
+198
+00:08:02,173 --> 00:08:05,206
+it's like 90% unfinished projects. Uh,
+
+199
+00:08:05,706 --> 00:08:07,820
+which maybe actually reflects my work life
+
+200
+00:08:07,860 --> 00:08:10,755
+better than I would- more than I'd want to
+
+201
+00:08:11,255 --> 00:08:14,950
+admit. But uh, I don't know that GitHub
+
+202
+00:08:15,090 --> 00:08:17,110
+should really be considered your resume,
+
+203
+00:08:17,610 --> 00:08:18,610
+as people have said. But the reality is,
+
+204
+00:08:19,110 --> 00:08:20,417
+if you're interviewing for a job, people
+
+205
+00:08:20,917 --> 00:08:22,902
+are gonna go and look at it. Um, and so if
+
+206
+00:08:23,402 --> 00:08:25,823
+you can make it be attractive and inviting
+
+207
+00:08:26,323 --> 00:08:27,256
+and make it look like you're doing a lot
+
+208
+00:08:27,756 --> 00:08:29,670
+of interesting things versus, you know,
+
+209
+00:08:30,170 --> 00:08:32,471
+one time you forked scikit-learn 5 years
+
+210
+00:08:32,971 --> 00:08:34,610
+ago, you know, I think that's worth doing.
+
+211
+00:08:34,830 --> 00:08:38,301
+Um, so it's it's ultimately to your
+
+212
+00:08:38,801 --> 00:08:41,650
+own benefit. Um, pull requests, you know,
+
+213
+00:08:42,150 --> 00:08:44,475
+just as an example, that's a a weird term.
+
+214
+00:08:44,975 --> 00:08:46,343
+If you don't know what that means, um,
+
+215
+00:08:46,843 --> 00:08:48,118
+just go out and start learning some of the
+
+216
+00:08:48,120 --> 00:08:49,700
+terminology around GitHub. And and
+
+217
+00:08:50,920 --> 00:08:52,350
+everyone here is smart enough to really
+
+218
+00:08:52,850 --> 00:08:54,520
+understand how it works. Um, but you just
+
+219
+00:08:55,020 --> 00:08:56,038
+have to force yourself to sit down and get
+
+220
+00:08:56,538 --> 00:08:58,580
+over the hump, I think. That was what was
+
+221
+00:08:58,600 --> 00:09:01,950
+true for me. Um,
+
+222
+00:09:03,130 --> 00:09:06,231
+so a next piece of advice uh that I have
+
+223
+00:09:06,260 --> 00:09:07,690
+for you as you're thinking about a
+
+224
+00:09:08,190 --> 00:09:10,685
+project, um you're you're analyzing some
+
+225
+00:09:11,185 --> 00:09:13,123
+interesting data over the weekend and you
+
+226
+00:09:13,623 --> 00:09:15,178
+just did it for your own curiosity, you
+
+227
+00:09:15,678 --> 00:09:17,280
+you pulled a dataset, um think about
+
+228
+00:09:17,780 --> 00:09:19,233
+writing a README to go with that. And
+
+229
+00:09:19,733 --> 00:09:21,980
+there's actually this interesting um idea
+
+230
+00:09:22,480 --> 00:09:24,608
+that people have called README-driven
+
+231
+00:09:25,108 --> 00:09:28,674
+development. The idea there is- you
+
+232
+00:09:29,174 --> 00:09:30,069
+know, so people talk about test-driven
+
+233
+00:09:30,569 --> 00:09:31,136
+development and all these different
+
+234
+00:09:31,210 --> 00:09:33,138
+things- but the idea there is go write
+
+235
+00:09:33,638 --> 00:09:37,497
+down clearly and and and in paragraphs
+
+236
+00:09:37,997 --> 00:09:38,916
+what you're trying to do and what this
+
+237
+00:09:39,416 --> 00:09:40,148
+thing that you're working on is trying to
+
+238
+00:09:40,648 --> 00:09:42,247
+accomplish. And you'll find it's also very
+
+239
+00:09:42,747 --> 00:09:45,973
+helpful just for uh moving you forward in
+
+240
+00:09:46,473 --> 00:09:48,274
+your own project, and it's also gonna be
+
+241
+00:09:48,774 --> 00:09:49,649
+valuable for other people who are looking
+
+242
+00:09:50,149 --> 00:09:53,240
+at your project later on. So think about,
+
+243
+00:09:53,590 --> 00:09:54,464
+you know, you're working on some
+
+244
+00:09:54,964 --> 00:09:55,674
+interesting code. You're working on this
+
+245
+00:09:56,174 --> 00:09:57,942
+simulated annealing project. Write 3
+
+246
+00:09:58,442 --> 00:10:00,465
+paragraphs about what it does. Put a
+
+247
+00:10:00,965 --> 00:10:02,971
+heading that says, you know, installation
+
+248
+00:10:03,471 --> 00:10:05,193
+or dependencies, and write how you get it
+
+249
+00:10:05,693 --> 00:10:07,410
+to run, and then say, oh, here's here's
+
+250
+00:10:07,910 --> 00:10:10,280
+how you can see the example code. And in
+
+251
+00:10:10,780 --> 00:10:12,526
+15 minutes you have something that makes
+
+252
+00:10:13,026 --> 00:10:14,580
+your project go from basically being
+
+253
+00:10:15,080 --> 00:10:16,123
+useless to other people to at least
+
+254
+00:10:16,623 --> 00:10:17,640
+allowing other people to know if it's
+
+255
+00:10:18,140 --> 00:10:18,850
+something that might be valuable to them.
+
+256
+00:10:21,110 --> 00:10:22,870
+Maybe show some example output from your
+
+257
+00:10:22,920 --> 00:10:25,890
+code if that's an appropriate thing. If if
+
+258
+00:10:26,390 --> 00:10:27,743
+something's a toy project, it's okay to
+
+259
+00:10:28,243 --> 00:10:29,343
+express that. Say, hey, I just worked on
+
+260
+00:10:29,843 --> 00:10:32,010
+this just to teach myself this. You don't
+
+261
+00:10:32,510 --> 00:10:34,060
+want to use this in production. But just
+
+262
+00:10:34,200 --> 00:10:36,446
+just declare kind of what people what
+
+263
+00:10:36,946 --> 00:10:38,666
+you're doing. Um and put it in a file
+
+264
+00:10:39,166 --> 00:10:40,622
+called README.md, and when people load
+
+265
+00:10:41,122 --> 00:10:43,180
+your GitHub profile, that's gonna show up
+
+266
+00:10:43,200 --> 00:10:45,180
+right on the the front of the project.
+
+267
+00:10:46,740 --> 00:10:48,773
+This is a link to, I think, the original
+
+268
+00:10:49,273 --> 00:10:51,248
+article, this idea of README-driven
+
+269
+00:10:51,748 --> 00:10:53,349
+development. It's worth reading. There are
+
+270
+00:10:53,849 --> 00:10:55,540
+some other people who have written along
+
+271
+00:10:56,040 --> 00:10:58,000
+the same lines. Um,
+
+272
+00:10:58,910 --> 00:11:01,888
+if you're putting software online, uh the
+
+273
+00:11:02,388 --> 00:11:04,494
+reality is you you should seriously
+
+274
+00:11:04,994 --> 00:11:07,112
+consider licensing it. And I am definitely
+
+275
+00:11:07,612 --> 00:11:09,442
+not a lawyer, but as best as I understand
+
+276
+00:11:09,942 --> 00:11:12,034
+it, if if you put software online and it
+
+277
+00:11:12,534 --> 00:11:14,089
+has no license, in the United States it's
+
+278
+00:11:14,589 --> 00:11:15,795
+considered copyrighted and no one can
+
+279
+00:11:16,295 --> 00:11:17,930
+actually use your code. And it's
+
+280
+00:11:18,030 --> 00:11:19,540
+potentially illegal for someone to even
+
+281
+00:11:19,580 --> 00:11:20,940
+copy and paste a little snippet of your
+
+282
+00:11:20,980 --> 00:11:23,123
+code. You probably don't want that to be
+
+283
+00:11:23,623 --> 00:11:26,671
+the case. Um, and so you can license it by
+
+284
+00:11:27,171 --> 00:11:28,983
+attaching a license file to it. I think
+
+285
+00:11:29,483 --> 00:11:31,037
+this is an official GitHub site, uh,
+
+286
+00:11:31,537 --> 00:11:34,078
+chooselicense.com. If I'm not 100% sure of
+
+287
+00:11:34,578 --> 00:11:37,590
+that. My- well,
+
+288
+00:11:39,270 --> 00:11:43,064
+this is- my
+
+289
+00:11:43,564 --> 00:11:44,825
+animation is defeating me, but this is a
+
+290
+00:11:45,325 --> 00:11:47,158
+license I have on one of my project notes
+
+291
+00:11:47,658 --> 00:11:49,723
+on Dirichlet processes. This is an MIT
+
+292
+00:11:50,223 --> 00:11:52,036
+license, and to add a license to GitHub,
+
+293
+00:11:52,536 --> 00:11:53,780
+all you're doing is copying and pasting
+
+294
+00:11:53,800 --> 00:11:55,275
+text basically into a file called
+
+295
+00:11:55,290 --> 00:11:56,836
+license.md. That's considered the
+
+296
+00:11:57,336 --> 00:11:58,930
+acceptable way to to license some
+
+297
+00:11:58,960 --> 00:11:59,410
+software.
+
+298
+00:12:02,440 --> 00:12:05,110
+Let's see if I can get to that link.
+
+299
+00:12:09,120 --> 00:12:09,490
+Well,
+
+300
+00:12:13,780 --> 00:12:16,382
+chooselicense.com is going to walk you
+
+301
+00:12:16,440 --> 00:12:17,970
+through how you can choose a license to
+
+302
+00:12:18,070 --> 00:12:20,580
+put with your with your project. Um,
+
+303
+00:12:22,100 --> 00:12:23,550
+you can read through it for yourself, but
+
+304
+00:12:24,050 --> 00:12:25,039
+it's a really helpful way to get started.
+
+305
+00:12:25,539 --> 00:12:26,768
+It tells you some projects that have
+
+306
+00:12:27,268 --> 00:12:29,310
+various licenses. If nothing else, you can
+
+307
+00:12:29,810 --> 00:12:33,670
+put a- you can put a public
+
+308
+00:12:34,170 --> 00:12:36,800
+domain license. I guess on here they have
+
+309
+00:12:37,980 --> 00:12:40,050
+an unlicensed, but you can declare on your
+
+310
+00:12:40,060 --> 00:12:41,950
+in your code, put some text in and say,
+
+311
+00:12:42,450 --> 00:12:43,407
+you can use this for whatever you want.
+
+312
+00:12:43,907 --> 00:12:44,753
+You can make money off this. You don't
+
+313
+00:12:45,253 --> 00:12:46,763
+even have to attribute it to me. Um, you
+
+314
+00:12:46,790 --> 00:12:48,420
+should you could consider doing something
+
+315
+00:12:48,920 --> 00:12:49,590
+like that. I've done that with some
+
+316
+00:12:49,600 --> 00:12:52,982
+projects. Um,
+
+317
+00:12:53,482 --> 00:12:57,077
+it's a small thing, but it it um It's
+
+318
+00:12:57,577 --> 00:12:58,940
+a potentially a very important thing and
+
+319
+00:12:59,010 --> 00:13:02,219
+uh it potentially allows people to use the
+
+320
+00:13:02,719 --> 00:13:03,490
+things that you're working on and the
+
+321
+00:13:03,510 --> 00:13:05,240
+things that they're working on and you
+
+322
+00:13:05,360 --> 00:13:06,853
+could require them to attribute them back
+
+323
+00:13:06,870 --> 00:13:09,260
+to you and it makes you look good and and
+
+324
+00:13:09,990 --> 00:13:15,680
+maybe makes everyone win. Um so
+
+325
+00:13:15,800 --> 00:13:19,431
+uh another valuable thing you can do is
+
+326
+00:13:19,931 --> 00:13:23,430
+include some runnable examples. Including
+
+327
+00:13:23,930 --> 00:13:25,433
+IPython or Jupyter Notebooks is something
+
+328
+00:13:25,440 --> 00:13:28,060
+people have been doing a lot recently.
+
+329
+00:13:28,420 --> 00:13:32,093
+Um, there may be some limitations to that,
+
+330
+00:13:32,593 --> 00:13:35,304
+um, but uh I think it can be a really
+
+331
+00:13:35,804 --> 00:13:39,480
+nice, um, a nice thing. A limitation is,
+
+332
+00:13:39,980 --> 00:13:43,600
+um, for example, they don't uh diff very
+
+333
+00:13:44,100 --> 00:13:46,202
+well in your Git thing, so it's hard to to
+
+334
+00:13:46,702 --> 00:13:48,170
+do version history on a on a notebook.
+
+335
+00:13:48,490 --> 00:13:50,840
+Another thing is if you have a notebook,
+
+336
+00:13:50,910 --> 00:13:52,255
+and I guess this is true with any
+
+337
+00:13:52,755 --> 00:13:54,510
+examples, but your your notebook could get
+
+338
+00:13:55,010 --> 00:13:55,710
+out of date with the rest of your
+
+339
+00:13:56,210 --> 00:13:57,708
+projects. You have to force yourself to
+
+340
+00:13:58,208 --> 00:13:59,250
+update your examples as you're updating
+
+341
+00:13:59,270 --> 00:14:03,370
+your code. Um, but all
+
+342
+00:14:03,820 --> 00:14:06,088
+all that to say, I I I think it's it's a
+
+343
+00:14:06,588 --> 00:14:07,930
+really nice way to do this. A project I
+
+344
+00:14:08,430 --> 00:14:12,286
+really like um is PyLDAvis.
+
+345
+00:14:12,786 --> 00:14:15,186
+So this is a way for visualizing um Latent
+
+346
+00:14:15,686 --> 00:14:18,715
+Dirichlet Allocation topic models. It's
+
+347
+00:14:19,215 --> 00:14:20,340
+ways of looking at categories of text.
+
+348
+00:14:20,890 --> 00:14:25,120
+It's based on an R package, but um it's
+
+349
+00:14:25,260 --> 00:14:28,767
+uh a a guy named Ben Maabie out of Utah uh
+
+350
+00:14:29,267 --> 00:14:31,586
+writes this, and it's uh you can just go
+
+351
+00:14:32,086 --> 00:14:32,945
+pip install it, and then you can get
+
+352
+00:14:33,445 --> 00:14:35,026
+really beautiful visualizations of your
+
+353
+00:14:35,050 --> 00:14:38,470
+topics and topic models. But um so
+
+354
+00:14:39,360 --> 00:14:40,946
+to start with, you know, you load this
+
+355
+00:14:40,990 --> 00:14:42,818
+GitHub page, and he has this really nice
+
+356
+00:14:43,318 --> 00:14:45,230
+README. So Everything you're seeing here
+
+357
+00:14:45,760 --> 00:14:49,930
+um is just text in his his
+
+358
+00:14:50,430 --> 00:14:54,410
+README file. Um you
+
+359
+00:14:54,480 --> 00:14:56,317
+can see the raw file, right? So this is
+
+360
+00:14:56,817 --> 00:14:58,364
+just the text file that he has as a
+
+361
+00:14:58,864 --> 00:15:01,590
+README. It's a restructured text file.
+
+362
+00:15:02,120 --> 00:15:05,536
+Um and GitHub is gonna render that on
+
+363
+00:15:06,036 --> 00:15:08,300
+the the front page of uh his project. So
+
+364
+00:15:09,440 --> 00:15:10,944
+If this was me a few years ago, I would
+
+365
+00:15:11,444 --> 00:15:12,340
+have done this thing and had all this nice
+
+366
+00:15:12,420 --> 00:15:13,720
+code and then you would have loaded this
+
+367
+00:15:13,930 --> 00:15:15,500
+and you would have just seen this big
+
+368
+00:15:16,000 --> 00:15:16,962
+index of all the code that's available
+
+369
+00:15:17,462 --> 00:15:18,526
+here. And I would have written nothing
+
+370
+00:15:19,026 --> 00:15:21,444
+about how um you use it or how you run it
+
+371
+00:15:21,944 --> 00:15:23,040
+and it would have been useless to to
+
+372
+00:15:23,180 --> 00:15:25,464
+everyone. But if you put a README file,
+
+373
+00:15:25,964 --> 00:15:27,220
+then GitHub renders it. You know, you you
+
+374
+00:15:27,240 --> 00:15:28,778
+can look quickly and see what this thing
+
+375
+00:15:29,278 --> 00:15:32,401
+is supposed to do. Um, you know, even has
+
+376
+00:15:32,901 --> 00:15:34,596
+a badge showing that it's on PyPI so you
+
+377
+00:15:35,096 --> 00:15:36,720
+can pip install it. A badge showing his
+
+378
+00:15:36,790 --> 00:15:38,610
+build is failing on Travis or something,
+
+379
+00:15:39,260 --> 00:15:41,299
+and that his docs are updated on Read the
+
+380
+00:15:41,799 --> 00:15:43,650
+Docs. You can learn how to do these things
+
+381
+00:15:44,150 --> 00:15:47,603
+so they update automatically. His README
+
+382
+00:15:48,103 --> 00:15:48,974
+has really nice instructions on how to
+
+383
+00:15:49,474 --> 00:15:51,448
+install, and he doesn't have really
+
+384
+00:15:51,948 --> 00:15:53,190
+thorough documentation on how this thing
+
+385
+00:15:53,690 --> 00:15:56,457
+works. I guess he- well, so he does have
+
+386
+00:15:56,480 --> 00:15:57,970
+basic documentation on Read the Docs.
+
+387
+00:15:58,073 --> 00:15:59,380
+Maybe it's actually better than I-
+
+388
+00:16:01,730 --> 00:16:04,728
+Remember- so it's not it's mostly just a
+
+389
+00:16:04,820 --> 00:16:07,469
+um a changelog that he has on Read the
+
+390
+00:16:07,969 --> 00:16:10,150
+Docs, but he's included this really nice
+
+391
+00:16:10,630 --> 00:16:12,480
+Jupyter Notebook which he links to, and
+
+392
+00:16:12,980 --> 00:16:14,650
+it's just a file committed in the uh
+
+393
+00:16:15,150 --> 00:16:18,440
+GitHub repository, and with text and code
+
+394
+00:16:18,940 --> 00:16:20,193
+he walks through how you use this project
+
+395
+00:16:20,270 --> 00:16:24,240
+that he has. Um so you
+
+396
+00:16:24,260 --> 00:16:27,627
+can— uh on nbviewer you can go
+
+397
+00:16:28,127 --> 00:16:28,872
+and just look at this thing, and on
+
+398
+00:16:29,372 --> 00:16:31,394
+nbviewer, unlike GitHub, renders the the
+
+399
+00:16:31,894 --> 00:16:33,680
+JavaScript, so you can even see how it
+
+400
+00:16:34,180 --> 00:16:35,992
+visualizes the topics right on here. Uh
+
+401
+00:16:36,492 --> 00:16:37,705
+and then also you could download the
+
+402
+00:16:38,205 --> 00:16:39,220
+notebook and then you could interact with
+
+403
+00:16:39,250 --> 00:16:41,600
+it yourself. The code is available, so you
+
+404
+00:16:42,100 --> 00:16:43,430
+can rerun the notebook, you can modify it,
+
+405
+00:16:43,750 --> 00:16:45,499
+uh and learn from his examples. So there
+
+406
+00:16:45,590 --> 00:16:48,046
+it's a very interactive way to understand
+
+407
+00:16:48,546 --> 00:16:51,754
+the code. So, um you know, you're doing
+
+408
+00:16:52,254 --> 00:16:53,536
+something, some interesting data
+
+409
+00:16:54,036 --> 00:16:55,752
+visualization or training a machine
+
+410
+00:16:56,252 --> 00:16:57,573
+learning model or something in your own
+
+411
+00:16:58,073 --> 00:16:59,070
+free time or looking at data in a new way,
+
+412
+00:16:59,570 --> 00:17:01,361
+you put together um this notebook and then
+
+413
+00:17:01,861 --> 00:17:04,290
+you can put that online and other people
+
+414
+00:17:04,700 --> 00:17:06,790
+um can go and download that and and look
+
+415
+00:17:07,290 --> 00:17:10,510
+into it. There's another project uh called
+
+416
+00:17:11,010 --> 00:17:14,550
+Binder, which actually— um Binder
+
+417
+00:17:15,050 --> 00:17:16,300
+allows you to add a badge right onto
+
+418
+00:17:16,310 --> 00:17:18,778
+GitHub, and when you click it, it spins up
+
+419
+00:17:19,278 --> 00:17:20,305
+a virtual machine that allows you to
+
+420
+00:17:20,805 --> 00:17:23,514
+interact with the the notebook without
+
+421
+00:17:24,014 --> 00:17:25,809
+even cloning it to your computer. Um so
+
+422
+00:17:26,309 --> 00:17:30,889
+this is mybinder.org. Um they
+
+423
+00:17:31,389 --> 00:17:34,710
+have some example
+
+424
+00:17:35,210 --> 00:17:40,579
+projects. Um so
+
+425
+00:17:41,149 --> 00:17:43,089
+on the on the README there's a button that
+
+426
+00:17:43,589 --> 00:17:45,130
+says Launch Binder. I don't know if this
+
+427
+00:17:45,159 --> 00:17:46,639
+will we can get this to start in time or
+
+428
+00:17:47,139 --> 00:17:48,479
+not, but it's actually going to create a
+
+429
+00:17:48,979 --> 00:17:51,272
+virtual machine Install the dependencies,
+
+430
+00:17:51,772 --> 00:17:52,728
+the Python dependencies, using the
+
+431
+00:17:53,228 --> 00:17:55,225
+requirements file, and then launch the
+
+432
+00:17:55,725 --> 00:17:57,160
+notebook right here for you to see.
+
+433
+00:18:01,670 --> 00:18:03,528
+So you can imagine, again, back to my
+
+434
+00:18:04,028 --> 00:18:05,469
+terrible example from grad school, I did
+
+435
+00:18:05,969 --> 00:18:07,043
+this really cool thing to turn in to my
+
+436
+00:18:07,543 --> 00:18:09,194
+professor, and I probably got a fine grade
+
+437
+00:18:09,694 --> 00:18:11,622
+on it. That's fine. That's basically as
+
+438
+00:18:12,122 --> 00:18:14,120
+far as it went. Um, but if I had done it
+
+439
+00:18:14,620 --> 00:18:16,545
+in a language that wasn't proprietary and
+
+440
+00:18:17,045 --> 00:18:19,630
+I had known more and been motivated more
+
+441
+00:18:20,130 --> 00:18:21,840
+of how to share this, I could have taken
+
+442
+00:18:22,250 --> 00:18:25,307
+this thing and had a link to it straight
+
+443
+00:18:25,320 --> 00:18:27,356
+from my about me page on my blog or put it
+
+444
+00:18:27,856 --> 00:18:29,018
+on my Twitter or LinkedIn or something and
+
+445
+00:18:29,518 --> 00:18:30,771
+then a few years down the road I'm
+
+446
+00:18:31,271 --> 00:18:32,440
+applying for a job and people go, you
+
+447
+00:18:32,560 --> 00:18:33,880
+know, start clicking on it like, oh, this
+
+448
+00:18:34,380 --> 00:18:35,436
+guy's really smart, he knows how to
+
+449
+00:18:35,936 --> 00:18:37,190
+implement simulated annealing himself.
+
+450
+00:18:37,830 --> 00:18:42,040
+Um, instead of, oh, here's this huge
+
+451
+00:18:42,080 --> 00:18:44,330
+file that is meaningless to me. Um,
+
+452
+00:18:44,830 --> 00:18:49,430
+right, so we can now uh like
+
+453
+00:18:49,440 --> 00:18:51,110
+look straight in this binder file. So you
+
+454
+00:18:51,130 --> 00:18:52,482
+could you could do this with your own
+
+455
+00:18:52,982 --> 00:18:54,538
+project as long as it can install the
+
+456
+00:18:55,038 --> 00:18:57,722
+dependencies from pip. Um, it's really
+
+457
+00:18:58,222 --> 00:19:00,783
+cool, very powerful uh thing, very
+
+458
+00:19:01,283 --> 00:19:03,450
+powerful way to work. Um,
+
+459
+00:19:04,680 --> 00:19:06,273
+all right, so this is a a really important
+
+460
+00:19:06,773 --> 00:19:09,610
+thing and also should be a talk or uh a
+
+461
+00:19:10,110 --> 00:19:12,746
+seminar or a class on itself, but I think
+
+462
+00:19:13,246 --> 00:19:15,820
+in working on your side projects you
+
+463
+00:19:16,320 --> 00:19:19,065
+really need to to think about always being
+
+464
+00:19:19,565 --> 00:19:21,163
+engineering that software. And what I mean
+
+465
+00:19:21,663 --> 00:19:23,730
+by that is it's very tempting for us to
+
+466
+00:19:24,020 --> 00:19:25,432
+write something thinking we're the only
+
+467
+00:19:25,932 --> 00:19:27,836
+one who's ever gonna see it. Um and so I
+
+468
+00:19:28,336 --> 00:19:31,596
+can use x or xx and then like xxx is all
+
+469
+00:19:32,096 --> 00:19:34,830
+my variable names or x and y and z and um
+
+470
+00:19:36,470 --> 00:19:39,371
+you know, write these horrific nested list
+
+471
+00:19:39,871 --> 00:19:41,246
+comprehensions in Python that that no
+
+472
+00:19:41,746 --> 00:19:43,610
+one's ever gonna be able to dissect. Um,
+
+473
+00:19:44,210 --> 00:19:47,450
+but I I I think it's it's really worth um
+
+474
+00:19:47,940 --> 00:19:50,040
+thinking- I mean, it's almost a
+
+475
+00:19:50,540 --> 00:19:51,680
+self-fulfilling prophecy, right? No one's
+
+476
+00:19:52,180 --> 00:19:53,177
+gonna see this software. You're probably
+
+477
+00:19:53,677 --> 00:19:55,211
+gonna end up writing it in a way that
+
+478
+00:19:55,711 --> 00:19:56,508
+you're not ever gonna be able to share it
+
+479
+00:19:57,008 --> 00:19:57,647
+with anyone because it's gonna be
+
+480
+00:19:58,147 --> 00:20:01,389
+incomprehensible. Um. At the same
+
+481
+00:20:01,889 --> 00:20:03,490
+time, in your work, if you're if you're
+
+482
+00:20:03,990 --> 00:20:05,469
+out of school and you do something like
+
+483
+00:20:05,969 --> 00:20:08,590
+that in in your work, it's like a a joke
+
+484
+00:20:09,090 --> 00:20:10,031
+to say no one's ever gonna see it. At some
+
+485
+00:20:10,050 --> 00:20:11,290
+point you're gonna have to hand that off
+
+486
+00:20:11,315 --> 00:20:15,340
+to someone else. Um so my
+
+487
+00:20:15,840 --> 00:20:17,310
+recommendation is is even when you're
+
+488
+00:20:17,810 --> 00:20:18,560
+doing something on the side or something
+
+489
+00:20:18,600 --> 00:20:20,654
+quick, like try to be thinking about how
+
+490
+00:20:21,154 --> 00:20:24,121
+to um write that using good engineering
+
+491
+00:20:24,621 --> 00:20:26,791
+principles. A huge thing that we all do is
+
+492
+00:20:26,880 --> 00:20:29,990
+is have these magic constants. So we um
+
+493
+00:20:30,350 --> 00:20:31,716
+the worst example of this is we have
+
+494
+00:20:31,730 --> 00:20:33,890
+hard-coded file paths all throughout
+
+495
+00:20:34,170 --> 00:20:35,812
+something. So we need this data, and so we
+
+496
+00:20:36,312 --> 00:20:37,760
+just have these hard-coded file paths. So
+
+497
+00:20:38,260 --> 00:20:41,050
+that is impossible for it to run on any
+
+498
+00:20:41,550 --> 00:20:42,533
+other machine that doesn't have the exact
+
+499
+00:20:42,580 --> 00:20:44,427
+same username and file structure as your
+
+500
+00:20:44,927 --> 00:20:46,348
+computer, right? So if nothing else,
+
+501
+00:20:46,848 --> 00:20:48,418
+think about, hey, I'm not going to
+
+502
+00:20:48,918 --> 00:20:50,248
+hard-code these file paths. I'm gonna put
+
+503
+00:20:50,748 --> 00:20:52,144
+the file paths as a defined constant at
+
+504
+00:20:52,644 --> 00:20:53,693
+the top of my code. So if nothing else,
+
+505
+00:20:54,193 --> 00:20:55,590
+people can just come in and change that
+
+506
+00:20:55,620 --> 00:20:59,670
+constant and then run it. Um, or just uh
+
+507
+00:21:00,170 --> 00:21:01,746
+another example of a magic constant, just
+
+508
+00:21:02,246 --> 00:21:03,750
+like using numbers that make sense to you,
+
+509
+00:21:04,250 --> 00:21:05,977
+but they don't- someone else reading it
+
+510
+00:21:06,477 --> 00:21:08,397
+might not understand it. So give your
+
+511
+00:21:08,897 --> 00:21:09,848
+numbers a name by assigning them to a
+
+512
+00:21:10,348 --> 00:21:11,543
+variable and then use them or something
+
+513
+00:21:12,043 --> 00:21:13,650
+like that. Use descriptive variable names.
+
+514
+00:21:14,000 --> 00:21:16,950
+Um, we've all written things with really
+
+515
+00:21:17,450 --> 00:21:19,185
+bad uh single-character variable names and
+
+516
+00:21:19,270 --> 00:21:21,903
+and other bad things. Um. Think about
+
+517
+00:21:22,403 --> 00:21:24,328
+writing reusable code. Put things into
+
+518
+00:21:24,828 --> 00:21:26,370
+functions so that you can call the
+
+519
+00:21:26,390 --> 00:21:28,740
+function instead of copying and pasting.
+
+520
+00:21:29,070 --> 00:21:32,339
+Just just kind of basic um things.
+
+521
+00:21:32,839 --> 00:21:34,614
+Force yourself to think about that, and as
+
+522
+00:21:35,114 --> 00:21:35,790
+you write things, you know, maybe it
+
+523
+00:21:36,290 --> 00:21:37,180
+doesn't make sense for you to write that
+
+524
+00:21:37,240 --> 00:21:39,358
+the first time, but but force yourself to
+
+525
+00:21:39,858 --> 00:21:40,893
+say, okay, I got this to work. Now I'm
+
+526
+00:21:41,393 --> 00:21:42,180
+gonna go back and try and put this in a
+
+527
+00:21:42,680 --> 00:21:44,116
+way that makes more logical sense or
+
+528
+00:21:44,616 --> 00:21:46,490
+that's more maintainable. Think about
+
+529
+00:21:46,990 --> 00:21:48,660
+writing more functions and use good names
+
+530
+00:21:49,160 --> 00:21:49,920
+for your functions instead of just writing
+
+531
+00:21:50,420 --> 00:21:52,680
+this 1,000-line script that doesn't call
+
+532
+00:21:52,750 --> 00:21:55,037
+any of your own functions. Split things up
+
+533
+00:21:55,537 --> 00:21:59,120
+into meaningful chunks. Um,
+
+534
+00:21:59,790 --> 00:22:04,270
+a paper was just put on um online
+
+535
+00:22:04,770 --> 00:22:05,652
+called "Good Enough Practices in
+
+536
+00:22:06,152 --> 00:22:08,049
+Scientific Computing." This would probably
+
+537
+00:22:08,549 --> 00:22:10,161
+be a valuable paper for a lot of um
+
+538
+00:22:10,661 --> 00:22:13,290
+people, but um they have a big outline of
+
+539
+00:22:13,360 --> 00:22:15,013
+of the points of their paper, and number 2
+
+540
+00:22:15,513 --> 00:22:20,048
+is uh um tips for software
+
+541
+00:22:20,548 --> 00:22:21,873
+engineering, essentially. Some of these
+
+542
+00:22:22,373 --> 00:22:23,050
+things we're already talking about: give
+
+543
+00:22:23,060 --> 00:22:25,507
+functions and variables meaningful names,
+
+544
+00:22:26,007 --> 00:22:30,067
+make dependencies uh explicit. Um this
+
+545
+00:22:30,567 --> 00:22:31,960
+is probably, you know, if you can consider
+
+546
+00:22:32,460 --> 00:22:33,580
+what you do scientific computing at all,
+
+547
+00:22:33,910 --> 00:22:36,480
+this is probably worth going through. I
+
+548
+00:22:36,520 --> 00:22:37,890
+guess once you turn on animations you
+
+549
+00:22:37,940 --> 00:22:40,778
+can't then click links, so maybe I just
+
+550
+00:22:40,810 --> 00:22:43,850
+don't know the Um.
+
+551
+00:22:54,820 --> 00:22:57,290
+Yeah. So here's that whole paper.
+
+552
+00:22:58,050 --> 00:22:58,620
+Um.
+
+553
+00:23:02,280 --> 00:23:04,368
+And that's just the second paragraph, and
+
+554
+00:23:04,868 --> 00:23:05,837
+it's a whole long paper. They flesh out
+
+555
+00:23:06,337 --> 00:23:08,186
+each point in that outline, and then The
+
+556
+00:23:08,686 --> 00:23:10,560
+outline has things on data management,
+
+557
+00:23:10,920 --> 00:23:12,534
+software collaboration, project
+
+558
+00:23:13,034 --> 00:23:14,366
+organization, keeping track of changes,
+
+559
+00:23:14,866 --> 00:23:15,890
+manuscripts, a lot of the things we've
+
+560
+00:23:15,930 --> 00:23:19,080
+been talking about here. Um, you know,
+
+561
+00:23:19,510 --> 00:23:21,552
+um, go and read through that and and teach
+
+562
+00:23:21,570 --> 00:23:22,992
+yourself that, and over time try and
+
+563
+00:23:23,492 --> 00:23:24,350
+implement more of those things in your own
+
+564
+00:23:24,370 --> 00:23:26,270
+practice. It's gonna pay off.
+
+565
+00:23:27,370 --> 00:23:28,960
+All of us are probably gonna end up
+
+566
+00:23:29,460 --> 00:23:30,957
+writing code for jobs in the future, even
+
+567
+00:23:31,457 --> 00:23:32,450
+if you're in school and you know maybe
+
+568
+00:23:32,950 --> 00:23:34,461
+you're not planning to be a software
+
+569
+00:23:34,961 --> 00:23:35,554
+engineer but you're planning to be a
+
+570
+00:23:36,054 --> 00:23:36,574
+scientist or something else, you're
+
+571
+00:23:37,074 --> 00:23:38,720
+probably gonna end up writing code. Um,
+
+572
+00:23:40,000 --> 00:23:42,673
+uh, I guess, you know, today is the day to
+
+573
+00:23:42,790 --> 00:23:46,390
+to to stop the uh generational bad
+
+574
+00:23:46,890 --> 00:23:47,528
+habit of writing terrible and
+
+575
+00:23:48,028 --> 00:23:49,708
+unmaintainable code that that we've all
+
+576
+00:23:50,208 --> 00:23:50,660
+learned in grad school.
+
+577
+00:23:53,450 --> 00:23:56,115
+Um, declare your dependencies. This is
+
+578
+00:23:56,615 --> 00:23:58,080
+actually uh something that's been
+
+579
+00:23:58,610 --> 00:24:00,687
+particularly frustrating to me at PyData.
+
+580
+00:24:01,187 --> 00:24:02,630
+I was at PyData New York City last year,
+
+581
+00:24:03,130 --> 00:24:06,070
+uh and people are doing tutorials and
+
+582
+00:24:06,570 --> 00:24:07,910
+they're putting their IPython notebooks
+
+583
+00:24:08,410 --> 00:24:09,832
+online and they're not even telling us
+
+584
+00:24:09,850 --> 00:24:11,750
+what version of Python they're using,
+
+585
+00:24:11,850 --> 00:24:13,798
+right? So we have two different versions
+
+586
+00:24:14,298 --> 00:24:15,620
+of the language that the syntax isn't even
+
+587
+00:24:16,780 --> 00:24:18,489
+completely compatible, and they're saying
+
+588
+00:24:18,989 --> 00:24:19,898
+here, go run this thing, and they're not
+
+589
+00:24:20,398 --> 00:24:21,450
+even telling me what interpreter it needs
+
+590
+00:24:21,477 --> 00:24:23,095
+to run. I mean, that to me seems like a
+
+591
+00:24:23,595 --> 00:24:24,680
+very basic thing. And people aren't
+
+592
+00:24:25,180 --> 00:24:27,369
+thinking of that. Um, so you need to
+
+593
+00:24:27,869 --> 00:24:28,790
+declare your dependencies, starting with
+
+594
+00:24:29,290 --> 00:24:30,822
+your Python interpreter, and then uh
+
+595
+00:24:31,322 --> 00:24:33,508
+otherwise, um learn to use virtual
+
+596
+00:24:34,008 --> 00:24:36,579
+environments, or I I would argue for Conda
+
+597
+00:24:37,079 --> 00:24:38,950
+environments. Learn to write requirements
+
+598
+00:24:38,980 --> 00:24:42,120
+files or um Conda environment files.
+
+599
+00:24:43,410 --> 00:24:45,570
+Uh I have found over the last year Conda
+
+600
+00:24:46,070 --> 00:24:48,499
+environment files are really nice— uh or
+
+601
+00:24:48,999 --> 00:24:50,083
+Conda environments and and the
+
+602
+00:24:50,583 --> 00:24:52,455
+environment.yaml files a really nice
+
+603
+00:24:52,955 --> 00:24:54,517
+replacement in many cases to virtual
+
+604
+00:24:55,017 --> 00:24:58,110
+environments. Um among other reasons, it
+
+605
+00:24:58,610 --> 00:24:59,930
+allows you to specify what version of
+
+606
+00:24:59,980 --> 00:25:02,667
+Python you're using. So um here's an
+
+607
+00:25:03,167 --> 00:25:05,450
+example Conda environment file.
+
+608
+00:25:06,480 --> 00:25:07,970
+You're naming your environment, you're
+
+609
+00:25:07,980 --> 00:25:09,513
+specifying your dependencies. It's not
+
+610
+00:25:10,013 --> 00:25:11,985
+just Python packages, it's any binary
+
+611
+00:25:12,485 --> 00:25:15,290
+that's on um the Anaconda repository. You
+
+612
+00:25:15,330 --> 00:25:18,720
+can specify the version of Python And
+
+613
+00:25:19,220 --> 00:25:21,910
+you can also specify uh requirements from
+
+614
+00:25:21,960 --> 00:25:25,309
+PyPI using this this pip sub thing. Um and
+
+615
+00:25:25,809 --> 00:25:27,122
+then you can run that as I have here,
+
+616
+00:25:27,160 --> 00:25:29,840
+conda uh env create, and then you can
+
+617
+00:25:30,050 --> 00:25:31,621
+specify the environment file, and it's
+
+618
+00:25:32,121 --> 00:25:35,165
+gonna create this um virtual environment
+
+619
+00:25:35,665 --> 00:25:36,424
+that's gonna have all your dependencies,
+
+620
+00:25:36,924 --> 00:25:38,030
+and it's gonna be separated from any other
+
+621
+00:25:38,040 --> 00:25:39,630
+dependencies you have on your system-wide
+
+622
+00:25:39,700 --> 00:25:42,080
+Python. It's a really, really nice thing.
+
+623
+00:25:42,380 --> 00:25:44,957
+So my work uh I work at a company called
+
+624
+00:25:45,457 --> 00:25:47,333
+Distil Networks. We're a computer security
+
+625
+00:25:47,833 --> 00:25:50,521
+company, and on our research team we do a
+
+626
+00:25:51,021 --> 00:25:54,000
+lot of small research projects. Um, and we
+
+627
+00:25:54,500 --> 00:25:56,233
+have this huge GitHub repository that has
+
+628
+00:25:56,733 --> 00:25:58,796
+a folder for every project. It roughly
+
+629
+00:25:59,296 --> 00:26:01,467
+corresponds to JIRA tickets. And so when
+
+630
+00:26:01,967 --> 00:26:04,960
+we start a new project, we create this
+
+631
+00:26:05,460 --> 00:26:07,269
+folder with the JIRA ticket number, and
+
+632
+00:26:07,769 --> 00:26:09,676
+then uh I have a script on my system that
+
+633
+00:26:10,176 --> 00:26:12,212
+automatically creates a Conda environment
+
+634
+00:26:12,712 --> 00:26:16,077
+file named after the folder and then adds
+
+635
+00:26:16,577 --> 00:26:17,960
+the dependencies I use in most things.
+
+636
+00:26:18,330 --> 00:26:20,193
+And that way when we are running each
+
+637
+00:26:20,693 --> 00:26:22,046
+other's code, we don't have to actually
+
+638
+00:26:22,546 --> 00:26:24,224
+know uh what version of Python someone
+
+639
+00:26:24,724 --> 00:26:27,680
+used on this research project. You just um
+
+640
+00:26:28,050 --> 00:26:30,153
+go into the directory and say conda env
+
+641
+00:26:30,240 --> 00:26:32,831
+create and Conda is gonna install whatever
+
+642
+00:26:33,331 --> 00:26:34,475
+version of Python it needs and install the
+
+643
+00:26:34,975 --> 00:26:36,667
+dependencies. And then you can type
+
+644
+00:26:37,167 --> 00:26:38,429
+IPython and all of a sudden you're being
+
+645
+00:26:38,929 --> 00:26:40,843
+able to run the code not caring whether or
+
+646
+00:26:41,343 --> 00:26:42,420
+not there are parentheses around the the
+
+647
+00:26:42,500 --> 00:26:45,100
+print statements. I found this to be one
+
+648
+00:26:45,600 --> 00:26:49,583
+of the most um uh beneficial
+
+649
+00:26:50,083 --> 00:26:51,480
+tools I've I've had in the last year, and
+
+650
+00:26:51,500 --> 00:26:54,047
+my team has found it really helpful. Uh if
+
+651
+00:26:54,547 --> 00:26:55,296
+you haven't looked at it, I I would
+
+652
+00:26:55,796 --> 00:26:56,750
+encourage you to do that. That's um
+
+653
+00:26:58,340 --> 00:27:00,458
+through Continuum. Um you can search
+
+654
+00:27:00,520 --> 00:27:02,936
+Continuum Anaconda or Conda and and find
+
+655
+00:27:03,436 --> 00:27:06,570
+out how to do that. Um,
+
+656
+00:27:10,060 --> 00:27:11,840
+people are critical at times of of this
+
+657
+00:27:11,850 --> 00:27:13,913
+idea of idiomatic code or or Pythonic
+
+658
+00:27:14,413 --> 00:27:18,230
+code. Uh, my opinion is it's worth uh
+
+659
+00:27:18,950 --> 00:27:22,680
+learning how to uh to write code in a
+
+660
+00:27:23,180 --> 00:27:25,881
+way that the Python community at large has
+
+661
+00:27:26,381 --> 00:27:29,020
+has deemed valuable and and readable and
+
+662
+00:27:29,630 --> 00:27:32,433
+uh and good for the community. If nothing
+
+663
+00:27:32,933 --> 00:27:34,300
+else, if you decide you want to break the
+
+664
+00:27:34,800 --> 00:27:35,633
+rules, at least know what the rules are
+
+665
+00:27:35,690 --> 00:27:37,540
+first. It's kind of how I I look at it.
+
+666
+00:27:37,970 --> 00:27:39,739
+Uh a really valuable thing you can be
+
+667
+00:27:39,740 --> 00:27:44,790
+doing is uh read good books. Um uh
+
+668
+00:27:45,290 --> 00:27:48,166
+Python Cookbook, really nice book, and
+
+669
+00:27:48,666 --> 00:27:50,763
+Fluent Python is a book specifically about
+
+670
+00:27:51,263 --> 00:27:53,046
+like what are the nuances of Python that
+
+671
+00:27:53,546 --> 00:27:55,693
+really set it apart as a language. Um if
+
+672
+00:27:55,710 --> 00:27:58,167
+you've come to Python from another
+
+673
+00:27:58,667 --> 00:28:00,275
+object-oriented language, you probably
+
+674
+00:28:00,775 --> 00:28:04,008
+write um what a lot of people
+
+675
+00:28:04,508 --> 00:28:05,830
+would consider to be very bad Python. I
+
+676
+00:28:05,840 --> 00:28:09,344
+came to Python having done a lot of C++ in
+
+677
+00:28:09,844 --> 00:28:11,180
+college, having done some Java, and I
+
+678
+00:28:11,190 --> 00:28:13,207
+tried to write all my Python in the same
+
+679
+00:28:13,707 --> 00:28:14,676
+way. I tried to create a class for
+
+680
+00:28:15,176 --> 00:28:18,213
+everything, um and ended up just writing
+
+681
+00:28:18,713 --> 00:28:21,388
+this terrible, bloated, unreadable Python
+
+682
+00:28:21,888 --> 00:28:23,310
+code. And over the years, I I've learned
+
+683
+00:28:23,810 --> 00:28:24,680
+to write Python in a way that makes me
+
+684
+00:28:25,180 --> 00:28:26,067
+happier, makes the people I work with
+
+685
+00:28:26,567 --> 00:28:28,251
+happier, It makes my code easier to read
+
+686
+00:28:28,751 --> 00:28:31,260
+and maintain, um and and and I think it's
+
+687
+00:28:31,760 --> 00:28:34,385
+worth learning some of those um ideas and
+
+688
+00:28:34,885 --> 00:28:37,290
+concepts. Another great thing you can do
+
+689
+00:28:37,600 --> 00:28:39,109
+is get feedback. One of the most
+
+690
+00:28:39,609 --> 00:28:42,780
+beneficial things for me was uh taking my
+
+691
+00:28:43,280 --> 00:28:44,336
+second job out of grad school. I worked
+
+692
+00:28:44,836 --> 00:28:45,980
+with a lot of Python programmers for the
+
+693
+00:28:45,990 --> 00:28:47,974
+first time. Before that, I had been kind
+
+694
+00:28:48,474 --> 00:28:50,437
+of doing Python on my own, and people were
+
+695
+00:28:50,937 --> 00:28:52,010
+very critical of the things I was working
+
+696
+00:28:52,510 --> 00:28:53,988
+on, and I learned so much, and I I was
+
+697
+00:28:54,488 --> 00:28:56,488
+able to develop a lot. Uh, and now I get
+
+698
+00:28:56,988 --> 00:28:57,740
+to be the critical one of my coworkers,
+
+699
+00:28:57,957 --> 00:29:00,414
+so it's great. Um, if you're in the area,
+
+700
+00:29:00,914 --> 00:29:04,789
+we have uh the Python um meetup.
+
+701
+00:29:05,289 --> 00:29:08,051
+Chris- did I see Chris in here? Uh,
+
+702
+00:29:08,551 --> 00:29:10,547
+Chris, who's one of the um hosts of this
+
+703
+00:29:11,047 --> 00:29:13,200
+event, uh runs that, and it's it's a great
+
+704
+00:29:13,700 --> 00:29:15,678
+group. Um, and you can go and work on
+
+705
+00:29:16,178 --> 00:29:17,439
+things and and let other people see it and
+
+706
+00:29:17,939 --> 00:29:19,064
+let other people give you feedback and and
+
+707
+00:29:19,564 --> 00:29:21,589
+be willing to be told you're wrong or that
+
+708
+00:29:22,089 --> 00:29:23,920
+you could do things in a better way. Um,
+
+709
+00:29:24,420 --> 00:29:27,265
+my old boss, um, Andrew Montalenti of
+
+710
+00:29:27,280 --> 00:29:30,514
+Parsley, who's uh uh sometimes a a
+
+711
+00:29:31,014 --> 00:29:33,506
+PyData speaker, has a document called the
+
+712
+00:29:34,006 --> 00:29:35,824
+Elements of Python Style. This is kind of
+
+713
+00:29:36,324 --> 00:29:40,310
+how um Parsley has has learned uh to write
+
+714
+00:29:40,620 --> 00:29:42,640
+um Python, and this is a really good
+
+715
+00:29:43,140 --> 00:29:44,097
+document. And again, you know, it's not
+
+716
+00:29:44,597 --> 00:29:45,726
+the law. You don't have to follow it at
+
+717
+00:29:46,226 --> 00:29:47,926
+every point, but it I am strongly of the
+
+718
+00:29:47,990 --> 00:29:50,037
+opinion that it's worth hearing uh what
+
+719
+00:29:50,537 --> 00:29:52,796
+other people have to say. Um, it's on
+
+720
+00:29:53,296 --> 00:29:54,608
+GitHub, Elements of Python Style. You can
+
+721
+00:29:54,610 --> 00:29:56,712
+Google it and find it, um, read through
+
+722
+00:29:57,212 --> 00:29:57,680
+it, and think about that.
+
+723
+00:30:01,030 --> 00:30:01,550
+Um,
+
+724
+00:30:06,450 --> 00:30:08,176
+another thing to consider is learn how to
+
+725
+00:30:08,676 --> 00:30:09,862
+write command line tools. This seems like
+
+726
+00:30:10,362 --> 00:30:11,990
+a daunting thing, but there are a number
+
+727
+00:30:12,490 --> 00:30:14,030
+of Python libraries that makes Writing
+
+728
+00:30:14,530 --> 00:30:16,180
+command line tools is pretty easy. Um,
+
+729
+00:30:17,100 --> 00:30:18,618
+it's a way that you could allow other
+
+730
+00:30:19,118 --> 00:30:20,848
+people to interact with your code without
+
+731
+00:30:21,348 --> 00:30:23,660
+having to uh actually modify or edit your
+
+732
+00:30:23,700 --> 00:30:25,830
+code. So for example, you need to specify
+
+733
+00:30:26,330 --> 00:30:28,150
+a file path to to write this code. Write a
+
+734
+00:30:28,650 --> 00:30:29,770
+little command line tool that just takes
+
+735
+00:30:29,800 --> 00:30:32,357
+the the file path as a command line uh
+
+736
+00:30:32,857 --> 00:30:34,920
+operator and then does the analysis. Um,
+
+737
+00:30:35,900 --> 00:30:39,520
+I really love Qlik. Uh, it's uh there's a
+
+738
+00:30:40,020 --> 00:30:40,963
+little bit of a learning curve to get used
+
+739
+00:30:41,463 --> 00:30:44,573
+to it, but Um, it ends up allowing you to
+
+740
+00:30:45,073 --> 00:30:47,672
+write uh really nice code to do to make a
+
+741
+00:30:48,172 --> 00:30:50,670
+command line um tool. So it's using Python
+
+742
+00:30:51,170 --> 00:30:53,850
+decorators to specify the the arguments,
+
+743
+00:30:53,960 --> 00:30:56,450
+um, and you can do things like this.
+
+744
+00:30:57,090 --> 00:30:58,614
+Um, there are a number of other
+
+745
+00:30:59,114 --> 00:31:02,029
+alternatives and you can look into, but
+
+746
+00:31:02,529 --> 00:31:05,650
+this is one I've really enjoyed. Um,
+
+747
+00:31:06,500 --> 00:31:09,250
+using tools like Fabric, which is uh It
+
+748
+00:31:09,750 --> 00:31:11,026
+does more than this, but you can you know
+
+749
+00:31:11,526 --> 00:31:12,850
+encapsulate different commands in in
+
+750
+00:31:12,950 --> 00:31:15,360
+Fabric or using a Makefile. Um,
+
+751
+00:31:16,680 --> 00:31:18,477
+here's an example of something I've done
+
+752
+00:31:18,977 --> 00:31:22,019
+in a uh little project I have. So this is
+
+753
+00:31:22,519 --> 00:31:23,577
+a Makefile, and it allows you to create
+
+754
+00:31:24,077 --> 00:31:25,186
+these commands, which is the the word
+
+755
+00:31:25,686 --> 00:31:27,130
+before the colon, and then it'll just run
+
+756
+00:31:27,630 --> 00:31:30,264
+a bunch of things all together. Um, if
+
+757
+00:31:30,270 --> 00:31:32,001
+your project has to run a bunch of
+
+758
+00:31:32,501 --> 00:31:33,120
+different scripts or a bunch of different
+
+759
+00:31:33,300 --> 00:31:35,072
+commands, try and encapsulate all those
+
+760
+00:31:35,572 --> 00:31:36,390
+commands. Don't make people just go and
+
+761
+00:31:36,420 --> 00:31:38,101
+copy and paste a bunch of stuff. That gets
+
+762
+00:31:38,601 --> 00:31:41,750
+really annoying. Um,
+
+763
+00:31:43,660 --> 00:31:46,031
+this is a uh nice short article, Writing a
+
+764
+00:31:46,531 --> 00:31:49,013
+Command Line Tool in Python uh in Under 60
+
+765
+00:31:49,513 --> 00:31:50,930
+Seconds. I recommend going through and
+
+766
+00:31:50,990 --> 00:31:54,850
+looking at that. Um,
+
+767
+00:31:56,790 --> 00:31:59,998
+all right, so um also you something that I
+
+768
+00:32:00,498 --> 00:32:02,370
+put off way too long is using is learning
+
+769
+00:32:02,870 --> 00:32:05,132
+to use setup tools. To make something
+
+770
+00:32:05,632 --> 00:32:09,463
+installable in Python. So for a long time,
+
+771
+00:32:09,530 --> 00:32:11,128
+if I wanted to import something, I would
+
+772
+00:32:11,628 --> 00:32:13,330
+just, you know, copy and paste or or make
+
+773
+00:32:13,350 --> 00:32:15,030
+a symlink or something with the folder,
+
+774
+00:32:15,310 --> 00:32:17,408
+the code that I needed to to import. And
+
+775
+00:32:17,908 --> 00:32:20,125
+it took me way too long to be able to to
+
+776
+00:32:20,625 --> 00:32:22,680
+learn how to use setup tools so you can do
+
+777
+00:32:23,180 --> 00:32:26,389
+python setup.py install and then install
+
+778
+00:32:26,889 --> 00:32:31,604
+the the the module into your environment
+
+779
+00:32:31,620 --> 00:32:34,490
+so that you can import it. It's not it's
+
+780
+00:32:34,990 --> 00:32:36,870
+not as hard as you might think, and it's
+
+781
+00:32:37,370 --> 00:32:39,080
+worth just sitting down some weekend and
+
+782
+00:32:39,580 --> 00:32:41,590
+and just figure out how to do it. So um
+
+783
+00:32:42,600 --> 00:32:44,924
+instead of uh trying to write instructions
+
+784
+00:32:45,424 --> 00:32:46,490
+on your GitHub project for people like,
+
+785
+00:32:46,990 --> 00:32:49,010
+oh, here, go copy and paste this code into
+
+786
+00:32:49,510 --> 00:32:50,473
+this directory and then you can import it,
+
+787
+00:32:50,973 --> 00:32:54,640
+you can um tell people they can just do uh
+
+788
+00:32:55,060 --> 00:32:57,989
+git clone your project and then cd into
+
+789
+00:32:58,489 --> 00:32:59,980
+the project and then do python setup.py
+
+790
+00:33:00,480 --> 00:33:02,290
+install and it'll make it importable.
+
+791
+00:33:03,890 --> 00:33:05,860
+Um, there's a really nice tutorial.
+
+792
+00:33:06,290 --> 00:33:07,727
+Again, this is just for you to go look at
+
+793
+00:33:08,227 --> 00:33:10,872
+later, but uh it's called An Example PyPI
+
+794
+00:33:11,372 --> 00:33:13,820
+Project. Uh, this will include using setup
+
+795
+00:33:14,320 --> 00:33:16,300
+tools and then also deploying that to
+
+796
+00:33:16,800 --> 00:33:18,540
+PyPI, the Python Package Repository. So
+
+797
+00:33:18,560 --> 00:33:21,460
+then not only can you do python setup.py
+
+798
+00:33:21,960 --> 00:33:23,260
+install, but someone could just do pip
+
+799
+00:33:23,760 --> 00:33:25,420
+install and then it'll go grab it from
+
+800
+00:33:25,490 --> 00:33:27,841
+PyPI, which is only one more step really
+
+801
+00:33:27,880 --> 00:33:30,880
+beyond uh using setup tools.
+
+802
+00:33:32,890 --> 00:33:36,242
+Um, largely as a concluding thing,
+
+803
+00:33:36,742 --> 00:33:37,864
+I I would commend to you, there's
+
+804
+00:33:38,364 --> 00:33:39,560
+something called the Cookiecutter project.
+
+805
+00:33:40,190 --> 00:33:43,370
+Um, this is actually the
+
+806
+00:33:44,310 --> 00:33:46,710
+the template for Python, but Cookiecutter
+
+807
+00:33:47,330 --> 00:33:49,966
+is um a project that allows you to create
+
+808
+00:33:50,000 --> 00:33:52,532
+a whole folder structure and like the
+
+809
+00:33:52,540 --> 00:33:55,040
+default files and things you need for a
+
+810
+00:33:55,540 --> 00:33:56,508
+development project in all kinds of
+
+811
+00:33:56,540 --> 00:34:00,050
+different languages. Um, so there are
+
+812
+00:34:00,690 --> 00:34:03,355
+um sample cookie cutters or cookie cutter
+
+813
+00:34:03,855 --> 00:34:06,316
+types down here. A Flask project, a pip
+
+814
+00:34:06,816 --> 00:34:09,220
+project, a Python package. Um,
+
+815
+00:34:10,290 --> 00:34:11,712
+and a lot of it's Python, but there are
+
+816
+00:34:12,212 --> 00:34:13,820
+things in other languages. A Sublime Text
+
+817
+00:34:13,920 --> 00:34:16,560
+plugin, a Django project.
+
+818
+00:34:17,550 --> 00:34:19,390
+C++ project, all these different things.
+
+819
+00:34:19,591 --> 00:34:22,093
+And it provides a- you pip install it,
+
+820
+00:34:22,593 --> 00:34:23,974
+it's a Python thing, and it gives you a
+
+821
+00:34:24,474 --> 00:34:25,690
+command line tool called cookiecutter,
+
+822
+00:34:25,828 --> 00:34:27,620
+and you say cookiecutter and then
+
+823
+00:34:27,675 --> 00:34:32,536
+reference the um the
+
+824
+00:34:33,036 --> 00:34:35,374
+GitHub repository you want to create as to
+
+825
+00:34:35,874 --> 00:34:37,399
+use as a template. So I'm gonna try and
+
+826
+00:34:37,899 --> 00:34:39,330
+walk through an example of this. Um so
+
+827
+00:34:39,420 --> 00:34:42,332
+there's this cookiecutter uh Python
+
+828
+00:34:42,832 --> 00:34:47,707
+package um repository.
+
+829
+00:34:48,207 --> 00:34:52,016
+So we can run cookiecutter
+
+830
+00:34:52,516 --> 00:34:56,687
+and then specify the repository and see
+
+831
+00:34:57,187 --> 00:34:58,460
+if the internet lets this work. But it's
+
+832
+00:34:58,960 --> 00:35:01,068
+going to clone the repository and then
+
+833
+00:35:01,568 --> 00:35:02,873
+it's going to create a Python project
+
+834
+00:35:03,373 --> 00:35:05,888
+using that as a as a uh a base for the
+
+835
+00:35:06,388 --> 00:35:09,199
+project. So it wants to know my name. My
+
+836
+00:35:09,699 --> 00:35:12,380
+email address, my GitHub username.
+
+837
+00:35:12,960 --> 00:35:14,370
+I'm just gonna use leave the default
+
+838
+00:35:14,870 --> 00:35:18,517
+project name, description. My PyPI
+
+839
+00:35:19,017 --> 00:35:21,682
+username is also tdhopper. Um the the
+
+840
+00:35:21,750 --> 00:35:23,090
+version number that you want to start your
+
+841
+00:35:23,120 --> 00:35:25,114
+project with. Do you want to use pytest or
+
+842
+00:35:25,614 --> 00:35:27,039
+not? Uh I really like pytest for doing
+
+843
+00:35:27,539 --> 00:35:30,710
+unit testing. Um do you want to deploy
+
+844
+00:35:31,210 --> 00:35:33,519
+to PyPI using Travis? That's a little bit
+
+845
+00:35:34,019 --> 00:35:34,850
+more of an advanced thing, but that's how
+
+846
+00:35:35,350 --> 00:35:38,277
+you can automate- if your software passed
+
+847
+00:35:38,777 --> 00:35:39,930
+the test, you can automatically update it
+
+848
+00:35:40,430 --> 00:35:42,450
+to PyPI. We're gonna say no for now. And
+
+849
+00:35:42,950 --> 00:35:43,924
+then do I want to create a command line
+
+850
+00:35:44,424 --> 00:35:45,480
+interface using CLIQ, which I just talked
+
+851
+00:35:45,580 --> 00:35:47,265
+about? I really like CLIQ, so let's go
+
+852
+00:35:47,765 --> 00:35:49,610
+ahead and do that. Create an author file?
+
+853
+00:35:50,110 --> 00:35:51,030
+I'm just gonna have one author, so I'm not
+
+854
+00:35:51,530 --> 00:35:53,360
+gonna do that. And then it's even gonna
+
+855
+00:35:53,860 --> 00:35:55,281
+let me choose a license, and the MIT
+
+856
+00:35:55,781 --> 00:35:57,873
+license I often go with. So we're gonna go
+
+857
+00:35:58,373 --> 00:36:00,754
+ahead and do that. So this created a
+
+858
+00:36:01,254 --> 00:36:02,419
+directory for me called Python
+
+859
+00:36:02,919 --> 00:36:04,180
+Boilerplate, which was the default name.
+
+860
+00:36:05,370 --> 00:36:08,898
+Um, and if you open that,
+
+861
+00:36:09,398 --> 00:36:13,616
+which didn't exist before- I
+
+862
+00:36:13,630 --> 00:36:15,333
+don't know how to make the text bigger,
+
+863
+00:36:15,833 --> 00:36:19,320
+but um, it created this folder called
+
+864
+00:36:19,820 --> 00:36:22,850
+Python Boilerplate, and it it all of these
+
+865
+00:36:22,870 --> 00:36:25,276
+files are things that it created, and it
+
+866
+00:36:25,300 --> 00:36:27,801
+and it's uh a little bit overwhelming that
+
+867
+00:36:28,301 --> 00:36:30,514
+you need all of these files um for a
+
+868
+00:36:30,570 --> 00:36:33,989
+Python package, but it starts to make
+
+869
+00:36:34,489 --> 00:36:35,780
+sense once you you learn it. So the core
+
+870
+00:36:36,280 --> 00:36:37,720
+code is in here in the Python boilerplate
+
+871
+00:36:37,740 --> 00:36:40,174
+folder. Um here's our basic command line
+
+872
+00:36:40,674 --> 00:36:43,519
+interface. Um here's the the Python
+
+873
+00:36:44,019 --> 00:36:45,370
+boilerplate, which is where you're gonna
+
+874
+00:36:45,390 --> 00:36:48,210
+start writing your code. Created a basic
+
+875
+00:36:48,290 --> 00:36:50,520
+test folder that you can use to to start
+
+876
+00:36:51,020 --> 00:36:53,622
+writing some tests. Um there's a a README
+
+877
+00:36:54,122 --> 00:36:56,950
+that you can go in and uh update to to
+
+878
+00:36:57,000 --> 00:36:59,001
+have the things you want, a history file
+
+879
+00:36:59,501 --> 00:37:01,256
+for you to keep a version history, a list
+
+880
+00:37:01,756 --> 00:37:03,384
+of uh or instructions on how people can
+
+881
+00:37:03,450 --> 00:37:07,290
+contribute, um and then importantly it's
+
+882
+00:37:07,790 --> 00:37:10,150
+gonna give you a basic setup.py file. So
+
+883
+00:37:10,260 --> 00:37:13,220
+um you could already go on this project
+
+884
+00:37:15,080 --> 00:37:22,142
+and we could say pip and um well and
+
+885
+00:37:22,210 --> 00:37:24,590
+so now we could go we could launch Python
+
+886
+00:37:25,540 --> 00:37:31,400
+Let's say import python_boilerplate,
+
+887
+00:37:31,430 --> 00:37:33,950
+right? So we've already imported our the
+
+888
+00:37:34,450 --> 00:37:37,399
+module that we just created. So if you've
+
+889
+00:37:37,899 --> 00:37:38,527
+been working on a script that does
+
+890
+00:37:39,027 --> 00:37:41,115
+something, you could take this and and
+
+891
+00:37:41,615 --> 00:37:42,563
+start to integrate your script right in
+
+892
+00:37:42,570 --> 00:37:45,779
+here. Um it's gonna have the Makefile is
+
+893
+00:37:45,800 --> 00:37:48,470
+gonna have some uh commands that you can
+
+894
+00:37:48,970 --> 00:37:52,824
+use to um Build the documentation so
+
+895
+00:37:52,830 --> 00:37:54,890
+you could upload this to read the docs.
+
+896
+00:37:55,097 --> 00:37:57,260
+Uh, it'll run your tests for you using
+
+897
+00:37:57,330 --> 00:38:00,720
+tox. You can it has a you can type
+
+898
+00:38:01,220 --> 00:38:02,360
+make release and it's going to release it
+
+899
+00:38:02,860 --> 00:38:04,497
+to PyPI for you. It's just going to
+
+900
+00:38:04,997 --> 00:38:07,685
+automate a lot of this stuff. So all of
+
+901
+00:38:08,185 --> 00:38:11,533
+these things are, you know, opens lots
+
+902
+00:38:12,033 --> 00:38:13,062
+of doors of things to learn, but this is a
+
+903
+00:38:13,562 --> 00:38:16,320
+really nice place to start. Go and and and
+
+904
+00:38:16,850 --> 00:38:18,320
+start to learn what these various things
+
+905
+00:38:18,400 --> 00:38:20,150
+do, see what happens when you modify
+
+906
+00:38:20,160 --> 00:38:21,634
+various things. I've found this to be an
+
+907
+00:38:22,134 --> 00:38:23,980
+extremely um valuable project.
+
+908
+00:38:28,580 --> 00:38:31,332
+Um, I'm about out of time. This is just a
+
+909
+00:38:31,832 --> 00:38:34,166
+recap slide of of my recommendations, um
+
+910
+00:38:34,666 --> 00:38:35,910
+but I would like to go ahead and take any
+
+911
+00:38:36,410 --> 00:38:37,975
+questions that we're able to take. Jenny
+
+912
+00:38:38,475 --> 00:38:39,372
+has the mic there. So. And we're we're
+
+913
+00:38:39,872 --> 00:38:40,680
+only gonna do a couple of questions
+
+914
+00:38:40,790 --> 00:38:42,510
+because our birds of a feather are gonna
+
+915
+00:38:43,010 --> 00:38:44,536
+start. So um while you're thinking of the
+
+916
+00:38:45,036 --> 00:38:45,629
+questions, I want to let you know that
+
+917
+00:38:46,129 --> 00:38:48,704
+they unarmed the security doors. Until 5
+
+918
+00:38:49,204 --> 00:38:51,270
+o'clock. So you can leave through those
+
+919
+00:38:51,290 --> 00:38:53,490
+doors until 5 o'clock. And the Birds of a
+
+920
+00:38:53,530 --> 00:38:55,560
+Feather are going to be out under the
+
+921
+00:38:55,590 --> 00:38:58,240
+tents. And if you go to the Bluemix group,
+
+922
+00:38:58,280 --> 00:39:00,114
+you can find out where they are. So how
+
+923
+00:39:00,614 --> 00:39:02,122
+about some questions for Tim? I'm happy to
+
+924
+00:39:02,622 --> 00:39:04,301
+field questions tomorrow or at dinner
+
+925
+00:39:04,801 --> 00:39:06,399
+tonight. And you can email me. Or your
+
+926
+00:39:06,899 --> 00:39:09,806
+lightning talk about IBIS. Yeah. There is
+
+927
+00:39:10,306 --> 00:39:12,020
+one more slot for lightning talks if folks
+
+928
+00:39:12,250 --> 00:39:13,960
+um get out there quickly. You can see sign
+
+929
+00:39:13,979 --> 00:39:17,296
+up. So how about we dismiss them, Tim,
+
+930
+00:39:17,796 --> 00:39:19,180
+and then um you guys can talk to him up
+
+931
+00:39:19,190 --> 00:39:21,054
+here. Round of applause. Thank you,
