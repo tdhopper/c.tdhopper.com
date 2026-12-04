@@ -74,7 +74,7 @@ My career has been a crazy, unpredictable road, and I suspect it will continue t
 
 ## Transcript
 
-**Recording length: 21:23.** [Watch on YouTube](https://www.youtube.com/watch?v=6flt_3yMNb0) · [Text transcript](/transcripts/6flt_3yMNb0.txt)
+**Recording length: 21:23.** [Watch on YouTube](https://www.youtube.com/watch?v=6flt_3yMNb0)
 
 ### At a glance
 

@@ -26,7 +26,7 @@ And the video:
 
 ## Transcript
 
-**Recording length: 39:10.** [Watch on YouTube](https://www.youtube.com/watch?v=BvqLgeNVg0Y) · [Text transcript](/transcripts/BvqLgeNVg0Y.txt)
+**Recording length: 39:10.** [Watch on YouTube](https://www.youtube.com/watch?v=BvqLgeNVg0Y)
 
 ### At a glance
 

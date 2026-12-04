@@ -19,7 +19,7 @@ I presented at INFORMS 2012 on [Bringing Operations Research into the 21st Centu
 
 ## Transcript
 
-**Recording length: 10:54.** [Watch on YouTube](https://www.youtube.com/watch?v=0gfBH4mC_iU) · [Text transcript](/transcripts/0gfBH4mC_iU.txt)
+**Recording length: 10:54.** [Watch on YouTube](https://www.youtube.com/watch?v=0gfBH4mC_iU)
 
 ### At a glance
 

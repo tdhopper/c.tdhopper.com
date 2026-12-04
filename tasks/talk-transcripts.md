@@ -2,7 +2,7 @@
 
 Completed on December 4, 2026, on `codex/talk-transcripts`.
 
-The 12 recordings linked from 11 talk pages now have edited transcripts, summaries, 136 topical chapters, video timestamp links, speaker labels where needed, primary resource links, and text downloads. Both versions of the topic-modeling talk are included. The downloadable text totals approximately 58,000 words.
+The 12 recordings linked from 11 talk pages now have edited transcripts, summaries, 136 topical chapters, video timestamp links, labels for other speakers, and primary resource links. Both versions of the topic-modeling talk are included. The transcripts total approximately 58,000 words.
 
 ## Transcription and editing
 
@@ -11,7 +11,7 @@ The 12 recordings linked from 11 talk pages now have edited transcripts, summari
 - Read every source segment and edited fillers, false starts, repeated phrasing, and punctuation. Preserved examples, caveats, demonstrations, and Q&A; checked technical names against primary references where possible.
 - Merged sentence fragments split by the API when the same speaker continued, while retaining timestamp links at paragraph starts.
 - Kept summaries and headings distinct from speech. Marked uncertain passages rather than guessing, and retained historical claims without silently modernizing them.
-- Retained caption exports only in temporary working data; no SRT files or caption links are published.
+- Publish transcripts directly in the talk pages, without separate text exports or caption downloads. Treat Tim as the default speaker and label only other speakers.
 - Preserved URLs, aliases, slides, embeds, and the linear-algebra talk’s existing written adaptation. Fixed two small introductory typos.
 
 ## Coverage
@@ -31,7 +31,7 @@ The 12 recordings linked from 11 talk pages now have edited transcripts, summari
 | intro-scikit-learn.md | `2kx19t8bNMU` | 83:05 | 12 |
 | informs-2011.md | `0gfBH4mC_iU` | 10:54 | 6 |
 
-Downloads live in `static/transcripts/`, named by YouTube ID: 12 edited `.txt` files.
+The edited transcripts live in the talk pages. No duplicate text or caption exports are tracked.
 
 ## Pages without a recording
 
@@ -42,10 +42,10 @@ Downloads live in `static/transcripts/`, named by YouTube ID: 12 edited `.txt` f
 ## Verification
 
 - `hugo --gc --minify --destination /private/tmp/talk-transcripts/site` passed. Existing Hugo/theme deprecation warnings match the baseline build.
-- Verified all 12 recordings across 11 pages, original frontmatter/body preservation, chapter headings and table-of-contents anchors, unique HTML IDs, ordered timestamps within recording lengths, and all 12 generated text download files.
-- Confirmed that no SRT files or caption download links remain in the published artifacts.
+- Verified all 12 recordings across 11 pages, original frontmatter/body preservation, chapter headings and table-of-contents anchors, unique HTML IDs, ordered timestamps within recording lengths.
+- Confirmed that no transcript export files or download links remain in the published artifacts.
 - Reviewed transcript typography and table-of-contents navigation in the browser. Confirmed the corrected index introduction in generated HTML.
-- `git diff --check` passed, including staged download files.
+- `git diff --check` passed, including staged changes.
 
 ## Editorial limitations
 
@@ -55,4 +55,4 @@ Review used AssemblyAI output and primary references; this was not a full listen
 
 Source audio, original API responses and job IDs, word/paragraph timings, editorial specifications, the resumable transcription helper, renderer, and verification results are under `/private/tmp/talk-transcripts/`. They are temporary working data and are not published. The API credential was loaded from `~/repos/.envrc` without printing or copying it into artifacts.
 
-Reader-facing pages and downloads omit process explanations. Draft PR #29 contains the work; unrelated working changes remain intact.
+Reader-facing pages omit process explanations and duplicate download links. Draft PR #29 contains the work; unrelated working changes remain intact.
