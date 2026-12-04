@@ -6,15 +6,13 @@ image: preso.png
 youtube: "uRul8QdYvqQ"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 {{< youtube uRul8QdYvqQ >}}
 
 ## Transcript
 
-**Recording length: 39:25.** [Watch on YouTube](https://www.youtube.com/watch?v=uRul8QdYvqQ) · [Download edited transcript (text)](/transcripts/uRul8QdYvqQ.txt) · [Download automatic captions (SRT)](/transcripts/uRul8QdYvqQ.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 39:25.** [Watch on YouTube](https://www.youtube.com/watch?v=uRul8QdYvqQ) · [Text transcript](/transcripts/uRul8QdYvqQ.txt)
 
 ### At a glance
 
@@ -212,9 +210,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [39:20](https://www.youtube.com/watch?v=uRul8QdYvqQ&t=2360s) **Tim Hopper:** Thank you, everyone.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Choose a License](https://choosealicense.com/)
 - [pyLDAvis](https://github.com/bmabey/pyLDAvis)

@@ -12,7 +12,7 @@ image: preso.png
 youtube: "LKVtmGtT6qg"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I gave a talk at Scipy 2018 loosely based on my [Ansible tutorial](/blog/automating-python-with-ansible/). Here are my slides:
 
@@ -26,9 +26,7 @@ And the video:
 
 ## Transcript
 
-**Recording length: 28:48.** [Watch on YouTube](https://www.youtube.com/watch?v=LKVtmGtT6qg) · [Download edited transcript (text)](/transcripts/LKVtmGtT6qg.txt) · [Download automatic captions (SRT)](/transcripts/LKVtmGtT6qg.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 28:48.** [Watch on YouTube](https://www.youtube.com/watch?v=LKVtmGtT6qg) · [Text transcript](/transcripts/LKVtmGtT6qg.txt)
 
 ### At a glance
 
@@ -196,9 +194,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [28:39](https://www.youtube.com/watch?v=LKVtmGtT6qg&t=1719s) **Moderator:** We thank the speaker again.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Ansible: Getting started](https://docs.ansible.com/projects/ansible/latest/getting_started/index.html)
 - [Ansible Galaxy](https://galaxy.ansible.com/)

@@ -3,9 +3,7 @@ Source: https://www.youtube.com/watch?v=BvqLgeNVg0Y
 
 Transcript
 
-Recording length: 39:10. Watch on YouTube (https://www.youtube.com/watch?v=BvqLgeNVg0Y) · Download edited transcript (text) (/transcripts/BvqLgeNVg0Y.txt) · Download automatic captions (SRT) (/transcripts/BvqLgeNVg0Y.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+Recording length: 39:10. Watch on YouTube (https://www.youtube.com/watch?v=BvqLgeNVg0Y) · Text transcript (/transcripts/BvqLgeNVg0Y.txt)
 
 At a glance
 
@@ -139,9 +137,7 @@ Bringing data science, engineering, and operations together
 
 39:02 All right, thank you all very much.
 
-Resources mentioned
-
-Links to projects and reading discussed in the talk:
+Resources
 
 - Google Research: Machine Learning, the High Interest Credit Card of Technical Debt (https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/)
 - Atlassian: What is DevOps? (https://www.atlassian.com/devops)

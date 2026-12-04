@@ -3,9 +3,7 @@ Source: https://www.youtube.com/watch?v=inB33qWugMw
 
 Transcript
 
-Recording length: 28:02. Watch on YouTube (https://www.youtube.com/watch?v=inB33qWugMw) · Download edited transcript (text) (/transcripts/inB33qWugMw.txt) · Download automatic captions (SRT) (/transcripts/inB33qWugMw.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+Recording length: 28:02. Watch on YouTube (https://www.youtube.com/watch?v=inB33qWugMw) · Text transcript (/transcripts/inB33qWugMw.txt)
 
 At a glance
 
@@ -129,9 +127,7 @@ Further topics and audience questions
 
 27:56 Tim Hopper: Thank you.
 
-Resources mentioned
-
-Links to projects and reading discussed in the talk:
+Resources
 
 - Apache Kafka (https://kafka.apache.org/)
 - Protocol Buffers overview (https://protobuf.dev/overview/)

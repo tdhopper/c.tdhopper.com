@@ -11,7 +11,7 @@ youtube: "BvqLgeNVg0Y"
 aliases: [/blog/right-code/]
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I gave a talk at Pydata DC 2018 where I tried to articulate some reasons why companies building machine learning products under-invest in engineering and architecture.
 I'm very interested in feedback, pointers to other resources on this topic, and a general discussion about how to make more effective ML products.
@@ -26,9 +26,7 @@ And the video:
 
 ## Transcript
 
-**Recording length: 39:10.** [Watch on YouTube](https://www.youtube.com/watch?v=BvqLgeNVg0Y) · [Download edited transcript (text)](/transcripts/BvqLgeNVg0Y.txt) · [Download automatic captions (SRT)](/transcripts/BvqLgeNVg0Y.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 39:10.** [Watch on YouTube](https://www.youtube.com/watch?v=BvqLgeNVg0Y) · [Text transcript](/transcripts/BvqLgeNVg0Y.txt)
 
 ### At a glance
 
@@ -162,9 +160,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [39:02](https://www.youtube.com/watch?v=BvqLgeNVg0Y&t=2342s) All right, thank you all very much.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Google Research: Machine Learning, the High Interest Credit Card of Technical Debt](https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/)
 - [Atlassian: What is DevOps?](https://www.atlassian.com/devops)

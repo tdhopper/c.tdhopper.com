@@ -10,7 +10,7 @@ image: preso.png
 youtube: "inB33qWugMw"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I gave a talk at the Data Science Conference on building a realtime machine learning system with Kafka, Streamparse, and Storm. You can see the video on [Youtube](https://www.youtube.com/watch?v=inB33qWugMw)
 
@@ -18,9 +18,7 @@ I gave a talk at the Data Science Conference on building a realtime machine lear
 
 ## Transcript
 
-**Recording length: 28:02.** [Watch on YouTube](https://www.youtube.com/watch?v=inB33qWugMw) · [Download edited transcript (text)](/transcripts/inB33qWugMw.txt) · [Download automatic captions (SRT)](/transcripts/inB33qWugMw.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 28:02.** [Watch on YouTube](https://www.youtube.com/watch?v=inB33qWugMw) · [Text transcript](/transcripts/inB33qWugMw.txt)
 
 ### At a glance
 
@@ -144,9 +142,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [27:56](https://www.youtube.com/watch?v=inB33qWugMw&t=1676s) **Tim Hopper:** Thank you.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Apache Kafka](https://kafka.apache.org/)
 - [Protocol Buffers overview](https://protobuf.dev/overview/)

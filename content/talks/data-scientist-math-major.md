@@ -10,7 +10,7 @@ image: preso.png
 youtube: "Q_UrZ4pmKmI"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 A few years ago, I wrote a post called [How I Became a Data Scientist Despite Having Been a Math Major](/how/). I recently gave a talk on the same topic at the [Demystify Data Science Conference](https://www.thisismetis.com/demystifying-data-science).
 
@@ -18,9 +18,7 @@ A few years ago, I wrote a post called [How I Became a Data Scientist Despite Ha
 
 ## Transcript
 
-**Recording length: 23:39.** [Watch on YouTube](https://www.youtube.com/watch?v=Q_UrZ4pmKmI) · [Download edited transcript (text)](/transcripts/Q_UrZ4pmKmI.txt) · [Download automatic captions (SRT)](/transcripts/Q_UrZ4pmKmI.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 23:39.** [Watch on YouTube](https://www.youtube.com/watch?v=Q_UrZ4pmKmI) · [Text transcript](/transcripts/Q_UrZ4pmKmI.txt)
 
 ### At a glance
 
@@ -126,9 +124,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [23:30](https://www.youtube.com/watch?v=Q_UrZ4pmKmI&t=1410s) **Tim Hopper:** Thank you.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [How I Became a Data Scientist Despite Having Been a Math Major](/how/)
 - [John D. Cook’s blog](https://www.johndcook.com/blog/)

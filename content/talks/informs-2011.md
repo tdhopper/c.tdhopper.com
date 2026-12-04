@@ -11,7 +11,7 @@ image: preso.png
 youtube: "0gfBH4mC_iU"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I presented at INFORMS 2012 on [Bringing Operations Research into the 21st Century with Online Video](https://www.youtube.com/watch?v=0gfBH4mC_iU). You can see the recording on [Youtube](https://www.youtube.com/watch?v=0gfBH4mC_iU).
 
@@ -19,9 +19,7 @@ I presented at INFORMS 2012 on [Bringing Operations Research into the 21st Centu
 
 ## Transcript
 
-**Recording length: 10:54.** [Watch on YouTube](https://www.youtube.com/watch?v=0gfBH4mC_iU) · [Download edited transcript (text)](/transcripts/0gfBH4mC_iU.txt) · [Download automatic captions (SRT)](/transcripts/0gfBH4mC_iU.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 10:54.** [Watch on YouTube](https://www.youtube.com/watch?v=0gfBH4mC_iU) · [Text transcript](/transcripts/0gfBH4mC_iU.txt)
 
 ### At a glance
 
@@ -91,9 +89,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [10:47](https://www.youtube.com/watch?v=0gfBH4mC_iU&t=647s) A lot of really good resources are available. That's a wrap.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Stephen Boyd: Convex Optimization I (Stanford lectures)](https://see.stanford.edu/Course/EE364A)
 - [Ben Polak: Game Theory (Open Yale Courses)](https://oyc.yale.edu/economics/econ-159)

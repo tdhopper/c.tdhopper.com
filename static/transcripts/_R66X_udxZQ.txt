@@ -3,9 +3,7 @@ Source: https://www.youtube.com/watch?v=_R66X_udxZQ
 
 Transcript: PyData NYC 2015
 
-Recording length: 39:13. Watch on YouTube (https://www.youtube.com/watch?v=_R66X_udxZQ) · Download edited transcript (text) (/transcripts/_R66X_udxZQ.txt) · Download automatic captions (SRT) (/transcripts/_R66X_udxZQ.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+Recording length: 39:13. Watch on YouTube (https://www.youtube.com/watch?v=_R66X_udxZQ) · Text transcript (/transcripts/_R66X_udxZQ.txt)
 
 At a glance
 
@@ -189,9 +187,7 @@ Questions: applications and evaluation
 
 38:57 Tim Hopper: Thank you.
 
-Resources mentioned
-
-Links to projects and reading discussed in the talk:
+Resources
 
 - Talk notebook and simulation code (https://github.com/tdhopper/pydata-nyc-2015)
 - David Blei: Probabilistic Topic Models (https://www.cs.columbia.edu/~blei/papers/Blei2012.pdf)

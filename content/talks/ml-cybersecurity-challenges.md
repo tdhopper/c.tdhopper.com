@@ -10,7 +10,7 @@ image: preso.png
 youtube: "OS6j1Y2tJLY"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I gave a talk called _Challenges in Applying Machine Learning to Cybersecurity_ at [BSides Asheville](http://bsidesasheville.com). Here are my slides:
 
@@ -24,9 +24,7 @@ And the video:
 
 ## Transcript
 
-**Recording length: 51:22.** [Watch on YouTube](https://www.youtube.com/watch?v=OS6j1Y2tJLY) · [Download edited transcript (text)](/transcripts/OS6j1Y2tJLY.txt) · [Download automatic captions (SRT)](/transcripts/OS6j1Y2tJLY.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 51:22.** [Watch on YouTube](https://www.youtube.com/watch?v=OS6j1Y2tJLY) · [Text transcript](/transcripts/OS6j1Y2tJLY.txt)
 
 ### At a glance
 
@@ -226,9 +224,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [51:01](https://www.youtube.com/watch?v=OS6j1Y2tJLY&t=3061s) **Event organizer:** The top prize in the silent auction today is from Chris Nickerson. [Company name unclear] is going to donate a free pen test to anyone who has passed the PCI audit.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Google Research: Machine Learning, the High Interest Credit Card of Technical Debt](https://research.google/pubs/machine-learning-the-high-interest-credit-card-of-technical-debt/)
 - [scikit-learn: The Iris dataset](https://scikit-learn.org/stable/auto_examples/datasets/plot_iris_dataset.html)

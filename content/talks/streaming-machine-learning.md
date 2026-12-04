@@ -6,15 +6,13 @@ image: preso.png
 youtube: "Y1-Ls5zt1h0"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 {{< youtube Y1-Ls5zt1h0 >}}
 
 ## Transcript
 
-**Recording length: 51:11.** [Watch on YouTube](https://www.youtube.com/watch?v=Y1-Ls5zt1h0) · [Download edited transcript (text)](/transcripts/Y1-Ls5zt1h0.txt) · [Download automatic captions (SRT)](/transcripts/Y1-Ls5zt1h0.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 51:11.** [Watch on YouTube](https://www.youtube.com/watch?v=Y1-Ls5zt1h0) · [Text transcript](/transcripts/Y1-Ls5zt1h0.txt)
 
 ### At a glance
 
@@ -214,9 +212,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [51:01](https://www.youtube.com/watch?v=Y1-Ls5zt1h0&t=3061s) **Tim Hopper:** Thank you all for coming to my talk.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Tecton feature-platform documentation](https://docs.tecton.ai/)
 - [Diátaxis documentation framework](https://diataxis.fr/)

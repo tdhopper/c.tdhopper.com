@@ -12,7 +12,7 @@ image: preso.png
 youtube: "2kx19t8bNMU"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
+[Transcript](#transcript)
 
 I gave a talk at a recent Research Triangle Analysts meetup on scikit-learn, the excellent machine learning library for Python. You can see the [IPython notebook that I presented from](http://nbviewer.jupyter.org/format/slides/github/tdhopper/Research-Triangle-Analysts--Intro-to-scikit-learn/blob/master/Intro%20to%20Scikit-Learn.ipynb).
 
@@ -20,9 +20,7 @@ I gave a talk at a recent Research Triangle Analysts meetup on scikit-learn, the
 
 ## Transcript
 
-**Recording length: 1:23:05.** [Watch on YouTube](https://www.youtube.com/watch?v=2kx19t8bNMU) · [Download edited transcript (text)](/transcripts/2kx19t8bNMU.txt) · [Download automatic captions (SRT)](/transcripts/2kx19t8bNMU.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 1:23:05.** [Watch on YouTube](https://www.youtube.com/watch?v=2kx19t8bNMU) · [Text transcript](/transcripts/2kx19t8bNMU.txt)
 
 ### At a glance
 
@@ -582,9 +580,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [1:22:57](https://www.youtube.com/watch?v=2kx19t8bNMU&t=4977s) **Audience member:** Literally around the corner.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [scikit-learn documentation](https://scikit-learn.org/stable/)
 - [The Elements of Statistical Learning (see section 7.10.2)](https://hastie.su.domains/ElemStatLearn/)

@@ -3,9 +3,7 @@ Source: https://www.youtube.com/watch?v=Q_UrZ4pmKmI
 
 Transcript
 
-Recording length: 23:39. Watch on YouTube (https://www.youtube.com/watch?v=Q_UrZ4pmKmI) · Download edited transcript (text) (/transcripts/Q_UrZ4pmKmI.txt) · Download automatic captions (SRT) (/transcripts/Q_UrZ4pmKmI.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+Recording length: 23:39. Watch on YouTube (https://www.youtube.com/watch?v=Q_UrZ4pmKmI) · Text transcript (/transcripts/Q_UrZ4pmKmI.txt)
 
 At a glance
 
@@ -111,9 +109,7 @@ Questions: learning data science on the job
 
 23:30 Tim Hopper: Thank you.
 
-Resources mentioned
-
-Links to projects and reading discussed in the talk:
+Resources
 
 - How I Became a Data Scientist Despite Having Been a Math Major (/how/)
 - John D. Cook’s blog (https://www.johndcook.com/blog/)

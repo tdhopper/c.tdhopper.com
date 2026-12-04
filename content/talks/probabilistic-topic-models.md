@@ -13,9 +13,7 @@ image: preso.png
 youtube: "Wy-XhT2sHgM"
 ---
 
-Read the [edited transcript](#transcript-research-triangle-analysts) below, with a summary, chapter headings, timestamp links, and downloads.
-
-Both recorded versions have transcripts: [Research Triangle Analysts](#transcript-research-triangle-analysts) and [PyData NYC 2015](#transcript-pydata-nyc-2015).
+[Research Triangle Analysts transcript](#transcript-research-triangle-analysts) · [PyData NYC 2015 transcript](#transcript-pydata-nyc-2015)
 
 I gave a talk last week at Research Triangle Analysts on understanding probabilistic topic models (specificly LDA) by using Python for simulation. Here's the description:
 
@@ -31,9 +29,7 @@ I gave a [shorter version of the talk at PyData NYC 2015](https://www.youtube.co
 
 ## Transcript: Research Triangle Analysts
 
-**Recording length: 1:10:09.** [Watch on YouTube](https://www.youtube.com/watch?v=Wy-XhT2sHgM) · [Download edited transcript (text)](/transcripts/Wy-XhT2sHgM.txt) · [Download automatic captions (SRT)](/transcripts/Wy-XhT2sHgM.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 1:10:09.** [Watch on YouTube](https://www.youtube.com/watch?v=Wy-XhT2sHgM) · [Text transcript](/transcripts/Wy-XhT2sHgM.txt)
 
 ### At a glance
 
@@ -335,9 +331,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [1:10:00](https://www.youtube.com/watch?v=Wy-XhT2sHgM&t=4200s) **Tim Hopper:** I'm kidding. I don't know when we have to leave, but I'm happy to answer any questions.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Talk notebook and simulation code](https://github.com/tdhopper/pydata-nyc-2015)
 - [David Blei: Probabilistic Topic Models](https://www.cs.columbia.edu/~blei/papers/Blei2012.pdf)
@@ -347,9 +341,7 @@ Links to projects and reading discussed in the talk:
 
 ## Transcript: PyData NYC 2015
 
-**Recording length: 39:13.** [Watch on YouTube](https://www.youtube.com/watch?v=_R66X_udxZQ) · [Download edited transcript (text)](/transcripts/_R66X_udxZQ.txt) · [Download automatic captions (SRT)](/transcripts/_R66X_udxZQ.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 39:13.** [Watch on YouTube](https://www.youtube.com/watch?v=_R66X_udxZQ) · [Text transcript](/transcripts/_R66X_udxZQ.txt)
 
 ### At a glance
 
@@ -533,9 +525,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [38:57](https://www.youtube.com/watch?v=_R66X_udxZQ&t=2337s) **Tim Hopper:** Thank you.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [Talk notebook and simulation code](https://github.com/tdhopper/pydata-nyc-2015)
 - [David Blei: Probabilistic Topic Models](https://www.cs.columbia.edu/~blei/papers/Blei2012.pdf)

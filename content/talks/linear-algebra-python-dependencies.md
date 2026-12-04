@@ -6,9 +6,7 @@ image: images/thinkido.png
 youtube: "6flt_3yMNb0"
 ---
 
-Read the [edited transcript](#transcript) below, with a summary, chapter headings, timestamp links, and downloads.
-
-The written reflection below is a separate adaptation of the talk; the transcript follows it.
+[Transcript](#transcript)
 
 {{< youtube 6flt_3yMNb0 >}}
 
@@ -76,9 +74,7 @@ My career has been a crazy, unpredictable road, and I suspect it will continue t
 
 ## Transcript
 
-**Recording length: 21:23.** [Watch on YouTube](https://www.youtube.com/watch?v=6flt_3yMNb0) · [Download edited transcript (text)](/transcripts/6flt_3yMNb0.txt) · [Download automatic captions (SRT)](/transcripts/6flt_3yMNb0.srt)
-
-Generated with AssemblyAI and edited for readability, preserving examples and Q&A. Summaries and headings are editorial additions; brackets mark unclear passages. Timestamp links open the video. Automatic captions may contain recognition errors. Technical descriptions and advice reflect the time of the talk.
+**Recording length: 21:23.** [Watch on YouTube](https://www.youtube.com/watch?v=6flt_3yMNb0) · [Text transcript](/transcripts/6flt_3yMNb0.txt)
 
 ### At a glance
 
@@ -174,9 +170,7 @@ Generated with AssemblyAI and edited for readability, preserving examples and Q&
 
 [20:59](https://www.youtube.com/watch?v=6flt_3yMNb0&t=1259s) But it's turned out all right. After this talk, if other people have sympathized with some of these ideas, if people want to talk about this, I'd be happy to do that.
 
-### Resources mentioned
-
-Links to projects and reading discussed in the talk:
+### Resources
 
 - [NormConf 2022 schedule and recordings](https://normconf.com/)
 - [BusinessWeek: Math Will Rock Your World (2006)](https://www.bloomberg.com/news/articles/2006-01-22/math-will-rock-your-world)
