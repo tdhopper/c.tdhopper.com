@@ -1,7 +1,7 @@
 ---
 title: "Talks I've Given"
-description: "Here are the talks that I've given that were recorded."
+description: "Machine learning, Python, software engineering, and careers in data science."
 image: preso.png
 ---
 
-Here are the talks that I've given that were recorded.
+Talks on machine learning, Python, software engineering, and finding a career after studying math.
