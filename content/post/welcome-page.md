@@ -15,7 +15,7 @@ tags:
 
 I'm a research engineer at Spotify. I build infrastructure for training and evaluating generative audio models, from distributed PyTorch training on Kubernetes to human evaluation workflows.
 
-I've worked in machine learning since 2012, first as a data scientist and later building the platforms that data scientists and researchers use. I like helping them shorten feedback loops and spend less time fussing with cloud resources. I'm also interested in how teams can use Python more effectively.
+I've worked in machine learning since 2012, first as a data scientist and later building the platforms that data scientists and researchers use. I like helping them shorten feedback loops and spend less time fussing with cloud resources. I'm also interested in how teams can use Python and AI tools more effectively.
 
 [Résumé](https://resume.tdhopper.com) · [Blog](https://tdhopper.com) · [LinkedIn](https://www.linkedin.com/in/tdhopper/) · [X](https://x.com/tdhopper)
 
