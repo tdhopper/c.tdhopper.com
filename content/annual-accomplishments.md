@@ -9,6 +9,41 @@ image: /images/zen.png
 ---
 
 
+## 2026
+
+  * Moved 500 miles with four kids, two rabbits, a dog, and a hamster
+
+  * Turned 40
+
+  * Started taking autoharp lessons
+
+  * Made [How Do U Sound?](https://tdhopper.com/blog/how-do-u-sound/) to compare my microphones
+
+  * Talked about the Python Developer Tooling Handbook on [The Python Show](https://tdhopper.com/blog/python-developer-tooling-handbook-on-the-python-show/)
+
+  * Had a friend [interview me on my own podcast](https://tdhopper.com/blog/getting-to-know-tim-hopper-with-brenton-mallen/)
+
+  * Revisited [pythonplot.com](https://pythonplot.com) nearly a decade after starting it
+
+  * [Transcribed every episode of my podcast and my conference talks](https://tdhopper.com/blog/how-im-using-ai-at-the-end-of-2026/)
+
+  * Demoed my AI setup on [Show Us Your (Agent) Skills](https://tdhopper.com/blog/how-im-using-agents/)
+
+  * Bench pressed 300 lbs for the first time, then spent half the year dealing with a herniated disc in my neck
+
+  * Built a climbing wall and indoor playground for my kids
+
+<!--
+  * Grew https://pydevtools.com to 49,074 Google Search clicks over 90 days (September 14 to December 12), up 24% from the preceding 90 days
+  * Ran for the inaugural Python Packaging Council and received 99 approvals (https://pydevtools.com/blog/python-packaging-council-2026-results/)
+  * Built a tool to estimate the value of local auction listings for my father-in-law
+  * Made a magazine generator for my kids
+  * Made monthly family movies from our photo and video archives
+  * Coauthored Deacons as Unifiers in the May issue of New Horizons (https://opc.org/nh.html?article_id=1228)
+  * Digitized and published more of my family's Korean missionary papers at https://ulsterworldly.com/hoppers/
+  * Expanded https://readmachen.com with historical sources and a timeline of Machen's life
+-->
+
 ## 2025
 
   * Launched [pydevtools.com](https://pydevtools.com), the first comprehensive resource on Python developer tooling; now over over 43k words and growing!
